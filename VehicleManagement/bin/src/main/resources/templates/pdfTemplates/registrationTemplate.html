@@ -1,0 +1,50 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+	<head>
+	<!-- <link rel="stylesheet" type="text/css" href="http://localhost:8080/css/bootstrap.min.css" /> -->
+	<title>Nauru VRID</title>
+    <!-- metas, link and scripts -->
+    
+    <link rel="icon" href="/sign/AdministratorA.gif" type="image/gif" sizes="16x16" />
+    <!-- metas, link and scripts -->
+    <link rel="stylesheet" type="text/css" href="http://localhost:8080/css/style.css" media="display" />
+    <style>
+    
+    
+    
+    	@page {
+ 			size: 8.5in 11in;
+ 			margin: 1in;
+		}
+    
+    	.contents{
+    		line-height:1.5em !important;
+    	}
+    	.line {
+    		border-bottom: 2px solid black !important;
+		}
+    	
+    	
+    	img {display: block !important; page-break-inside: avoid !important;}
+    </style>
+</head>
+<body>
+	<div class="container">
+		 <div class="maindiv"> 
+		<!-- Your Code goes here -->
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll"> 
+					 <div class="headform2" th:utext="${content}"> </div>
+
+			 </div> 
+			 </div>
+		</div> 
+		
+		
+		</div> 
+	</div>
+	
+	
+	</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Nauru VRID</title>
+
+<style>
+
+		/*! CSS Used from: http://localhost:8080/css/bootstrap.min.css */
+b,strong{font-weight:700;}
+img{border:0;}
+table{border-spacing:0;border-collapse:collapse;}
+td{padding:0;}
+@media print{
+*,:after,:before{color:#000!important;text-shadow:none!important;background:0 0!important;-webkit-box-shadow:none!important;box-shadow:none!important;}
+tr{page-break-inside:avoid;}
+/* img{max-width:100%;max-height:100%;}  */
+h2,h3,p{orphans:3;widows:3;}
+h2,h3{page-break-after:avoid;}
+.table{border-collapse:collapse!important;}
+.table td{background-color:#fff!important;}
+.table-bordered td{border:1px solid #ddd!important;}
+}
+*{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;}
+:after,:before{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;}
+/* img{vertical-align:middle;} */
+h2,h3{font-family:inherit;font-weight:500;line-height:0.8em;color:inherit;}
+h2,h3{margin-top:20px;margin-bottom:10px;}
+h2{font-size:18px;}
+h3{font-size:15px;}
+p{margin:-8px 0 10px;}
+.container-fluid{padding-right:15px;padding-left:15px;margin-right:auto;margin-left:auto;}
+.row{margin-right:-15px;margin-left:-15px;}
+.col-sm-1,.col-sm-12,.col-sm-2,.col-sm-3,.col-sm-4,.col-sm-5,.col-sm-6,.col-xs-1,.col-xs-12,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6{position:relative;min-height:1px;padding-right:15px;padding-left:15px;}
+.col-xs-1,.col-xs-12,.col-xs-2,.col-xs-3,.col-xs-4,.col-xs-5,.col-xs-6{float:left;}
+.col-xs-12{width:100%;}
+.col-xs-6{width:50%;}
+.col-xs-5{width:41.66666667%;}
+.col-xs-4{width:33.33333333%;}
+.col-xs-3{width:25%;}
+.col-xs-2{width:16.66666667%;}
+.col-xs-1{width:8.33333333%;}
+@media (min-width:768px){
+.col-sm-1,.col-sm-12,.col-sm-2,.col-sm-3,.col-sm-4,.col-sm-5,.col-sm-6{float:left;}
+.col-sm-12{width:100%;}
+.col-sm-6{width:50%;}
+.col-sm-5{width:41.66666667%;}
+.col-sm-4{width:33.33333333%;}
+.col-sm-3{width:25%;}
+.col-sm-2{width:16.66666667%;}
+.col-sm-1{width:8.33333333%;}
+.logo-img{margin-left:20%;height:150px;}
+}
+table{background-color:transparent;}
+.table{width:100%;max-width:100%;margin-bottom:20px;}
+.table>tbody>tr>td{padding:8px;line-height:1.42857143;vertical-align:top;border-top:1px solid #ddd;}
+.table-condensed>tbody>tr>td{padding:5px;}
+.table-bordered{border:1px solid #ddd;}
+.table-bordered>tbody>tr>td{border:1px solid #ddd;}
+.table-responsive{min-height:.01%;overflow-x:auto;}
+@media screen and (max-width:767px){
+.table-responsive{width:100%;margin-bottom:15px;overflow-y:hidden;-ms-overflow-style:-ms-autohiding-scrollbar;border:1px solid #ddd;}
+}
+label{display:inline-block;max-width:100%;margin-bottom:5px;font-weight:100;font-size:13px;}
+.form-group{margin-bottom:15px;}
+.container-fluid:after,.container-fluid:before,.row:after,.row:before{display:table;content:" ";}
+.container-fluid:after,.row:after{clear:both;}
+/*! CSS Used from: http://localhost:8080/css/style.css */
+.tbll table td{color:#737373;}
+.tbll label{color:#737373;}
+@media only screen and (max-width: 767px){
+.tbll label{font-size:12px;}
+}
+label{color:black;}
+@media only screen and (max-width: 767px){
+td{font-size:12px;}
+}
+.form-group{height:46px;}
+.table > tbody > tr > td{max-width:100px;vertical-align:middle;word-wrap:break-word;}
+.maindiv-preview{margin:0 auto;border:1px solid lightgray;border-radius:20px;margin-top:60px;background-color:#fff;}
+.maindiv-preview tr{height:35px;}
+.maindiv-preview tr,.maindiv-preview td{border:1px solid lightgrey;}
+table.table-bordered{border:1px solid #000;}
+table.table-bordered > tbody > tr > td{border:1px solid  #000;}
+.table td{padding:8px;vertical-align:top;}
+.logo-img{margin-left:20%;}
+.note{padding-left:13px;}
+.box{padding-left:3px;width:100%;height:100%;border:2px solid black;}
+.boxSign{margin-top:-21%;margin-left:-40%;width:150px;height:90px;border:2px solid black;}
+.boxSign img{padding:2px;}
+.pDate{margin-left:-35%;width:120%;}
+.rNum{margin-left:26%;}
+.test td{border:black solid 1px!important;height:50px;}
+.insurance{margin-left:-40%;width:100%;}
+.too{margin-left:-50px;}
+.to{margin-left:-45%;}
+.receipt{margin-left:-40px;margin-right:1px;}
+.time{margin-left:-10%;}
+.last{margin-top:180px!important;}
+ /* .maindiv-preview{height:1300px!important;} */
+@media only screen and (max-width: 990px){
+.logo-img{margin-left:0%;}
+}
+/*! CSS Used from: Embedded */
+img{display:block!important;page-break-inside:avoid!important;}
+    
+       	.contents{
+    		line-height:1.5em !important;
+    		} 
+    	
+    	
+    	img {display: block !important; page-break-inside: avoid !important;} 
+    </style>
+</head>
+	
+<body>
+	<div class="container">
+		<div class="maindiv"> 
+		<!-- Your Code goes here -->
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<!-- <div class="headform2" th:utext="${content}"> </div> -->
+					<div class="maindiv-preview" style="margin-top: 0px;" th:utext="${content}"></div>
+					
+				</div>
+			</div>
+		</div>
+		
+		
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

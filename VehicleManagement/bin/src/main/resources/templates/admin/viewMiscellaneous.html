@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1> OTHER FEE </h1>
+					<div class="form-class-nw" >
+		 			<form autocomplete="on" action="#" th:action="@{/admin/vehicle/miscellaneous/fee/add}"
+						th:object="${Miscellaneous}" method="post" class="form-horizontal"
+						role="form">
+						
+						<input type="hidden" th:field="${Miscellaneous.Id}"/>
+						
+						<div class="form-group"> 
+							<label th:if="${Miscellaneous.name}" th:errors="${Miscellaneous.name}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Name  </label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" readonly="readonly" th:field="${Miscellaneous.name}" placeholder="Name" class="form-control"/></div> 
+						</div>
+						
+						<div class="form-group"> 
+							<label th:if="${Miscellaneous.extra_fee}" th:errors="${Miscellaneous.extra_fee}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Fees   </label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" readonly="readonly" th:field="${Miscellaneous.extra_fee}" placeholder="Name" class="form-control"/></div> 
+						</div>
+						
+						<div class="form-group text-center">
+							  <!-- <button type="submit" class="btn btn-primary rectborder">Submit</button> -->
+							   <a th:href="@{/admin/vehicle/miscellaneous/fee/list}"><button type="button" id="cancel" class="btn btn-primary rectborder"> Back </button></a>  
+						 </div> 
+					</form> 
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

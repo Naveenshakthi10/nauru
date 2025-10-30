@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment">
+
+
+</head>
+<style>
+.ui-autocomplete {
+	max-height: 200px;
+	overflow-y: auto;
+	/* prevent horizontal scrollbar */
+	overflow-x: hidden;
+	/* add padding to account for vertical scrollbar */
+	padding-right: 20px;
+}
+
+.subtable {
+	margin-left: -45px;
+	width: 1007px;
+}
+
+.errorlabel {
+	color: red;
+	'
+}
+body.modal-open { overflow: hidden!important; }
+
+</style>
+<!-- <script>
+function validateForm() {
+    var x = document.forms["myForm"]["appmaster.vehicleId.vehicleMake"].value;
+    if (x == "") {
+        alert("Name must be filled out");
+        return false;
+    }
+   
+}
+</script> -->
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+
+	<div class="container">
+		<div class="maindiv">
+			<div class="panel panel-default panel-style">
+				<div class="panel-body">
+					<p th:utext="${Sucess}"></p>
+					<div class="tbll">
+						<h1>Rental Permit</h1>
+						 <p th:if="${registered}" th:text="${registered}" id="registerSuccess"></p>
+
+						<br> <br>
+						<div class="form-class-nw">
+			<form autocomplete="on"  th:action="@{#}"  id="rentalEdit"
+						th:object="${rentalinfo}" method="post" class="form-horizontal"
+						role="form">
+						
+						
+					<input type="hidden" th:field="*{invoice.receiptNum}" id="receiptNo">	
+						
+						
+						<input type="hidden" th:value="${rentalinfo.id}" id="rentalid"/>
+						
+						<input type="hidden" th:value="*{ownerId.Id}" id="ownersId"/>
+						<input type="hidden" th:value="*{invoice.Id}" id="invoicesId"/>
+						<input type="hidden" th:value="${rentalinfo.renewIds}" id="renewds">
+						<input type="hidden" th:value="*{ownerId.lastName}" id="lname">
+						<input type="hidden" th:value="*{ownerId.middleName}" id="midName">
+						
+						
+												
+												<input type="hidden" th:field="*{businessName}" placeholder="Business Name" id="businessname" class="form-control" >
+												
+												<input type="hidden" th:field="*{ownerId.bloodGroup}" placeholder="Business Name" id="blood" class="form-control" >
+												
+<!-- 												<select hidden="" id="" th:field="*{ownerId.bloodGroup}" class="form-control" > -->
+<!-- 									   			<option value="">select</option>  -->
+<!-- 										    	<option value="A+">A+</option> -->
+<!-- 										     	<option value="B+">B+</option>	  -->
+<!-- 										     	<option value="O+">O+</option>	 -->
+<!-- 										     	<option value="AB+">AB+</option>		 -->
+<!-- 										     	<option value="A-">A-</option> -->
+<!-- 										     	<option value="B-">B-</option>	  -->
+<!-- 										     	<option value="O-">O-</option>	 -->
+<!-- 										     	<option value="AB-">AB-</option>			 				   -->
+<!-- 										 	</select> -->
+										 	
+										 	
+										 	<input type="hidden" th:field="*{ownerId.phoneNumber}" placeholder="Phone Number" class="form-control ophonenumber" id="quantity">
+										 	
+										 	<input type="hidden" th:field="*{licenceNumber}" placeholder="License Number" class="form-control " id="license">
+										 	
+										 	<input type="hidden"  th:field="*{ownerId.name_bussiness_transfer}" id="name_bussiness_transfer"
+												placeholder="Name of Business"  class="form-control" >
+												
+												
+										 	<input type="hidden"  th:field="*{ownerId.current_owner_transfer}" id="current_owner_transfer"
+												placeholder="Name of Business"  class="form-control" >
+												
+												<input type="hidden"  th:field="*{ownerId.license_no_transfer}" id="license_no_transfer"
+												placeholder="Driver’s License No"  class="form-control" >
+												
+												
+												<input type="hidden"  th:field="*{ownerId.cessation_date_transfer}" id="cessation_date_transfer"
+												placeholder="Cessation date"  class="form-control" >
+												
+												<input type="hidden"  th:field="*{ownerId.reason_cessation_transfer}" id="reason_cessation_transfer"
+												placeholder="Reason for cessation"  class="form-control" >
+												
+										 	
+										       <input type="hidden"  th:field="*{ownerId.permit_period_transfer}" id="permit_period_transfer"
+												placeholder="Period remaining for permit"  class="form-control" >
+												
+												
+												<input type="hidden"  th:field="*{ownerId.type_changes_permit}" id="type_changes_permit"
+												placeholder="Type of changes[s]"  class="form-control" >
+												
+												
+												<input type="hidden"  th:field="*{ownerId.reason_permit}" id="reason_permit"
+												placeholder="Reason"  class="form-control" >
+												
+												<input type="hidden"  th:field="*{ownerId.details_permit}" id="details_permit"
+												placeholder="Reason for cessation"  class="form-control" >
+												
+												
+												<input type="hidden" th:field="*{appVetted_remarks}"
+												placeholder="remarks" class="form-control"
+												id="appVetted_remarks">
+												
+												
+												<input type="hidden" th:field="*{application_status}" name="application_status" 
+												 /> 
+												
+												<input type="hidden" th:field="*{currentPermit_approveAppName}"
+												placeholder="current permits / license approved"
+												class="form-control disable" id="currentPermit_approveAppName">
+												
+												
+												<input th:field="*{decision}"  readonly="readonly" type="hidden" name="decision" 
+												 checked /> 
+												
+												
+												
+												<input type="hidden" th:field="*{decision_remarks}" 
+												placeholder="remarks" class="form-control"
+												id="decision_remarks">
+												
+												
+												<input   type="hidden" th:field="*{fee_paid}" name="fee_paid"
+												 checked />
+												
+												
+												
+												<input type="hidden" th:field="*{registerAnyPrivate_Vehicle}" name="registerAnyPrivate_Vehicle"   />
+												
+												<input type="hidden" th:field="*{vehicle_reg_no}"
+												id="vehicle_reg_no" placeholder="registration number"
+												class="form-control ">
+												
+												
+								<div class="column">
+									<div class="form-group">
+									<label
+											class="col-sm-4 col-xs-12" for="name"> Owner Name </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.name}" disabled="disabled"
+												placeholder="Owner Name"  class="form-control" id="ownname">
+										</div>
+										
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+								 <label
+											class="col-sm-4 col-xs-12" for="name"> Gender </label>
+										<div class="col-sm-5 col-xs-10">
+											<select  th:field="*{ownerId.gender}" id="gender"
+												class="form-control" disabled="disabled" >
+												<option value="">select</option>
+												<option value="Male">Male</option>
+												<option value="Female">Female</option>
+												<option value="Others">Others</option>
+											</select>
+										</div>
+										
+
+
+									</div>
+								</div>
+								<!-- </div> -->
+
+								<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+									 <label
+											class="col-sm-4 col-xs-12" for="name"> Address </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea th:field="*{ownerId.Address}" placeholder="Address" id="addr"
+												class="form-control" disabled></textarea>
+										</div>
+									
+
+									</div>
+
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											class="col-sm-4 col-xs-12" for="phone"> Phone Number
+										</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.phoneNumber}"
+												placeholder="Phone Number" disabled="disabled" class="form-control ophonenumber">
+										</div>
+									
+									</div>
+								</div>
+								
+									<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('nauruCitizen')}" th:errors="nauruCitizen"
+											class="validation-message" style="color:red;"></label>
+										<label class="col-sm-4 col-xs-12" for="phone"> Is Nauru Citizen</label>
+										<div class="col-sm-5 col-xs-10">
+											 <input type="radio" th:field="*{nauruCitizen}" value="1" disabled /> Yes &nbsp;&nbsp;
+											   <input type="radio" th:field="*{nauruCitizen}" value="0" disabled/> No
+										</div>
+									
+									</div>
+								</div>
+
+
+								<div class="">
+									<div class="input_fields_wrap"
+										style="text-align: center; padding: 10px 0 30px;">
+									
+									</div>
+<!-- 							============================================================== -->
+									<div class="">
+										<div class="input_fields_wrap" style="text-align: center;padding: 10px 0 30px;">
+				    						<button class="add_vehicle" id="add_vehicle2" type="button">Add Vehicle</button>
+										</div>
+										
+										
+										<div id="appendVehicle2" >
+										</div>
+								</div>
+<!-- 								=============================================================================================== -->
+<!-- 								<div class="input_fields_wrap" style="text-align: center;padding: 10px 0 30px;"> -->
+<!-- 				    						<button class="add_vehicle" id="save_add" type="button">Save Vehicle</button> -->
+<!-- 										</div> -->
+<!-- 							================================================================= -->
+<!-- 					    	 ======================================================== -->
+
+									<div id="appendVehicle2 remove_div"  >
+										<div class="form-group rentalfield"  th:each="app  : ${apps}">
+										<div id="rentalfield">
+										<input id="vehicleIdNo" type="hidden" placeholder="Plate No" class="form-control ui-autocomplete-input vehicleIdNew rentalvid" th:value="${app.appmaster.vehicleId.Id}" readonly>
+										
+										<div class="col-sm-2 col-xs-9 ">
+										<input type="text" placeholder="Plate No" class="form-control ui-autocomplete-input" th:value="${app.appmaster.vehicleId.plateNumber}" readonly>
+										</div>
+										<div class="col-sm-3 col-xs-9 nation_name">
+										<input type="text" placeholder="Owner Name"  class="form-control" th:value="${app.ownerId.name}" readonly>
+										</div><div class="col-sm-2 col-xs-3 nation_code">
+										<input type="text" placeholder="Vehicle Make"  class="form-control" th:value="${app.appmaster.vehicleId.vehicleMake}" readonly>
+										</div><div class="col-sm-2 col-xs-1 nation_code">
+										<input type="text" placeholder="Vehicle Model" class="form-control" th:value="${app.appmaster.vehicleId.vehicleModel}" readonly>
+										</div>
+										<div class="col-sm-2 col-xs-1" ><input type="text" placeholder="Engine Size" th:value="${app.appmaster.vehicleId.engineSize}" class="form-control" readonly>
+										</div>
+										
+<!-- 								================================================================ -->
+												<div class="col-sm-1 col-xs-1 removeVehicle" >
+													<a class=" " id=""> <img id="" src="/images/remove.png"
+														th:attr="vehicleIdNo=${app.appmaster.vehicleId.Id}" 
+														class="img-thumbnail" alt="" width="30" height="30"
+														style="max-width: inherit; cursor: pointer;">
+													</a>
+
+												</div>
+
+<!--         						========================================================================== -->
+	
+						</div>
+										</div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+									<label
+											class="col-sm-4 col-xs-12" for="name"> Total Amount </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="number" 
+												th:field="*{invoice.totalAmount}" id="total_fee"
+												placeholder="Registration Fees" min="0" class="form-control" disabled>
+										</div>
+									</div>
+								</div>
+
+<!-- 								<div class="column"> -->
+<!-- 									<div class="form-group"> -->
+<!-- 										<label -->
+<!-- 											class="col-sm-4 col-xs-12" for="name">Register Date</label> -->
+<!-- 										<div class="col-sm-5 col-xs-10"> -->
+<!-- 											<input type="text" th:field="*{startDate}" id="reggdate" -->
+<!-- 												placeholder="Register Date" class="form-control " disabled > -->
+<!-- 										</div> -->
+									
+
+<!-- 									</div> -->
+<!-- 								</div> -->
+								<!-- </div> -->
+
+<div class="column">
+									<div class="form-group">
+										<!-- 	<img src="/images/edit.png" style="height: 15px;" id="editdate"/> -->
+
+										 <label
+											class="col-sm-4 col-xs-12" for="name">Register Date</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{startDate}" id="startDateGenerateCert"
+												placeholder="Valid upto" class="validdate form-control" disabled>
+
+
+										</div>
+										
+
+									</div>
+								</div>
+
+
+								<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<!-- 	<img src="/images/edit.png" style="height: 15px;" id="editdate"/> -->
+
+										 <label
+											class="col-sm-4 col-xs-12" for="name">Valid Upto</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{enddate}" id="valid_date"
+												placeholder="Valid upto" class="validdate form-control" disabled>
+
+
+										</div>
+										
+
+									</div>
+								</div>
+								
+<!-- 								<div class="form-group"> -->
+<!-- 									<label th:if="${#fields.hasErrors('sverification')}" th:errors="*{sverification}" -->
+<!-- 										class="validation-message"></label> -->
+<!-- 									<label class="col-sm-4 col-xs-12" for="name"> Supervisor Verification </label> -->
+<!-- 									<div class="col-sm-5 col-xs-10"> -->
+<!-- 										<select id="gender" th:field="*{sverification}" class="form-control" id="verify"> -->
+<!-- 							   		 	<option value="0">Approve</option> -->
+<!-- 							    		<option value="1">Reject</option> -->
+<!-- 							 			</select> -->
+<!-- 									</div> -->
+<!-- 								</div>  -->
+								
+<!-- 								<div class="form-group"> -->
+<!-- 									<label th:if="${#fields.hasErrors('mapproval')}" th:errors="*{mapproval}" -->
+<!-- 									class="validation-message"></label> -->
+<!-- 									<label class="col-sm-4 col-xs-12" for="name"> Manager Approval </label> -->
+<!-- 									<div class="col-sm-5 col-xs-10"> -->
+<!-- 										<select id="gender" th:field="*{mapproval}" class="form-control" id="verify"> -->
+<!-- 							    		<option value="0">Approve</option> -->
+<!-- 							    		<option value="1">Reject</option> -->
+<!-- 							 			</select> -->
+<!-- 									</div> -->
+<!-- 								</div>  -->
+								
+								
+								
+<!--   ===================================================================== -->
+
+
+<!-- 	========================================================== -->
+								
+
+	                           <div class="column">
+									<div class="form-group text-center">
+										
+										<a ><button
+												type="button"
+												class=" btn btn-primary rectborder" id="update_vehicle">Update</button></a>
+									</div>
+								</div>
+								<div  id="closeOwn" class="column">
+									<div class="form-group text-center">
+										
+										<a th:href="@{/application/list/rentalapplications}"><button 
+												type="button"
+												class=" btn btn-primary rectborder">Cancel</button></a>
+									</div>
+								</div>
+
+
+
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			
+			
+		</div>
+		
+		
+	</div>
+	
+	
+<!-- 		<div id="rentalModal" class="modal fade  in" > -->
+<!-- 								<div class="modal-dialog" style="width:1000px;"> -->
+<!-- 									Modal content -->
+<!-- 									<div class="modal-content"> -->
+<!-- 										<div class="modal-header"> -->
+<!-- 											<button type="button" class="close" onclick="$('#rentalModal').hide();">×</button> -->
+<!-- 											<h4 class="modal-title"></h4> -->
+<!-- 										</div> -->
+<!-- 										<div class="modal-body"> -->
+<!-- 											<div class="maindiv-preview" style="margin-top: 0px;" id="rental_cert"></div> -->
+<!-- 										</div> -->
+<!-- 											<div style="text-align:center;margin-bottom:5px"> -->
+<!-- 											<button id="submit_rentalCert" class="btn btn-primary rectborder " type="button"> Submit </button> -->
+<!-- 											</div> -->
+<!-- 											</div> -->
+<!-- 										</div> -->
+<!-- 									</div> -->
+	
+	
+	
+	
+	<div id="rentalInvoice" class="modal fade in">
+				<div class="modal-dialog" style="width: 1000px;">
+
+					<!-- Modal content-->
+					<div class="modal-content">
+						<div class="modal-header">
+							<button type="button" class="close" data-dismiss="modal">×</button>
+							<h4 class="modal-title"></h4>
+						</div>
+						<div class="modal-body">
+
+
+							<div class="maindiv-preview" style="width: 900px;">
+
+
+
+								<!--   APPENDING -->
+								<div class="invoice_template_append">
+				</div>
+
+
+
+
+
+
+
+
+								<div class="form-group text-center">
+									<!-- <button type="button" class="btn btn-primary rectborder inv_print_pop" id="inv_print" disabled="disabled"> Print </button>
+						    	<button type="button" class="btn btn-primary rectborder inv_email" id="inv_email" data-id="new1_9137" disabled="disabled"> Send Email</button>new1_9137 -->
+									<button  id="update_vehicle1" type="button"
+										class="btn btn-primary rectborder">Submit</button>
+									<button class="btn btn-primary rectborder" id="closeOwn" type="button" data-dismiss="modal" aria-label="Close">
+										Close</button>
+									<!-- <button type="button" class="btn btn-primary rectborder" >Cancel</button> -->
+								</div>
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+				
+	<footer th:replace="fragments/footer :: footerFragment"></footer>
+
+
+</body>
+
+
+			    
+
+
+
+
+
+</html>

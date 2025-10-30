@@ -1,0 +1,139 @@
+<%@ taglib uri="http://tiles.apache.org/tags-tiles" prefix="tiles" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@taglib uri="http://www.springframework.org/tags/form" prefix="form"%>
+<%@ taglib prefix="tag" uri="/WEB-INF/taglibs/customTaglib.tld"%>
+
+
+<tiles:insertDefinition name="innerTemplate">
+    <tiles:putAttribute name="body">
+ 
+ 
+<!--main body part starts-->
+       <div class="container">  
+       
+       
+      <h1 align="center" style="color: grey">${message}</h1>       
+        <div class="maindiv" style="width:100%;"> 	   
+		    <div class="panel panel-default panel-style">  
+		      
+		      <div class="panel-body">
+		    
+			    <div class="tbll">
+			    
+			     <div class="records_prints">
+			     
+					<h1 class="print_report_center">REPORT ON CANCEL APPLICATIONS</h1>  	
+					
+					<br/>
+					<br/>
+							
+							
+							
+							<c:if test="${!empty username }">
+				 
+				            <c:forEach items="${username}" var="username" varStatus="loop">	
+				            
+			 	      </c:forEach>
+				 	      </c:if>
+							
+						
+					
+					    <table class="table table-striped table-hover table-responsive table-condensed ">  
+					    
+					    <!-- <th class="ndisplay">Gender</th> -->
+					
+	        <tr><th>S.No</th><th>Visa No.</th><th>Passport No.</th><th>Surname</th><th class="ndisplay">Firstname</th><th>Middlename</th><th>Nationality</th><th class="ndisplay">Submitted On</th><th>Status</th><th>Cancelled Date</th>
+         <th>Officer  </th>
+     <!-- <th class="ndisplay">View</th></tr> -->
+						  
+						   <c:if test="${!empty applicantlist}">
+						   
+						   
+						   
+						  <c:forEach items="${applicantlist}" var="applicant" varStatus="itr">
+				               
+				               <c:if test="${!empty applicant.status && applicant.status == 'cancelled'}">
+				                
+				         	  	 	
+				         	    	<jsp:useBean id="yourNewMap"  class="java.util.HashMap" scope="request"/>
+									<c:set target="${yourNewMap}" property="pending_approval" value="Pending Approval"/>
+									<c:set target="${yourNewMap}" property="cancelled" value="Cancelled"/>
+				         	
+				   <input type="hidden" value="Business" class="form-control" id="visa-type"/>  
+				         	    	
+				         	    	
+				               <fmt:formatDate value="${applicant.cancel_requestdate}" var="formattedDate" 
+                                type="date" pattern="dd-MMM-yyyy" />
+                                
+                               <fmt:formatDate value="${applicant.cancelled_date}" var="formattedDate1" 
+                                type="date" pattern="dd-MMM-yyyy" /> 
+                                
+				                	 <tr class="${rowColor}">  
+				              
+				              
+	                                           
+				                    <td>${offset + itr.index +1 }</td>
+				                   <td><c:out value="${applicant.visa_number}"/></td>
+				                	<td><c:out value="${applicant.passport_num}"/></td>
+				                	<td class="ndisplay"><c:out value="${applicant.sur_name}"></c:out></td>
+				                	<td class="ndisplay"><c:out value="${applicant.first_name}"></c:out></td>
+				                	<td class="ndisplay"><c:out value="${applicant.middle_name}"></c:out></td>
+				                	<td><c:out value="${applicant.nationality}"></c:out></td>
+				                	<td class="ndisplay"><c:out value="${formattedDate}"></c:out></td>
+				                	
+					 
+				                	 <c:choose>
+				                		<c:when test="${ applicant.status == 'Rejected' }">
+				                			<td> <span class="label label-danger"> <c:out value="${yourNewMap[applicant.status]}"></c:out> </span> </td>
+				                		</c:when>
+				                		
+				                		<c:when test="${applicant.status == 'cancelled' }">
+				                			<td><span class="label label-success"> <c:out value="${yourNewMap[applicant.status]}"></c:out> </span></td>
+				                		</c:when>
+				                		
+				                		<c:otherwise>
+				                			<td> <span class="label label-default"> <c:out value="${yourNewMap[applicant.status]}"></c:out> </span> </td>
+				                		</c:otherwise>
+				                	</c:choose>
+				                	 
+				                	 
+				                	 <td class="ndisplay"><c:out value="${formattedDate1}"></c:out></td>
+				                	 
+				                		 <!--  OFFICER_NAME --> <td class="ndisplay"> <c:out value="${applicant.officer_name}"></c:out>
+			                                 
+			                                 
+			                                 
+			                                 </td>
+				                	
+				                	
+				                	
+<%-- 				                	<td class="ndisplay"><a href="${pageContext.request.contextPath}/renewal/view/${applicant.renewal_id}/${applicant.id}"><img id="logo" src='<c:url value="/resources/images/view.png"></c:url>' class="img-thumbnail" alt="abc" width="30" height="30"/></a></td>
+ --%>				                </tr>
+				                
+				                </c:if>
+				                
+                			</c:forEach>      
+						  
+							</c:if> 						  
+
+						</table> 
+						</div>
+						
+							<%-- <tag:paginate max="15" offset="${offset}" count="${count}"
+			uri="/visa/renewal/renewal_list_report" next="&raquo;" previous="&laquo;" />   
+			
+			 --%>
+			                              <div align="right">
+										  <button type="button" id="btnPrint_report" class="btn btn-primary rectborder">Print</button>
+			                              </div>
+			
+					</div>
+			    </div> 
+            </div>
+       </div>  
+    </div>  
+    <!--main body part**ends-->
+ 
+    </tiles:putAttribute>
+</tiles:insertDefinition>

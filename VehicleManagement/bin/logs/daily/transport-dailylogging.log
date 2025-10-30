@@ -1,0 +1,22 @@
+[INFO ] 2021-06-15 11:26:46 - HV000001: Hibernate Validator 5.2.4.Final
+[INFO ] 2021-06-15 11:26:53 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2021-06-15 11:26:53 - HHH000412: Hibernate Core {5.0.11.Final}
+[INFO ] 2021-06-15 11:26:53 - HHH000206: hibernate.properties not found
+[INFO ] 2021-06-15 11:26:53 - HHH000021: Bytecode provider name : javassist
+[INFO ] 2021-06-15 11:26:53 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+[INFO ] 2021-06-15 11:26:55 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2021-06-15 11:26:56 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2021-06-15 11:26:59 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2021-06-15 11:27:59 - HV000001: Hibernate Validator 5.2.4.Final
+[INFO ] 2021-06-15 11:28:01 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2021-06-15 11:28:02 - HHH000412: Hibernate Core {5.0.11.Final}
+[INFO ] 2021-06-15 11:28:02 - HHH000206: hibernate.properties not found
+[INFO ] 2021-06-15 11:28:02 - HHH000021: Bytecode provider name : javassist
+[INFO ] 2021-06-15 11:28:02 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+[INFO ] 2021-06-15 11:28:02 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2021-06-15 11:28:02 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2021-06-15 11:28:04 - HHH000397: Using ASTQueryTranslatorFactory

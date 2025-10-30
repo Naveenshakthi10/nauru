@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment">
+
+
+</head>
+
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+
+
+	<style>
+.ui-autocomplete {
+	max-height: 200px;
+	overflow-y: auto;
+	/* prevent horizontal scrollbar */
+	overflow-x: hidden;
+	/* add padding to account for vertical scrollbar */
+	padding-right: 20px;
+}
+
+.subtable {
+	margin-left: -45px;
+	width: 1007px;
+}
+
+.errorlabel {
+	color: red;
+	'
+}
+</style>
+
+
+	<div class="container">
+		<div class="maindiv">
+			<div class="panel panel-default panel-style">
+				<div class="panel-body">
+					<div class="tbll">
+						<h1>License Registration</h1>
+						<br> <br>
+
+
+
+
+
+						<div class="form-class-nw">
+							<!-- 					th:action="@{/license/application/new}" -->
+							<form autocomplete="on" th:action="@{#}" role="form"
+								th:object="${license}" method="post" class="form-horizontal">
+
+								<div>
+									<!-- 							<input type="text" th:field="${license.id}"  placeholder="License Reg No" class="form-control"> -->
+
+
+									<div class="column">
+										<div class="form-group">
+											<label class="col-sm-4 col-xs-12" for="phone">
+												Application Level</label> <input type="radio"
+												name="applicationLevel" value="1" checked /> License
+											&nbsp;&nbsp; <input type="radio" name="applicationLevel"
+												value="0" /> Learner
+											<!-- 								<div id="genderr" class="errorlabel"></div> -->
+										</div>
+									</div>
+
+									<div class="form-group licence" id="license1">
+										<label class="col-sm-4 col-xs-12" for="name">License
+											Reg No</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" readonly="readonly"
+												th:field="${license.licenseRegNo}"
+												placeholder="License Reg No" class="form-control"
+												id="licenseRegNo">
+										</div>
+										<label th:if="${#fields.hasErrors('licenseRegNo')}"
+											th:errors="*{licenseRegNo}"
+											class="validation-message col-sm-3 col-xs-12"></label>
+										<!-- 							<div id="genderr" class="errorlabel"></div> -->
+									</div>
+									<div class="fee form-group" id="fee1">
+										<label th:if="${#fields.hasErrors('licenseFee')}"
+											th:errors="*{licenseFee}" class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="licenseFee">License
+											Fee </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="number" min="0"
+												onchange="this.value=='' ? this.value=0.0 : this.value"
+												th:field="${license.licenseFee}" id="licenseFee"
+												placeholder="License Fee" class="form-control">
+										</div>
+										<div id="licenseFeeError" class="errorlabel"></div>
+									</div>
+									<div class="licence form-group" style="display: none;"
+										id="license0">
+										<label class="col-sm-4 col-xs-12" for="name">Learner's
+											Reg No</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" readonly="readonly"
+												th:field="${license.learnerRegNo}" id="learnerRegNo"
+												placeholder="Learner's Reg No" class="form-control">
+										</div>
+										<label th:if="${#fields.hasErrors('learnerRegNo')}"
+											th:errors="*{learnerRegNo}"
+											class="validation-message col-sm-3 col-xs-12"></label>
+
+									</div>
+									<div class="fee form-group" style="display: none;" id="fee0">
+										<label th:if="${#fields.hasErrors('learnerFee')}"
+											th:errors="*{learnerFee}" class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Learner's
+											Fee </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="number" th:field="${license.learnerFee}"
+												id="learnerFee" placeholder="Learner's Fee"
+												class="form-control">
+										</div>
+									</div>
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('name')}"
+											th:errors="*{name}" class="validation-message"></label> <label
+											class="col-sm-4 col-xs-12" for="name">Name </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="${license.name}" id="name"
+												placeholder="Name" class="form-control">
+										</div>
+										<div id="nameError" class="errorlabel"></div>
+									</div>
+
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('age')}" th:errors="*{age}"
+											class="validation-message"></label> <label
+											class="col-sm-4 col-xs-12" for="name">Age</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="number" th:field="${license.age}" id="age"
+												placeholder="Age" class="form-control">
+										</div>
+										<div id="ageError" class="errorlabel"></div>
+									</div>
+
+									<div class="form-group">
+										<label class="col-sm-4 col-xs-12" for="name">Date Of
+											Birth</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="date" th:field="${license.dateOfBirth}"
+												id="dateOfBirth" placeholder="Date Of Birth"
+												class="form-control">
+										</div>
+										<label th:if="${#fields.hasErrors('dateOfBirth')}"
+											th:errors="*{dateOfBirth}"
+											class="validation-message col-sm-3 col-xs-12"></label>
+										<div id="dobError" class="errorlabel"></div>
+									</div>
+
+									<div class="form-group">
+										<label class="col-sm-4 col-xs-12" for="name">Email</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="email" th:field="${license.email}" id="email"
+												placeholder="Email" class="form-control">
+										</div>
+										<label th:if="${#fields.hasErrors('email')}"
+											th:errors="*{email}"
+											class="validation-message col-sm-3 col-xs-12"></label>
+										<div id="emailError" class="errorlabel"></div>
+									</div>
+
+
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('bloodGroup')}"
+											th:errors="*{bloodGroup}" class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Blood
+											Group </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="bloodGroup" th:field="${license.bloodGroup}"
+												class="form-control">
+												<option value="">select</option>
+												<option value="A+">A+</option>
+												<option value="B+">B+</option>
+												<option value="O+">O+</option>
+												<option value="AB+">A+</option>
+												<option value="A-">A-</option>
+												<option value="B-">B-</option>
+												<option value="O-">O-</option>
+												<option value="AB-">AB-</option>
+											</select>
+										</div>
+									</div>
+
+									<div class="form-group">
+
+										<label class="col-sm-4 col-xs-12" for="mobileNo">Mobile
+											Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="number" id="mobileNo"
+												th:field="${license.mobileNo}" placeholder="Mobile No"
+												class="form-control">
+										</div>
+										<label th:if="${#fields.hasErrors('mobileNo')}"
+											th:errors="*{mobileNo}"
+											class="validation-message col-sm-3 col-xs-12"></label>
+										<div id="mobileNoError" class="errorlabel"></div>
+									</div>
+
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('address')}"
+											th:errors="*{address}" class="validation-message"></label> <label
+											class="col-sm-4 col-xs-12" for="address">Address</label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea placeholder="Address" id="address"
+												th:field="${license.address}" class="form-control"></textarea>
+
+
+										</div>
+										<div id="addressError" class="errorlabel"></div>
+									</div>
+
+
+
+
+
+									<div class="form-group text-center">
+										<button type="button" class="btn btn-primary rectborder"
+											id="submit_license">Submit</button>
+										<a th:href="@{#}"><button type="button" id="cancel"
+												class="btn btn-primary rectborder">Cancel</button></a>
+									</div>
+								</div>
+							</form>
+							<!-- 
+					<form autocomplete="off" action="#" th:action="@{/license/application/new}"
+						th:object="${license}" method="post" class="form-horizontal">
+						
+						
+							<input type="text" th:field="${license.id}"  placeholder="License Reg No" class="form-control">
+							
+							
+							<div class="column">
+									<div class="form-group">
+											 <label
+											class="col-sm-4 col-xs-12" for="phone"> Application Level</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="radio" name="applicationLevel" value="1" checked />
+											License  &nbsp;&nbsp; 
+											<input type="radio" name="applicationLevel"
+												value="0" /> Learner
+										</div>
+
+									</div>
+								</div>
+
+   				   <div class="form-group licence" id="license1">
+							<label class="col-sm-4 col-xs-12" for="name">License Reg No</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" readonly="readonly" th:field="${license.licenseRegNo}"  placeholder="License Reg No" class="form-control" id="licenceRegNo">
+							</div>
+							<label th:if="${#fields.hasErrors('licenseRegNo')}" th:errors="*{licenseRegNo}" class="validation-message col-sm-3 col-xs-12"></label>
+							
+						</div>
+						<div class="fee form-group" id="fee1">
+							<label th:if="${#fields.hasErrors('licenseFee')}" th:errors="*{licenseFee}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Lice_Fee </label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="number" th:field="${license.licenseFee}"  placeholder="Licence Fee" class="form-control">
+							</div>
+						</div>
+						<div class="licence form-group" style="display: none;" id="license0">
+							<label class="col-sm-4 col-xs-12" for="name">Learner's Reg No</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" readonly="readonly" th:field="${license.learnerRegNo}"  placeholder="Learner's Reg No" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('learnerRegNo')}" th:errors="*{learnerRegNo}" class="validation-message col-sm-3 col-xs-12"></label>
+							
+						</div>
+						<div class="fee form-group" style="display: none;" id="fee0">
+							<label th:if="${#fields.hasErrors('learnerFee')}" th:errors="*{learnerFee}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Lear_Fee </label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="number" th:field="${license.learnerFee}"  placeholder="Learner's Fee" class="form-control">
+							</div>
+						</div>
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Name </label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="${license.name}"  placeholder="Name" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('age')}" th:errors="*{age}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Age</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="number" th:field="${license.age}"  placeholder="Age" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">Date Of Birth</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="date" th:field="${license.dateOfBirth}"  placeholder="Date Of Birth" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}" class="validation-message col-sm-3 col-xs-12"></label>
+							
+						</div>
+						
+						<div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">Email</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="email" th:field="${license.email}"  placeholder="Email" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="validation-message col-sm-3 col-xs-12"></label>
+						</div>
+						
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('bloodGroup')}" th:errors="*{bloodGroup}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name"> Blood Group </label>
+							<div class="col-sm-5 col-xs-10">
+								<select id="gender" th:field="${license.bloodGroup}" class="form-control">
+						   			<option value="">select</option> 
+							    	<option value="A+"> A+ </option>
+							    	<option value="B+"> B+ </option>
+							     	<option value="O+">O+</option>
+							     	<option value="AB+"> A+ </option>
+							    	<option value="A-"> A- </option>
+							     	<option value="B-">B-</option>	
+							     	<option value="O-"> O- </option>
+							     	<option value="AB-">AB-</option>	 				  
+							 	</select>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							
+							<label class="col-sm-4 col-xs-12" for="mobileNo">Mobile Number</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="number" th:field="${license.mobileNo}"  placeholder="Mobile No" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('mobileNo')}" th:errors="*{mobileNo}" class="validation-message col-sm-3 col-xs-12"></label>
+						</div>
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="address">Address</label>
+							<div class="col-sm-5 col-xs-10">
+							<textarea   placeholder="Address" th:field="${license.address}" class="form-control"></textarea>
+							</div>
+						</div>
+						
+						
+						
+						
+						
+						<div class="form-group text-center">
+							  <button type="submit" class="btn btn-primary rectborder">Submit</button>
+							   <a th:href="@{#}"><button type="button" id="cancel" class="btn btn-primary rectborder">Cancel</button></a>  
+						 </div> 
+					</form> -->
+
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+
+			<div id="rentalInvoice" class="modal fade in">
+				<div class="modal-dialog" style="width: 1000px;">
+
+					<!-- Modal content-->
+					<div class="modal-content">
+						<div class="modal-header">
+							<button type="button" class="close" data-dismiss="modal">×</button>
+							<h4 class="modal-title"></h4>
+						</div>
+						<div class="modal-body">
+
+
+							<div class="maindiv-preview" style="width: 900px;">
+
+
+
+								<!--   APPENDING -->
+								<div class="invoice_template_appends"></div>
+
+
+
+
+
+
+
+
+								<div class="form-group text-center">
+									<!-- <button type="button" class="btn btn-primary rectborder inv_print_pop" id="inv_print" disabled="disabled"> Print </button>
+						    	<button type="button" class="btn btn-primary rectborder inv_email" id="inv_email" data-id="new1_9137" disabled="disabled"> Send Email</button>new1_9137 -->
+									<button id="license_submit" type="button"
+										class="btn btn-primary rectborder">Submit</button>
+									<button class="btn btn-primary rectborder" id="" type="button"
+										data-dismiss="modal" aria-label="Close">Close</button>
+									<!-- <button type="button" class="btn btn-primary rectborder" >Cancel</button> -->
+								</div>
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+
+
+			<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+
+
+</body>
+</html>

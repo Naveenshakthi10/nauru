@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<!-- Your Code goes here -->
+		  <div class="row">
+    		 <div class="form-group" >
+    		 	<div class="col-sm-4 col-xs-12col-sm-5 col-xs-10 chart_year_pic">
+    		 		<select class="form-control year_select"  id="high_chart_container-year" path="" style="width:100px;">
+    		 			<option value="no" >select</option>
+    		 			</select>
+    		 	</div>
+    		 </div> 
+    	</div> 
+    
+    	<div class="row">
+    		<div class="col-md-6">
+    			<div id="high_chart_container" style="width:100%"></div>
+    		</div>
+    		
+    		<div class="col-md-6">
+    			<div id="high_chart_container1" style="width:100%"></div>
+    		</div>
+    	</div>
+    	<br/>
+    	
+    	<div class="row">
+    		<div class="col-md-6">
+    			
+    			<div id="container_passenger_list" style="width:100%"></div>
+    		</div>
+    		 <div class="col-md-6">
+    			<div id="container_pie_one" style="width:100%"></div>
+    		</div> 
+    	</div>
+    	<br/>
+    	
+    	<div class="row">
+    		<div class="col-md-12">
+    		
+    			<!-- <div id="container_classification_bus">
+    			
+    			</div> -->
+    		</div>
+    		
+    		
+    	</div> 
+    	<br/>
+     	<div class="row">
+    	
+    		<!-- <div class="col-md-6">
+    	
+    			<div id="container_classification_dep">
+    			
+    			</div>
+    		</div>
+    		
+    		<div class="col-md-6">
+    	
+    			<div id="container_classification_visit">
+    			
+    			</div>
+    		</div>
+     -->
+    	</div> 
+		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

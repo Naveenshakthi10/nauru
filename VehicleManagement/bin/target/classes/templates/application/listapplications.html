@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<style>
+.pagination {
+    display: inline-block;
+      padding-left: 20%;
+
+            
+}
+
+.pagination a {
+
+    color: black;
+    float: left;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: background-color .3s;
+    border: 1px solid #ddd;
+    margin: 0 4px;
+}
+
+.pagination a.active {
+    background-color:#263C75;;
+    color: white;
+    border: 1px solid #4CAF50;
+}
+
+.pagination a:hover:not(.active) {background-color: #ddd;}
+
+.table-condensed>tbody>tr>td, .table-condensed>tbody>tr>th, .table-condensed>tfoot>tr>td, .table-condensed>tfoot>tr>th, .table-condensed>thead>tr>td, .table-condensed>thead>tr>th {
+    padding: 1px;
+}
+</style>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container search_container"style=" height: 70px;">
+	  <div style="width:104%; height: 100px;" class="maindiv" > 
+      		<div class="panel panel-default panel-style" style="margin-top: 0px;">  
+				<div class="panel-body">
+				
+				<!-- <div class="alert alert-danger search_filter_alert" id="search_error">
+  					<strong>Error!</strong> Fields cannot be Empty.
+				</div> -->
+				<p th:if="${registered}" th:text="${registered}" id="registerSuccess"></p>
+					<div class="row searchFilter" style="padding:10px; height:6px;">
+						
+						<form autocomplete="on"  th:action="@{/application/searchResult}"
+						 method="post" class="form-horizontal"
+						role="form">
+		     			<div class="col-sm-12" >
+				     	 	<div class="input-group search_filter_inputgroup" >
+				       			<input id="table_filter" type="text"  class="form-control search_filter_inputfield" 
+				       			name="searchValue" aria-label="Text input with segmented button dropdown" 
+				       			placeholder="Plate Number / Vin Number / Engine Number / Owner Name / Policy Number /Chasis Number / Frame Number" >
+				      			<div class="input-group-btn search_filter_inputgroupbtn" >
+				       				 <div class="form-group">
+				      					<select class="selectpicker form-control" id="filterBy" name="filterBy">
+		      								<option value="no">select</option> 
+										    <option value="plateNumber"> Plate Number </option>
+										    <option value="vinNumber">Vin Number </option>
+										    <option value="engineNumber">Engine Number </option>
+										       <option value="chasisNumber">Chasis Number </option>
+										          <option value="frameNumber">Frame Number </option>
+										    <option value="name">Owner Name</option>	
+										    <option value="policyNumber">Policy Number</option>	  
+		     							</select>
+		   							 </div>
+		   						 </div>
+		      				  <button id="searchBtn" type="submit" class="btn btn-secondary btn-search search_filter_searchbtn" ><span class="label-icon" >Search</span></button><!-- <span class="glyphicon glyphicon-search" >&nbsp;</span>  -->
+		        				<!-- <c:if test="${!empty searchValue }"> -->
+<!-- 		       	 				<div class="col-sm-12 search_filter_backlist" ><a href="/application/list/applications"><p><i class="pull-right icon-chevron-right"></i>Back to List</p> </a></div>
+ -->		       	 				<!-- </c:if> -->
+		      				</div>
+		    			 </div>
+		     
+		    	 </form>	
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+
+	<div class="container" style="margin-top:-20px;"> <!-- listapps -->
+		<div style="width:104%;" class="maindiv"> 
+			<div class="panel panel-default panel-style"> 
+				<div class="panel-body">
+		    		<div class="tbll">
+						<h1> Applications </h1>  
+						
+						<table class="table table-striped table-hover table-responsive table-condensed ">  
+						  <tr>
+						  	<th style="width:160px!important;"> Policy Number </th>
+						  	<th> Invoice Number </th>
+						  	<th> Vehicle Make </th>
+						  	<th class="ndisplay" >Vin Number</th>
+						  	<th class="ndisplay">Engine Number</th>
+						  	<th> Register Number</th>
+						  	<th>Owner</th>
+						  	<th class="ndisplay">Submitted On</th>
+						  	<th>
+						  	<select onchange="location = this.value;"  style="border: none;color: #263C75 !important;" id="list_status" > 
+                				 	<option value="#">Status</option>
+                				 	<option value="/application/list/applications">All</option>
+                					<option value="/application/list/applications?status=1">Supervisor Verification</option>
+                					<option value="/application/list/applications?status=2">Manager Approval</option>
+                					<option value="/application/list/applications?status=3">Generate Invoice</option>
+                				 	<option value="/application/list/applications?status=4">Invoiced</option>
+                					<option value="/application/list/applications?status=5">Generate Certificate</option>
+                					<option value="/application/list/applications?status=6">Issued</option>
+                					<option value="/application/list/applications?status=11">Cancelled</option>
+                					<option value="/application/list/applications?status=10">Expired</option>
+            						</select>
+						  	</span>
+						  	</th>
+						  	<th>
+						  <select onchange="location = this.value;"  style="border: none;color: #263C75 !important;" id="list_status" > 
+						  <option value="#">Type</option>
+                		  <option value="/application/list/applications">All</option>
+                		  <option th:with="url=${'/application/list/applications?type=transfer&&status='}"th:value="${url}+${filter}">Transfer</option>
+                		  <option th:with="url=${'/application/list/applications?type=exchange&&status='}"th:value="${url}+${filter}">Exchange</option>
+                		  <option th:with="url=${'/application/list/applications?type=renewal&&status='}"th:value="${url}+${filter}">Renewal</option>
+                		  <option th:with="url1=${'/application/list/applications?type=newapplication&&status='}" th:value="${url1}+${filter}">New Application</option>
+                		
+                		 </select>
+						  	</th>
+						  	<th class="ndisplay">Edit</th>
+						  	<th class="ndisplay">View</th>
+						  	<th class="ndisplay">Active</th>
+						  </tr>
+						  <tr th:each="application : ${listapps}">
+      							<td th:text="${application.policyNumber}">1</td>
+      							<td th:text="${application.paymentId.invoicenum}">1</td>
+        						<td th:text="${application.appmaster.vehicleId.vehicleMake}"></td>
+        						<td th:text="${application.appmaster.vehicleId.vinNumber}"></td>
+       						    <td th:text="${application.appmaster.vehicleId.engineNumber}"></td>
+       						    <td th:text="${application.appmaster.vehicleId.plateNumber}"></td>
+        						<td th:text="${application.ownerId.name}"></td>
+        						<!-- <td th:text="${application.createDate}"></td>${#dates.format(sprint.releaseDate, 'dd-MMM-yyyy')} -->
+        						<!-- <td th:text="${#dates.format(application.appmaster.createDate, 'dd-MMM-yyyy')}"></td> -->
+        						<td th:text="${#dates.format(application.appmaster.createDate, 'dd-MMM-yyyy')}"></td> 
+        						<td th:if="${application.isExpired==0 and application.isInActive==0}" th:switch="${application.status}">
+        							<span th:case="0"> New Application </span>
+        							<span th:case="1"> Supervisor Verification </span><!-- Generate Invoice -->
+        							<span th:case="2"> Manager Approval </span>
+        							<span th:case="3"> Generate Invoice </span>
+        							<span th:case="4"> Invoiced </span>
+        							<span th:case="5"> Generate Certificate </span>
+        							<span th:case="6"> Issued </span>
+        							<span th:case="7"> Rejected </span>
+        							<span th:case="8"> Need Further Details </span>
+        							<span th:case="9"> Need Further Details </span>
+        					  <!--  <span th:case="0"> New Application </span>
+        							<span th:case="1"> Supervisor Verification </span>
+        							<span th:case="2"> Manager Approval </span>
+        							<span th:case="3"> Generate Certificate  </span>
+        							<span th:case="4"> Issued </span>th:unless="${application.isInActive==1}"
+        							<span th:case="7">Rejected</span> -->
+        						</td>
+        						<td th:if="${application.isExpired==1 and application.isInActive==0}">Expired</td>
+        						<td th:if="${application.isExpired==1 and application.isInActive==1}">Cancelled</td>
+        						<td th:if="${application.isExpired==0 and application.isInActive==1}">Cancelled</td>
+        						<td th:switch="${application.type}">
+        							<span th:case="newapplication"> New Application </span>
+        							<span th:case="renewal"> Renewal </span>
+        							<span th:case="exchange"> Exchange </span>
+        							<span th:case="transfer"> Transfer </span>
+        						</td>
+        						<td th:if="${application.isInActive==0}" th:switch="${application.status}">
+        							<a th:case="0" th:href="@{'/registrations/application/new/'+${application.id}}"><img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        								
+        								<span sec:authorize="hasAnyAuthority('ADMIN','MANAGER','OFFICER')">
+        							<a  th:case="1"  th:href="@{#}"><img  id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							  </span>
+        							  
+        							<a th:case="1" sec:authorize="hasAuthority('SUPERVISIOR')" th:href="@{'/application/edit/supervisor/verification/'+${application.id}}"><img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							
+        							<span sec:authorize="hasAnyAuthority('ADMIN','SUPERVISIOR','OFFICER')">
+        						     <a  th:case="2" th:href="@{#}"><img  id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							</span>
+        							<a th:case="2" sec:authorize="hasAuthority('MANAGER')" th:href="@{'/application/edit/manager/approval/'+${application.id}}"><img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							
+        							<a th:case="3" th:href="@{#}"><img id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							
+        							<a th:case="4" th:href="@{#}"><img id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							
+        							<span sec:authorize="hasAnyAuthority('ADMIN','SUPERVISIOR','OFFICER','MANAGER')">
+        							<a th:case="5"  th:href="@{'/application/edit/generate/certificate/'+${application.id}}"><img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							
+        							</span>
+        							
+        							<span sec:authorize="hasAuthority('VIEW')">
+        							<a th:case="5" th:href="@{#}"><img id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							</span>
+        							
+        							<a th:case="6" th:href="@{#}"><img id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							<a th:case="7" th:href="@{#}"><img id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							<a th:case="8" th:href="@{'/registrations/application/edit/needinitial/verification/'+${application.id}}"><img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        							<a th:case="9" th:href="@{'/registrations/application/edit/needfinal/verification/'+${application.id}}"><img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        						</td>
+        						<td th:unless="${application.isInActive==0}"> 
+        						<a  th:href="@{#}"><img id="logo" th:src="@{/images/disabled.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+                                 </td>
+        						
+        						
+        						<td><a th:href="@{'/application/view/'+${application.id}}"><img id="logo" th:src="@{/images/view.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a></td>
+        						
+        						<td >
+        						<a  th:unless="${application.isInActive==1}" ><img th:id="${application.id}" th:attr="plateno=${application.appmaster.vehicleId.plateNumber},type=${application.type},prevplate=${application.previousplate}"  th:src="@{/images/delete.png}" class="img-thumbnail cancellapp" alt="abc" width="30" height="30"></a>
+<!--         						<a sec:authorize="hasAnyAuthority('VIEW','SUPERVISIOR','OFFICER','MANAGER')" th:if="${application.isInActive==0}" ><img  th:src="@{/images/activelogo.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+ -->        						
+        						
+        						<a  th:if="${application.isInActive==1}"><img id="logo" th:src="@{/images/reject.png}" class="img-thumbnail" alt="abc" width="30" height="30"></a>
+        						</td>
+        				</tr>
+				
+						</table>
+	
+					</div>
+					
+				</div>
+				
+				<!-- pagination -->
+				<!-- <div th:if="${listapps.totalPages>1}">
+				
+         <p>  <span>Page</span ><span>&nbsp;</span><span th:text="${listapps.number+1}"></span><span>&nbsp;</span><span>of</span><span>&nbsp;</span><span th:text="${listapps.totalPages}"></span></p>
+				<form th:action="@{/application/list/applications}">
+				Go:<span>&nbsp;</span><select name="page" onclick="this.form.submit();" >
+				Go:<form th:action="@{/application/list/applications}">
+				<input type="hidden" name="status" th:value="${filter}"/>
+				<select name="page" onclick="this.form.submit();" class="btn btn-info ">
+				<option th:each="i: ${#numbers.sequence(0,listapps.totalPages-1)}"
+				  th:value="${i}" th:text="${i+1}"  th:selected="${listapps.number}== ${i} ? true : false">
+				</option>
+				</select>
+				</form>
+				 <ul class="pager">
+  <li>  <span th:if="${listapps.hasPrevious()}">
+    <a th:href="@{/application/list/applications(page=${listapps.number-1},size=${listapps.size},status=${filter})}" >&larr; Previous</a>
+        <a th:href="@{/application/list/applications(page=${listapps.number-1},size=${listapps.size})}"></a>
+    </span>
+ </li>
+   <li> <span th:if="${listapps.hasNext()}">
+       <a th:href="@{/application/list/applications(page=${listapps.number+1},size=${listapps.size},status=${filter})}">Next &rarr;</a>
+        <a th:href="@{/application/list/applications(page=${listapps.number+1},size=${listapps.size})}">Next</a>
+    </span>
+ </li>
+ </ul>
+ </div> -->
+ <div  th:if="${listapps.totalPages>1}" class="pagination">
+  <span th:if="${listapps.hasPrevious()}">
+    <a th:href="@{/application/list/applications(page=${listapps.number-1},size=${listapps.size},status=${filter},type=${type})}" >&larr; Previous</a>
+    </span>
+    
+    <th:block th:unless="${listapps.totalPages<=6}">
+          <a th:if="${listapps.number>1}" th:href="@{/application/list/applications(page=0,size=${listapps.size},status=${filter},type=${type})}" >1</a>
+          <a th:if="${listapps.number>1}">....</a>
+     </th:block> 
+        
+     <th:block th:if="${listapps.totalPages<=6}" th:each="i: ${#numbers.sequence(0, listapps.totalPages-1)}">
+        <a th:if="${listapps.number == i}" class="active" th:text="${i}+1"></a>
+        <span th:unless="${listapps.number == i}">
+             <a th:href="@{/application/list/applications(page=${i},size=${listapps.size},status=${filter},type=${type})}" th:text="${i}+1"></a>
+        </span>     
+    </th:block>
+     
+    <th:block th:if="${listapps.totalPages>6}">
+     <th:block th:if="${listapps.number<=2}" th:each="i: ${#numbers.sequence(listapps.number, listapps.number+5)}">
+        <a th:if="${listapps.number == i}" class="active" th:text="${i}+1"></a>
+        <span th:unless="${listapps.number == i}">
+             <a  th:href="@{/application/list/applications(page=${i},size=${listapps.size},status=${filter},type=${type})}" th:text="${i}+1"></a>
+        </span>      
+    </th:block> 
+    <th:block th:unless="${listapps.number+4>listapps.totalPages}" th:if="${listapps.number>2}" th:each="i: ${#numbers.sequence(listapps.number-2, listapps.number+3)}">
+        <a th:if="${listapps.number == i}" class="active" th:text="${i}+1"></a>
+        <span th:unless="${listapps.number == i}">
+             <a  th:unless="${listapps.number+3>listapps.totalPages-1}" th:href="@{/application/list/applications(page=${i},size=${listapps.size},status=${filter},type=${type})}" th:text="${i}+1"></a>
+        </span>     
+    </th:block> 
+    <th:block th:if="${listapps.number+4>listapps.totalPages}"th:each="i: ${#numbers.sequence(listapps.number-2, listapps.totalPages-1)}">
+        <a th:if="${listapps.number == i}" class="active" th:text="${i}+1"></a>
+        <span th:unless="${listapps.number == i}">
+             <a th:href="@{/application/list/applications(page=${i},size=${listapps.size},status=${filter},type=${type})}" th:text="${i}+1"></a>
+        </span>
+       
+    </th:block> 
+    </th:block>
+    
+      <th:block th:unless="${listapps.totalPages<=6}">
+     
+     <a th:unless="${listapps.number+6>listapps.totalPages}">....</a>
+      <a th:unless="${listapps.number+5>listapps.totalPages}"  th:href="@{/application/list/applications(page=${listapps.totalPages-1},size=${listapps.size},status=${filter},type=${type})}" th:text=${listapps.totalPages}></a>
+   </th:block>
+   
+    <span th:if="${listapps.hasNext()}">
+       <a th:href="@{/application/list/applications(page=${listapps.number+1},size=${listapps.size},status=${filter},type=${type})}">Next &rarr;</a>
+    </span>
+   
+    </div>
+  <!--   <ul class="nav nav-pills">
+     <li class="nav-item" th:each="i: ${#numbers.sequence(0,listapps.totalPages-1)}">
+     <a th:href="@{/application/list/applications(page=${i})}" th:text="${i}" class="nav-link"></a>
+     </li>
+     </ul> -->
+     
+     <!-- paginaton -->
+ 
+ 
+			</div>
+								
+		
+		</div>
+		
+	</div>
+	
+														<footer th:replace="fragments/footer :: footerFragment"></footer>
+	
+	</body>
+	
+</html>

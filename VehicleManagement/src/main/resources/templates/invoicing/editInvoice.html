@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1> Invoice  </h1>
+					<div class="form-class-nw" >
+		 			<form autocomplete="on" action="#" th:action="@{/application/invoice/edit}"
+						th:object="${Invoice}" method="post" class="form-horizontal"
+						role="form" enctype="multipart/form-data">
+						
+						<input type="hidden" th:field="${Invoice.Id}" />
+						<input type="hidden" th:field="${Invoice.type}">
+						<input type="hidden" th:field="${Invoice.ownerDetails}">
+						<!-- <input type="hidden" th:field="${Invoice.CreatedDate}"> -->
+						 <input type="hidden" th:field="${Invoice.invoiceLetter}"> 
+						 <div class="form-group"> 
+							<label th:if="${Invoice.invoiceNum}" th:errors="${Invoice.invoiceNum}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Invoice Number   </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    	 <input type="text" readonly="readonly" th:field="${Invoice.invoiceNum}" placeholder="Name" class="form-control"/> 
+						    </div> 
+						    <div th:if="${Invoice.invoiceLetter}">
+							    <div class="col-sm-2 col-xs-2">
+							    	<a data-target="#myModal" data-toggle="modal" href="#">
+							    		<img id="logo" th:src="@{/images/view.png}" class="img-thumbnail" alt="abc" width="30" height="30">
+							    	</a>
+								</div> 
+							</div>
+						</div> 
+						
+						<!-- <div class="form-group"> 
+							<label th:if="${classification.type}" th:errors="${classification.vehicleType}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Vehicle Type  </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    	<input type="text" th:field="${classification.type}" placeholder="Name" class="form-control"/>
+						    	<select id="gender" th:field="${classification.vehicleType}" class="form-control">
+						   			<option value="no">select</option> 
+							    	<option value="Private passenger"> Private passenger </option>
+							    	<option value="Commercial Passenger "> Commercial Passenger   </option>
+							    	<option value="Trailer"> Trailer </option>
+							 	</select>
+						    </div> 
+						</div> -->
+						
+						<div class="form-group"> 
+							<label th:if="${Invoice.totalAmount}" th:errors="${Invoice.totalAmount}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Total Amount  </label>  
+						    <div class="col-sm-5 col-xs-10"><input  type="text" readonly="readonly" th:field="${Invoice.totalAmount}" placeholder="Name" class="form-control"/></div> 
+						</div>
+						
+						<div class="form-group"> 
+							<label th:if="${Invoice.receiptNum}" th:errors="${Invoice.receiptNum}"
+								class="validation-message" style="color:red;"></label>
+						    <label class="col-sm-4 col-xs-12" for="name"> Receipt Number  </label>  
+						    <div class="col-sm-5 col-xs-10"><input  type="text" id="receiptNum" th:field="${Invoice.receiptNum}" placeholder="Receipt Number" class="form-control" /></div> 
+						</div>
+						
+						<div class="form-group"> 
+							<!-- <label th:if="${Invoice.receiptNum}" th:errors="${Invoice.receiptNum}"
+								class="validation-message"></label>		 --> 
+						    <label class="col-sm-4 col-xs-12" for="name"> Upload Receipt  </label>  
+						    <div class="col-sm-5 col-xs-10"><input  id = "receiptNum" type="file" name="file" id="receipt_upload" class="form-control"/></div> 
+						</div>
+						
+						
+						<div class="form-group"> 
+							<label th:if="${Invoice.status}" th:errors="${Invoice.status}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Status </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    	<!-- <input type="text" th:field="${classification.type}" placeholder="Name" class="form-control"/> -->
+						    	<select  id="status" th:field="${Invoice.status}" class="form-control">
+						   			<option value="5">select</option> 
+							    	<option value="0"> UnPaid </option>
+							    	<option value="1"> Paid   </option>
+							    	<option value="3">Credit Period(15 days)</option>
+							    	<option value="2"> Cancel   </option>
+<!-- 							    	<option value="9"> Cancelled  </option>
+ -->							    	
+							 	</select>
+						    </div> 
+						</div> 
+						
+						<div id="myModal" class="modal fade in" >
+						    <div class="modal-dialog" style="width:1000px;">
+						      <!-- Modal content-->
+						      <div class="modal-content">
+							        <div class="modal-header">
+							          <button type="button" class="close" data-dismiss="modal">×</button>
+							          <h4 class="modal-title"> </h4>
+							        </div>
+							        <div class="modal-body">
+									    <div class="maindiv-preview" style="width:900px;">
+									   <!--   APPENDING -->
+									   		<div th:if="${Invoice.invoiceLetter}">
+									   			<div class="invoice_template_append" th:utext="${Invoice.invoiceLetter}">
+												</div>
+									   		</div>
+									     	
+										     
+										             
+									     </div>      
+								     </div>
+						        </div>
+						        </div>
+					        </div>
+											
+						<div class="form-group text-center">
+							  	<button type="submit" id="editInvoiceSubmit" class="btn btn-primary rectborder">Submit</button>
+							   <a th:href="@{/application/invoice/list}"><button type="button" id="cancel" class="btn btn-primary rectborder"> Back </button></a>  
+						 </div> 
+					</form> 
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<style>
+.ui-tooltip {
+    white-space: pre-line;
+}
+</style>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	<div class="container">
+		<div class="maindiv"> 
+		<!-- Your Code goes here -->
+				<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1> Approval Settings </h1>
+					<div class="form-class-nw" >
+		 			<form autocomplete="on" action="#" th:action="@{/admin/vehicle/settings}"
+						th:object="${settings}" method="post" class="form-horizontal"
+						role="form">
+						
+						<input type="hidden" th:field="${settings.Id}" value=1/>
+						<input type="hidden" th:field="${settings.rentalNumber}"/>
+						
+						<div class="form-group"> 
+							<label th:if="${settings.isApproval}" th:errors="${settings.isApproval}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Is Approval <span ><img src="/images/Tip.ico" style="height: 20px; "class="totip" data-toggle="tooltip" data-placement="top" title="Yes-Application should be issued only after verification of the authorities  &#10; &#10; No-Application will go to generate invoice status without authority's verification"/>
+						    </span> 
+						    </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    <select th:field="${settings.isApproval}" class="form-control">
+						    	<option value="0"> No </option>
+						    	<option value="1"> Yes </option>
+						    </select>
+						    </div> 
+						</div>
+						<div class="form-group"> 
+							<label th:if="${settings.isProRate}" th:errors="${settings.isProRate}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Is Pro-Rate <span > <img src="/images/Tip.ico" style="height: 20px; "class="totip" data-toggle="tooltip" data-placement="top" title="Yes- pro-rate enabled state  &#10; &#10; No-  pro-rate disabled state"/>
+						     </span> 
+						    </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    <select th:field="${settings.isProRate}" class="form-control">
+						    	<option value="0"> No </option>
+						    	<option value="1"> Yes </option>
+						    </select>
+						    </div> 
+						</div>
+						
+						<div class="form-group"> 
+							<label th:if="${settings.policyNumber}" th:errors="${settings.policyNumber}"
+								class="validation-message"  style="color: red"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Policy Number   </label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{policyNumber}" placeholder="Name" class="form-control" /></div> 
+						    <p th:text="${policyNumber}" th:if="${policyNumber}" style="color: red;"></p>
+						</div>
+						<div class="form-group"> 
+							<label th:if="${settings.invoiceNumber}" th:errors="${settings.invoiceNumber}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Invoice Number   </label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="${settings.invoiceNumber}" placeholder="Name" class="form-control" /></div> 
+						    <p th:text="${invoiceNumber}" th:if="${invoiceNumber}" style="color: red;"></p>
+						    
+						</div>
+						
+						<div class="form-group"> 
+							<label th:if="${settings.invoiceYear}" th:errors="${settings.invoiceYear}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Invoice Year   </label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="${settings.invoiceYear}" placeholder="Name" class="form-control" /></div> 
+						    <p th:text="${invoiceYear}" th:if="${invoiceYear}" style="color: red;"></p>
+						    
+						</div>
+						
+						
+						<div class="form-group"> 
+							<label th:if="${settings.policyYear}" th:errors="${settings.policyYear}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Policy Year   </label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="${settings.policyYear}" placeholder="Name" class="form-control" /></div> 
+						    <p th:text="${policyYear}" th:if="${policyYear}" style="color: red;"></p>
+						    
+						</div>
+						
+						
+						
+						<div class="form-group text-center">
+							  <button type="submit"  class="btn btn-primary rectborder"> Update </button>
+							  <hr>
+							  <p th:if="${SettingsSuccess}" th:text="${SettingsSuccess}" id="settings_update_success" style="opacity: 0;"></p>
+						 </div> 
+					</form> 
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		</div>
+	</div>
+	
+			<footer th:replace="fragments/footer :: footerFragment"></footer>
+	
+	</body>
+</html>

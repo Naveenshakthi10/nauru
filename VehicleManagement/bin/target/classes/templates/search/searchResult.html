@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1>Vehicle Details</h1>
+					<div class="form-class-nw" >
+					<form autocomplete="off" action="#" th:action="@{/search}"
+						 method="post" class="form-horizontal"
+						role="form"><!-- th:object="${mview}" -->
+						
+						<div class="form-group"> 
+								 
+						    <label class="col-sm-4 col-xs-12" for="name">Model</label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{mview.vehicleModel}" placeholder="Name" class="form-control"/></div> 
+						</div>
+						
+						
+						
+						
+							<!-- Your Code Goes here -->
+						
+						<div class="form-group text-center">
+							  <button type="submit" class="btn btn-primary rectborder">Submit</button>
+							   <a th:href=""><button type="button" class="btn btn-primary rectborder">Cancel</button></a>  
+						 </div> 
+					</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		</div>
+	</div>
+			<footer th:replace="fragments/footer :: footerFragment"></footer>
+	
+	
+	</body>
+</html>

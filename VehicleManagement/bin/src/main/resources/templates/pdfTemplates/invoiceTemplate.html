@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Nauru VRID</title>
+<link rel="icon" href="/images/favicon.png" type="image/gif"
+	sizes="16x16">
+<style type="text/css">
+/*! CSS Used from: http://localhost:8080/css/bootstrap.min.css */
+header {
+	display: block;
+}
+
+b {
+	font-weight: 700;
+}
+
+img {
+	border: 0;
+	margin-left: 10px;
+}
+
+table {
+	border-spacing: 0;
+	border-collapse: collapse;
+}
+
+td, th {
+	padding: 0;
+}
+
+@media print {
+	*, :after, :before {
+		color: #000 !important;
+		text-shadow: none !important;
+		background: 0 0 !important;
+		-webkit-box-shadow: none !important;
+		box-shadow: none !important;
+	}
+	thead {
+		display: table-header-group;
+	}
+	img, tr {
+		page-break-inside: avoid;
+	}
+	img {
+		max-width: 100% !important;
+	}
+	p {
+		orphans: 3;
+		widows: 3;
+	}
+	.table {
+		border-collapse: collapse !important;
+	}
+	.table td, .table th {
+		background-color: #fff !important;
+	}
+	.table-bordered td, .table-bordered th {
+		border: 1px solid #ddd !important;
+	}
+}
+
+* {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+:after, :before {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+img {
+	vertical-align: middle;
+}
+
+h5 {
+	font-family: inherit;
+	font-weight: 500;
+	line-height: 1.1;
+	color: inherit;
+} 
+
+h5 {
+	margin-top: 10px;
+	margin-bottom: 10px;
+	/* margin-left: 10px; */
+}
+ 
+ h5 {
+	font-size: 14px;
+} 
+.off{
+margin-left:75px!important;} 
+p {
+	margin: 0 0 10px 10px;
+}
+/* .row{margin-right:-15px;margin-left:-15px;} */
+.col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-8 {
+	position: relative;
+	min-height: 1px;
+	padding-right: 15px;
+	padding-left: 15px;
+}
+
+.col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-8 {
+	float: left;
+}
+
+.col-md-8 {
+	width: 66.66666667%;
+}
+
+.col-md-5 {
+	width: 41.66666667%;
+	/* margin-left: 10px; */
+}
+
+.col-md-4 {
+	width: 33.33333333%;
+	
+}
+
+.col-md-3 {
+	width: 25%;
+	margin-left: 10px;
+}
+
+.col-md-2 {
+	width: 16.66666667%;
+	margin-left: 10px;
+}
+
+.col-md-1 {
+	width: 8.33333333%;
+}
+
+table {
+	background-color: transparent;
+}
+
+th {
+	text-align: left;
+}
+
+.table {
+	width: 100%;
+	max-width: 100%;
+	margin-bottom: 20px;
+	margin-right: 10px;
+	margin-left: 10px;
+}
+
+.table>tbody>tr>td, .table>thead>tr>th {
+	padding: 8px;
+	line-height: 1.42857143;
+	vertical-align: top;
+	border-top: 1px solid #ddd;
+}
+
+.table>thead>tr>th {
+	vertical-align: bottom;
+	border-bottom: 2px solid #ddd;
+}
+
+.table>thead:first-child>tr:first-child>th {
+	border-top: 0;
+}
+
+.table>tbody+tbody {
+	border-top: 2px solid #ddd;
+}
+
+.table-bordered {
+	border: 1px solid #ddd;
+}
+
+.table-bordered>tbody>tr>td, .table-bordered>thead>tr>th {
+	border: 1px solid #ddd;
+}
+
+.table-bordered>thead>tr>th {
+	border-bottom-width: 2px;
+}
+
+.row:after, .row:before {
+	display: table;
+	content: " ";
+}
+
+.row:after {
+	clear: both;
+}
+/*! CSS Used from: http://localhost:8080/css/style.css */
+.tbll table th {
+	color: #263C75;
+}
+
+.tbll table td {
+	color: #737373;
+}
+
+@media only screen and (max-width: 767px) {
+	td, th {
+		font-size: 12px;
+	}
+}
+
+.table>tbody>tr>td {
+	max-width: 100px;
+	vertical-align: middle;
+	word-wrap: break-word;
+}
+
+.maindiv-preview tr {
+	height: 35px;
+}
+
+.maindiv-preview tr, .maindiv-preview th, .maindiv-preview td {
+	border: 1px solid lightgrey;
+}
+/* .content{height:297mm;margin-left:auto;margin-right:auto;}
+ */
+.doc_header {
+	margin-top: 10px;
+	line-height: 20px;
+	font-size: 15px;
+	margin-bottom: 10px;
+}
+
+table.table-bordered {
+	border: 1px solid #000;
+}
+
+table.table-bordered>thead>tr>th {
+	border: 1px solid #000;
+}
+
+table.table-bordered>tbody>tr>td {
+	border: 1px solid #000;
+}
+
+.table td, .table th {
+	padding: 8px;
+	vertical-align: top;
+}
+
+.lastTable {
+	border-bottom: 1px solid #fff !important;
+	border-left: 1px solid #fff !important;
+	padding-left: 12% !important;
+}
+
+.ftrForm {
+	line-height: 18px;
+	font-size: 14px;
+	text-align: left;
+}
+
+.ftr {
+	line-height: 20px;
+	font-size: 14px;
+	text-align: left;
+}
+
+.content {
+	font-size: 90%;
+	margin-top: 3%;
+	line-height: 100%;
+}
+/*! CSS Used from: Embedded */
+img {
+	display: block !important;
+	page-break-inside: avoid !important;
+}
+
+/* @page {
+ 			size: 8.5in 11in;
+ 			margin: 1in;
+		} */
+
+/* .content{
+    		line-height:1.5em !important;
+    	} */
+div.header {
+	position: running(header);
+}
+
+@media print {
+	.header {
+		page-break-inside: always;
+	}
+}
+
+table {
+	width: 17cm !important;
+}
+/* table tr{ height:5cm!important;} */
+img {
+	display: block !important;
+	page-break-inside: avoid !important;
+}
+
+overflow:hidden ;
+    	.content {
+	page-break-inside: avoid;
+}
+
+@page {
+	size: auto;
+	margin-top: 7cm;
+	
+	@top-left
+	{
+	content:element(header);
+}
+
+@bottom-right 
+{
+	content: "Page " counter(page) " of " counter(pages);
+}
+/*  @top-left {
+        content: "HEADER";
+    }
+    @top-center {
+        content: "READ THE TUTORIAL";
+    }
+    @top-right {
+        content: "kmcnet";
+    } */
+/* @
+bottom-left {
+	content: "";
+} */
+
+
+
+/* @
+bottom-center {
+	content: "";
+} */
+}
+</style>
+</head>
+
+<body>
+
+
+
+
+
+	<div class="container">
+		<div class="maindiv">
+			<div class="panel panel-default panel-style">
+				<div class="panel-body">
+					<div class="tbll">
+						<!-- <div class="headform2" th:utext="${content}"> </div> -->
+						<div class="container-fluid" th:utext="${content}"></div>
+
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+	</div>
+
+
+</body>
+</html>

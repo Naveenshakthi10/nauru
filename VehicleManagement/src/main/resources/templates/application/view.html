@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+				<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1> View - Application </h1>
+					<br>
+					<br>
+					<div class="form-class-nw" >
+						<form autocomplete="on"  th:action="@{/application/edit/generate/certificate}"
+						th:object="${app}" method="post" class="form-horizontal"
+						role="form">
+						<input type="hidden" id="app_meta_id" th:field="*{Id}">
+						<input type="hidden" th:field="*{appmaster.vehicleId.Id}">
+						<input type="hidden" th:field="*{ownerId.Id}">
+						<input type="hidden" th:field="*{appmaster.Id}">
+								<div  th:if="${app.remarks != null and app.remarks !=''}"  class="column" >
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('remarks')}" th:errors="*{remarks}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Remarks</label>
+									<div class="col-sm-5 col-xs-12">
+										<textarea th:field="*{remarks}"  placeholder="No Reason For Exchange..."  class="form-control" readonly="readonly" >
+										</textarea>
+									</div>
+								</div>
+							</div>
+						<!-- <div class="row"> -->
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleMake')}" th:errors="*{appmaster.vehicleId.vehicleMake}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Vehicle Make</label>
+									<div class="col-sm-5 col-xs-10">
+										<input type="text" th:field="*{appmaster.vehicleId.vehicleMake}" placeholder="Vehicle Make" class="form-control" readonly="readonly">
+									</div>
+								</div>
+							<div class="column">
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleModel')}" th:errors="*{appmaster.vehicleId.vehicleModel}"
+								class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Vehicle Model</label>
+									<div class="col-sm-5 col-xs-10">
+										<input type="text" th:field="*{appmaster.vehicleId.vehicleModel}" placeholder="Vehicle model" class="form-control" readonly="readonly">
+									</div>
+								</div>
+							</div>
+							<div class="column">
+							<div class="form-group">
+							<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleModel')}" th:errors="*{vehicleId.vehicleModel}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Body Type</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text"  th:field="*{appmaster.vehicleId.bodyType}" placeholder="Body Type" class="form-control " id="bodyType" readonly="readonly">
+							</div>
+						</div>
+							</div>
+							
+							
+						<!-- </div> -->
+						
+						
+						
+						<!-- <div class="row"> -->
+							<div class="column">
+								<!--Year Of Manufacture -->
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.yearOfManufacture')}" th:errors="*{appmaster.vehicleId.yearOfManufacture}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Year of Manufacture</label>
+									<div class="col-sm-5 col-xs-10">
+										<input type="text" th:field="*{appmaster.vehicleId.yearOfManufacture}" placeholder="Year of Manufacture"  class="form-control" readonly="readonly">
+									</div>
+								</div>
+							</div>
+							
+							<div class="column">
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.reg_vehicleType')}" th:errors="*{appmaster.vehicleId.vehicleType}"
+									class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Type </label>
+									<div class="col-sm-5 col-xs-10">
+									<select id="type" th:field="*{appmaster.vehicleId.reg_vehicleType}"  class="form-control" disabled="disabled">
+							   			<option value="no">select</option> 
+								    	<option th:each="s : ${vehicletypes}" th:value="|${s}|" th:text="${s}"></option>
+								    	</select>
+									</div>
+								</div>
+							</div>
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										 <label th:if="${#fields.hasErrors('appmaster.vehicleId.reg_classification')}" th:errors="*{appmaster.vehicleId.reg_classification}"
+											class="validation-message"></label> 
+										<label class="col-sm-4 col-xs-12" for="name"> Classification  </label>
+										<div class="col-sm-5 col-xs-10">
+											<select th:field="*{appmaster.vehicleId.reg_classification}" id="classification"  class="form-control" disabled="disabled" >
+									   			<option value="no">select</option> 
+									   			<option th:each="s : ${classifications}" th:value="|${s.id}|" th:text="${s.classification}" th:selected="${s.Id=='$appmaster.vehicleId.classification'}"></option>
+										 	</select>
+										</div>
+									</div>
+								</div>
+								
+										<!-- Insurance Type $ classification starts -->
+								<!-- <div class="row"> -->
+									<div class="column">
+										<div class="form-group">
+											<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleType')}" th:errors="*{appmaster.vehicleId.vehicleType}"
+											class="validation-message"></label>
+											<label class="col-sm-4 col-xs-12" for="name"> Insurance Type </label>
+											<div class="col-sm-5 col-xs-10">
+												<select id="itype" th:field="*{appmaster.vehicleId.vehicleType}"  class="form-control" disabled="disabled">
+							   						<option value="no">select</option> 
+								    				<option th:each="s : ${insvehicleTypes}" th:value="|${s}|" th:text="${s}"></option>
+								 				</select>
+											</div>
+										</div>
+									</div>
+									<div class="column">
+										<div class="form-group">
+											<label th:if="${#fields.hasErrors('appmaster.vehicleId.classification')}" th:errors="*{appmaster.vehicleId.classification}"
+											class="validation-message"></label> 
+											<label class="col-sm-4 col-xs-12" for="name">Insurance Classification  </label>
+											<div class="col-sm-5 col-xs-10">
+												<select th:field="*{appmaster.vehicleId.classification}" id="iclassification"  class="form-control" disabled="disabled">
+									   				<option value="no">select</option> 
+									   				<option th:each="s : ${insclassification}" th:value="|${s.id}|" th:text="${s.classification}" th:selected="${s.Id=='$appmaster.vehicleId.classification'}"></option>
+										 		</select>
+											</div>
+										</div>
+									</div>
+									
+								<!-- </div> -->
+								
+								<!--  Insurance Type $ classification ends -->
+								
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.color')}" th:errors="*{appmaster.vehicleId.color}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Colour </label>
+										<div class="col-sm-5 col-xs-10"><input type="text" th:field="*{appmaster.vehicleId.color}" placeholder="Colour" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.fuelType')}" th:errors="*{appmaster.vehicleId.fuelType}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Fuel Type </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="gender" th:field="*{appmaster.vehicleId.fuelType}" class="form-control" disabled="disabled">
+									   			<option value="no">select</option> 
+										    	<option value="Petrol"> Petrol </option>
+										    	<option value="Diesel"> Diesel </option>
+										     	<option value="Others">Others</option>	 				  
+										 	</select>
+										</div>
+									</div>
+								</div>
+								<div class="column" th:unless="${app.appmaster.vehicleId.vinNumber}==''">
+									<!-- VIN Number -->
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.vinNumber')}" th:errors="*{appmaster.vehicleId.vinNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">VIN Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.vinNumber}" placeholder="VIN Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column" th:unless="${app.appmaster.vehicleId.chasisNumber}==''">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.chasisNumber')}" th:errors="*{appmaster.vehicleId.chasisNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Chasis Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.chasisNumber}" placeholder="Chasis Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								<div class="column" th:unless="${app.appmaster.vehicleId.engineNumber}==''">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.engineNumber')}" th:errors="*{appmaster.vehicleId.engineNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Engine Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.engineNumber}" placeholder="Engine Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+									<div class="column" th:unless="${app.appmaster.vehicleId.frameNumber}==''">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.frameNumber')}" th:errors="*{appmaster.vehicleId.frameNumber}"
+											class="validation-message" ></label>
+										<label class="col-sm-4 col-xs-12" for="name">Frame Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.frameNumber}" placeholder="Frame Number" class="form-control " readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.engineSize')}" th:errors="*{appmaster.vehicleId.engineSize}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Engine Size</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.engineSize}" placeholder="Engine Size" class="form-control " readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+								<!-- Number Plate  -->
+									<div class="form-group"> 
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.plateNumber')}" th:errors="*{appmaster.vehicleId.plateNumber}"
+										class="validation-message"></label>	 
+						  				<label class="col-sm-4 col-xs-12" for="name">Plate Number</label> 
+						  			  	<div class="col-sm-5 col-xs-10"><input type="text" th:field="*{appmaster.vehicleId.plateNumber}" placeholder="Plate Number" class="form-control" readonly="readonly"/></div>
+						  			  	<div th:if="*{status == 6}">
+						  			  	<div class="col-sm-2 col-xs-2">
+						  			  	<a th:href="@{'/application/oldApplicationSubmit/'+${app.id}}" th:if="${app.isOldRecord==1 and app.isInActive == 0 and app.certificateId == null}">
+						  			  	<img id="logo" th:src="@{/images/edit.png}" class="img-thumbnail" alt="abc" width="30" height="30">
+						  			  	</a>
+						  			  	
+											<a data-target="#myModal" data-toggle="modal" href="#" th:if="${app.certificateId != null}"> 
+											<img id="logo" th:src="@{/images/view.png}" class="img-thumbnail" alt="abc" width="30" height="30">
+											</a>
+										</div> </div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label class="col-sm-4 col-xs-12" for="name"> Vehicle Purpose </label>
+											<div class="col-sm-5 col-xs-10">
+ 												<select th:field="*{appmaster.vehicleId.vehiclePurpose}" class="form-control" disabled="disabled">
+   							 					<option value="no">select</option>
+   							 					<option value="PVT">Private</option>
+							    				<option value="COMM">Commercial</option>
+							    				<option value="GOVT">Government</option>
+							    				<option value="DPTc">Diplomatic</option>
+												</select>
+											</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.name')}" th:errors="*{ownerId.name}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Owner Name </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.name}" placeholder="Owner Name" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.gender')}" th:errors="*{ownerId.gender}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Gender </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="gender" th:field="*{ownerId.gender}" class="form-control" disabled="disabled">
+									   			<option value="no">select</option> 
+										    	<option value="Male">Male</option>
+										    	<option value="Female">Female</option>
+										     	<option value="Others">Others</option>	 				  
+										 	</select>
+										</div>
+									</div>
+								</div>
+									<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.bloodGroup')}" th:errors="*{ownerId.bloodGroup}"
+											class="validation-message" style="color:red;"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Blood Group </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="blood" th:field="*{ownerId.bloodGroup}" class="form-control" disabled="disabled" >
+									   			<option value="">select</option> 
+										    	<option value="A+">A+</option>
+										     	<option value="B+">B+</option>	 
+										     	<option value="O+">O+</option>	
+										     	<option value="AB+">AB+</option>		
+										     	<option value="A-">A-</option>
+										     	<option value="B-">B-</option>	 
+										     	<option value="O-">O-</option>	
+										     	<option value="AB-">AB-</option>				  
+										 	</select>
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.licenceNumber')}" th:errors="*{ownerId.licenceNumber}"
+											class="validation-message" style="color:red;"></label>
+										<label class="col-sm-4 col-xs-12" for="phone">License Number </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.licenceNumber}" placeholder="Licence Number" class="form-control ophonenumber" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.Address')}" th:errors="*{ownerId.Address}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Address </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea  th:field="*{ownerId.Address}" placeholder="Address" class="form-control" readonly="readonly"></textarea>
+										</div>
+									</div>
+									<br>
+								</div>
+								
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.phoneNumber')}" th:errors="*{ownerId.phoneNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="phone"> Phone Number </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.phoneNumber}" placeholder="Phone Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								<div class="column">
+									<div class="form-group">
+									<label th:if="${#fields.hasErrors('ownerId.isOrganisation')}" th:errors="*{ownerId.isOrganisation}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Is Organisation </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="isOrganisation" th:field="*{ownerId.isOrganisation}" class="form-control" disabled="disabled">
+									    	<option value="1">Yes</option>
+									    	<option value="0">No</option>
+										</select>
+										<!-- <input type="text" th:field="*{ownerId.isOrganisation}" placeholder="Is Organisation" class="form-control"> -->
+									</div>
+								</div>
+								</div>
+								<div th:if="*{status == 6}">
+								<div class="form-group"> 
+						  		  <label class="col-sm-4 col-xs-12" for="name">Policy Number</label>  
+						  		  <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{policyNumber}" placeholder="Policy Number" class="form-control" id="policyNumber" readonly="readonly"/></div>
+						  		  <div class="col-sm-2 col-xs-2">
+						  		  
+											<a data-target="#InsuranceCertificate" data-toggle="modal" href="#" th:if="${app.certificateId != null}"> 
+											<img id="logo" th:src="@{/images/view.png}" class="img-thumbnail" alt="abc" width="30" height="30">
+											</a>
+										</div>  
+								</div>	</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+							
+								<div class="column" th:if="${invoice != null}">
+									<div class="form-group">
+										<label class="col-sm-4 col-xs-12" for="name">Invoice Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="invoice" th:field="${invoice.invoiceNum}" placeholder="invoice Number" class="form-control">
+										</div>
+									</div>
+								</div>
+							
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('paymentId.fees')}" th:errors="*{paymentId.fees}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Registration Fees</label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="registration_fees" th:field="*{paymentId.fees}" placeholder="Registration Fees" class="form-control">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('paymentId.inspremium')}" th:errors="*{paymentId.inspremium}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Insurance Premium</label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="insurance_fees" th:field="*{paymentId.inspremium}" placeholder="Insurance Premium" class="form-control">
+										</div>
+									</div>
+								</div>
+								
+							<!-- </div> -->
+							
+							<div th:each="other  : ${feetypes}">
+							 			<div class="form-group" id="other_fee"> 
+							 			
+											<label class="col-sm-4 col-xs-12" for="Other Fees"> Other Fees    <span class="required"> *</span></label>  
+											<div class="col-sm-5 col-xs-10">
+												<div class="col-sm-8 col-xs-8 nation_name">
+													<input id="miscFee_" th:value="${other.OtherFeeType}"  type="text" class="form-control" readonly="readonly">
+												</div>
+												<div class="col-sm-4 col-xs-4 nation_code">
+													<input id="miscFee_" th:value="${other.OtherFee}" type="text" class="form-control" readonly="readonly"> 
+												</div>
+											</div>
+									
+						  				</div> 
+									</div>
+							
+							<!-- <div class="row"> -->
+								<!-- <div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('paymentId.totalAmount')}" th:errors="*{paymentId.totalAmount}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Total Amount </label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="total_fees" th:field="*{paymentId.totalAmount}" placeholder="Registration Fees" class="form-control">
+										</div>
+									</div>
+								</div> -->
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Register Date</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{startDate}" placeholder="Register Date" class="form-control " readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+						
+							<!-- </div> -->
+							
+							
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('enddate')}" th:errors="*{enddate}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Valid Upto</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{enddate}" placeholder="Valid upto" class="form-control" readonly="readonly">
+										</div>
+									</div> 
+								</div>
+							<!-- <div th:text="${settings.isApproval}"></div> -->
+							<div th:if="${settings.isApproval != 0}">	
+							
+							<div th:if="*{status != 1}">
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('sverification')}" th:errors="*{sverification}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Supervisor Verification </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="gender" th:field="*{sverification}" class="form-control" id="verify" disabled="disabled">
+							   		 	<option value="0">Approve</option>
+							    		<option value="1">Reject</option>
+							 			</select>
+									</div>
+								</div> 
+								</div>
+								
+								<div th:if="*{status == 3 OR status ==4 OR status == 5 OR status == 6 OR status == 7}">
+								
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('mapproval')}" th:errors="*{mapproval}"
+									class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Manager Approval </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="gender" th:field="*{mapproval}" class="form-control" id="verify" disabled="disabled">
+							    		<option value="0">Approve</option>
+							    		<option value="1">Reject</option>
+							 			</select>
+									</div>
+								</div> 
+								</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										
+										<label class="col-sm-4 col-xs-12" for="name"> Type </label>
+										<div class="col-sm-5 col-xs-10">
+										<div th:switch="*{type}" >
+        									<span th:case="newapplication">	<input type="text" value="New Application" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+											<span th:case="renewal">	<input type="text" value="Renewal" placeholder="Type" class="form-control" readonly="readonly" id="type"></span>
+									       <span th:case="exchange">	<input type="text" value="Exchange" placeholder="Type" class="form-control" readonly="readonly" id="type"></span>
+										    <span th:case="transfer">	<input type="text" value="Transfer" placeholder="Type" class="form-control" readonly="readonly" id="type"></span>
+										
+										</div>	
+										</div>
+									</div>
+								</div>
+								
+							<div class="column">
+							<div class="form-group" >
+							<label class="col-sm-4 col-xs-12" for="name">Status </label>
+<!-- 							<input type="text" th:field="*{status}"> -->
+							<div class="col-sm-5 col-xs-10" >
+								<div th:switch="*{status}" >
+        							<span th:case="0">	<input type="text" value="New Application" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="1">	<input type="text" value="Supervisor Verification" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="2">	<input type="text" value="Manager Approval" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="3">	<input type="text" value="Generate Invoice" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="4">	<input type="text" value="Invoiced" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="5">	<input type="text" value="Generate Certificate" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="6">	<input type="text" value="Issued" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="8">	<input type="text" value="Need Further Details" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="9">	<input type="text" value="Need Further Details" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="7">	<input type="text" value="Rejected" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+									<span th:case="10">	<input type="text" value="Expired" placeholder="Status" class="form-control" readonly="readonly" id="status"></span>
+								</div>
+							</div>
+						</div>
+							</div>
+							
+					<div th:if="${app.certificateId != null}">		
+							<!-- Registration Certificate -->
+							<div id="myModal" class="modal fade  in" >
+								<div class="modal-dialog" style="width:1000px;">
+									<!-- Modal content-->
+									<div class="modal-content">
+										<div class="modal-header">
+											<button type="button" class="close" data-dismiss="modal">×</button>
+											<h4 class="modal-title"></h4>
+										</div>
+										<div class="modal-body">
+											<div class="maindiv-preview" style="margin-top: 0px;" th:utext="${app.certificateId.registerCertificate}"></div>
+										</div>
+											<div style="text-align:center;margin-bottom:5px">
+											<button id="registration" class="btn btn-primary rectborder print"> Print </button>
+											</div>
+											</div>
+										</div>
+									</div>
+								
+							
+							
+							<!-- Insurance Certificate -->
+							<div id="InsuranceCertificate" class="modal fade  in" style="background-color:#fff" >
+								 <div class="modal-dialog" style="width:1000px;">
+									<!-- Modal content -->
+									<div class="modal-content">
+										<div class="modal-header">
+											<button type="button" class="close" data-dismiss="modal">×</button>
+											<h4 class="modal-title"></h4>
+										</div>
+										<div class="modal-body">
+											<div class="maindiv-preview" style="margin-top: 0px;" th:utext="${app.certificateId.insuranceCertificate}"></div>
+									</div>
+										<div style="text-align:center;margin-bottom:5px">
+											<button id="insurance" class="btn btn-primary rectborder print"> Print </button>
+										</div>
+									</div>
+								</div> 
+							</div>	
+							</div>		
+								<div class="column" th:unless="${SearchModeON}">
+									<div class="form-group text-center">
+										   <a th:href="@{/application/list/applications}"><button type="button" id="cancel" class="btn btn-primary rectborder">Cancel</button></a>  
+									 </div> 
+								</div>
+								<div class="column" th:if="${SearchModeON}">
+									<div class="form-group text-center">
+										   <a th:href="@{/renewApplication/cancel(plate=${app.appmaster.vehicleId.plateNumber})}"><button type="button" id="cancel" class="btn btn-primary rectborder">Cancel</button></a>  
+									 </div> 
+								</div>
+							<!-- </div> -->
+							
+						<!-- </div> -->
+						</form>
+					</div>
+				</div>
+			</div>
+			</div>
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

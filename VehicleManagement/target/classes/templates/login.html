@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment">
+
+</head>
+
+<body class="bgimage">
+
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<script type="text/javascript">
+
+var onloadCallback = function() {
+            grecaptcha.render('html_element', {
+            'sitekey' : '6Ld4mdsaAAAAAKuVJ3YLsKFCReWwKLjrqQ4BlSoy'
+          });
+        };
+        onloadCallback();
+
+		function placeOrder(form){
+			if(grecaptcha.getResponse() == "") {
+				//alert('error')
+				document.getElementById('captchaErrr').innerHTML="Captcha invalid, please verify";
+  } else { 
+	
+	form.submit();
+  }
+}
+
+                   </script>
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12 col-xs-12">
+				<div class="panel panel-default log-panel">
+					<div class="panel-heading" style="background-color: white;">Login</div>
+					<div class="panel-body" style="margin: 15px;">
+						<form th:action="@{/login}" method="POST" style="width: 100%;">
+							<div class="form-group">
+								<label for="exampleInputEmail1"></label> <input type="text"
+									id="email" name="email" th:placeholder="Email"
+									class="form-control" /> <br />
+							</div>
+							<div class="form-group" style="margin-bottom: 0px;">
+								<label for="exampleInputPassword1"></label> <input
+									type="password" th:placeholder="Password" id="password"
+									name="password" class="form-control" /> <br />
+							</div>
+							<!-- <div class="form-group fg-pswd" >
+							<a th:href="@{/forgetpassword}" >Forgot password?</a>
+						</div> -->
+							<br />
+							<p id="captchaErrr" style="font-size: 20; color: #FF1C19;"></p>
+							<div align="center" th:if="${param.error}">
+								<p style="font-size: 20; color: #FF1C19;">Email or Password
+									invalid, please verify</p>
+							</div>
+
+							<div id="html_element"></div>
+							<button onClick="placeOrder(this.form)" id="login-submit"
+								type="button" style="width: 100%;" class="btn btn-primary">Sign
+								In</button>
+						</form>
+						<script
+							src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit"
+							async defer>
+                        </script>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer th:replace="fragments/footer :: footerFragment"></footer>
+
+</body>
+</html>

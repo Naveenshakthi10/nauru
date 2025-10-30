@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv mainfoot"> 
+		
+			<div id="flipkart-navbar" style="width:100%;margin: 100px 10px;height:200px;">
+    <div class="" style="width:100%;">
+        <div class="form-group" style="padding: 25px;">
+          
+            <div class="flipkart-navbar-search smallsearch col-sm-8 col-xs-11" style="margin: 0 auto;float: none;">
+               <form autocomplete="on" action="/pdf/getrentalreport" method="post"class="form-horizontal"
+						role="form">
+                <div class="report">
+               <!--   <div class="labalReport" style="margin-left:60px;">
+                 <input type="radio"  name="mode" id="datewise" path="" value="date" class="options"/><label for="r12" > Date </label>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+                 <input  type="radio"  name="mode" id="cust_name" path="" value="customer" class="options"/> <label  for="r22" > Customer </label>
+                </div>   -->
+                 <div class="labalReport">
+                 <input type="radio"  name="datetype" id="today" path="" value="today" class="day_type" /><label for="r12" > Today </label>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+                 <input  type="radio"  name="datetype" id="allreport" path="" value="all" class="day_type"/> <label  for="r22" > All </label>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+                 <input  type="radio"  name="datetype" id="monthly" path="" value="monthly" class="day_type"/> <label  for="r22" > Monthly </label>
+                 
+                </div> 
+                     <div class="report-select">
+                     
+                 <label class="">   From </label>  <input  type="date"  name="fromdate" id="fromdate" class="date_field" />
+                 <label class=""> To </label>  <input   type="date"  name="todate" id=""  class="date_field"/>
+                  <span ><select name="type">
+                  <option value="all">All</option>
+                   <option value="expired">Expired</option>
+                  </select>
+                  </span> 
+                <!-- <label class="validation-message" style="color:red;" id="errormsg">Please fill this field</label>	 -->  
+                 </div>
+                 <!-- <label  class="validation-message" style="color:red;" id="errormsg">*Please select From Date and To Date</label>  -->
+                   <div class= "report-button">
+                   <button id="rental_report" class="flipkart-navbar-button col-sm-4 col-xs-10" > Download </button><!-- name="plateNumber" -->
+               		
+               </div>
+               </div>
+           		
+           		 <div> </div>
+           		
+    			 
+    			
+    		 </form>
+    	 </div>
+        </div>
+    </div>
+    			
+</div>
+			<!-- <div th:if="${!mview.empty}"> -->
+			<!-- 	<div ><label>Vehicle Make</label>
+				<input type="text" th:value="${mview[1]}">
+				</div>
+    			<div><label>Vehicle Model</label>
+    			<input type="text" th:value="${mview[0]}">
+    			</div> -->
+    		<!-- </div> -->
+    		
+    	<!--  	<div id="tab">
+    					<table class="table table-striped table-hover table-responsive table-condensed ">  
+							
+							<tr>
+						 		
+						  		<th> Vehicle Make </th>
+						  		<th> Vehicle Model </th>
+						  		<th> Plate Number </th>
+						  		<th> Owner Name </th>
+						  		<th> Vehicle Purpose </th>
+						  		
+						  	
+						  		
+						  		<th class="ndisplay">Renew</th>
+						  		<th class="ndisplay">View</th>
+						 	</tr>
+						 	<tbody id="search_results">
+						  	</tbody>
+						</table>
+    		
+    		</div>          -->
+    		
+    		
+		</div>
+	</div>
+			<footer th:replace="fragments/footer :: footerFragment"></footer>
+	
+	
+	</body>
+</html>

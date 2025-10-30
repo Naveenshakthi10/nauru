@@ -1,0 +1,15 @@
+.visa_letr_template_popup p font {
+    font-size: 14px !important;
+    line-height: 1.5;
+}
+visa_letr_template_popup p {
+    font-size: 14px !important;
+   /*  line-height: 1.5; */
+}
+.visa_letr_template_popup table tr td {
+    font-size: 12px !important;
+}
+.signimage{
+	width:100px !important;
+	height:100px !important;
+}

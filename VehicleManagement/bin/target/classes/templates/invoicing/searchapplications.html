@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<!-- 		<style>
+       .ui-autocomplete {
+            max-height: 200px;
+            overflow-y: auto;
+            /* prevent horizontal scrollbar */
+            overflow-x: hidden;
+            /* add padding to account for vertical scrollbar */
+            padding-right: 20px;
+        } 
+</style> -->
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv mainfoot"> 
+		
+			<div id="flipkart-navbar" style="width:100%;margin: 100px 10px;">
+    <div class="container" style="width:100%;">
+        <div class="row row2" style="padding: 40px;">
+          
+            <div class="flipkart-navbar-search smallsearch col-sm-8 col-xs-11" style="margin: 0 auto;float: none;">
+               <form autocomplete="on" action="#" th:action="@{/application/generate/invoice}"
+						 method="post" class="form-horizontal"
+						role="form">
+                <div class="row">
+                    <input class="flipkart-navbar-input col-sm-10 col-xs-8" type="" placeholder="Owner/Organisation name" name="name" id="in" path="" value="" autofocus="autofocus"/>
+                   <button id="search" class="flipkart-navbar-button col-sm-2 col-xs-4"> Search </button>
+               		
+                </div>
+               
+           		 <br>
+           	
+    		 </form>
+    	 </div>
+        </div>
+    </div>
+</div>
+			
+		
+		</div>
+	</div>
+	
+	<footer th:replace="fragments/footer :: footerFragment"></footer>
+	</body>
+</html>

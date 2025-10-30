@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1>License Registration</h1>
+					<br>
+					<br>
+					<div class="form-class-nw" >
+					<form autocomplete="off" action="#" th:action="@{/license/application/edit}"
+						th:object="${license}" method="post" class="form-horizontal">
+						
+						
+							<input type="hidden" th:field="${license.id}"  placeholder="License Reg No" class="form-control">
+							
+						
+
+   				   <div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">License Reg No</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" disabled="disabled" th:field="${license.licenseRegNo}"  placeholder="License Reg No" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('licenseRegNo')}" th:errors="*{licenseRegNo}" class="validation-message col-sm-3 col-xs-12"></label>
+							
+						</div>
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Name </label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" disabled="disabled" th:field="${license.name}"  placeholder="Name" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('age')}" th:errors="*{age}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Age</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="number" disabled="disabled" th:field="${license.age}"  placeholder="Age" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">Date Of Birth</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="date" disabled="disabled" th:field="${license.dateOfBirth}"  placeholder="Date Of Birth" class="form-control">
+							</div>
+							<label  th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}" class="validation-message col-sm-3 col-xs-12"></label>
+							
+						</div>
+						
+						<div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">Email</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="email"  disabled="disabled" th:field="${license.email}"  placeholder="Email" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="validation-message col-sm-3 col-xs-12"></label>
+						</div>
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('bloodGroup')}" th:errors="*{bloodGroup}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="bloodGroup">Blood Group</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text"disabled="disabled" th:field="${license.bloodGroup}"  placeholder="Blood Group" class="form-control">
+							</div>
+						</div>
+						
+						<div class="form-group">
+							
+							<label class="col-sm-4 col-xs-12" for="mobileNo">Mobile Number</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="number" disabled="disabled" th:field="${license.mobileNo}"  placeholder="Mobile No" class="form-control">
+							</div>
+							<label th:if="${#fields.hasErrors('mobileNo')}" th:errors="*{mobileNo}" class="validation-message col-sm-3 col-xs-12"></label>
+						</div>
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="address">Address</label>
+							<div class="col-sm-5 col-xs-10">
+							<textarea   placeholder="Address" disabled="disabled" th:field="${license.address}" class="form-control"></textarea>
+							</div>
+						</div>
+						
+						
+						
+						
+						
+						<div class="form-group text-center">
+<!-- 							  <button type="submit" class="btn btn-primary rectborder">Submit</button> -->
+							   <a th:href="@{/license/list/application}"><button type="button" id="cancel" class="btn btn-primary rectborder">Cancel</button></a>  
+						 </div> 
+					</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

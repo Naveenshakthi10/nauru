@@ -1,0 +1,127 @@
+<nav th:fragment="menuFragment" class="navbar navbar-default">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed cust-ui-bt" 
+      data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+       <span class="sr-only">Toggle navigation</span> 
+       <span class="icon-bar"></span> 
+       <span class="icon-bar"></span> 
+       <span class="icon-bar"></span> 
+      </button>
+     </div>
+     <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">  
+     <ul class="nav navbar-nav">  
+         <li class="dropdown"><a class="dropdown-toggle"  th:href="@{/dashboard/dashboard/charts}">Dashboard
+<!--           <span class="caret"></span>
+ -->         </a>
+         	<!-- <ul class="dropdown-menu">
+         		<li><a th:href="@{/dashboard/dashboard/charts}"> Dashboard </a></li> 
+         	</ul> -->
+         
+         </li>  
+         
+         <li class="dropdown">
+    		<a class="dropdown-toggle" data-toggle="dropdown" href="#">Application
+    		<span class="caret"></span></a>
+    		<ul class="dropdown-menu">
+    		<li><a th:href="@{/application/list/applications}"> List Applications </a></li>
+    		<li sec:authorize="hasAnyAuthority('ADMIN','SUPERVISIOR','OFFICER','MANAGER')"><a th:href="@{/application/new}"> New Application </a></li>
+
+    			<li><a th:href="@{/application/list/rentalapplications}"> Rental Permit List</a></li>
+
+    		<li><a th:href="@{/application/new/rentalpermit}"> New Rental Permit</a></li>
+    		
+    		
+       		
+      	</ul>
+    	</li>
+    	
+    	 <!-- <li class="dropdown">
+    		<a class="dropdown-toggle" data-toggle="dropdown" href="#">Insurance Management
+    		<span class="caret"></span></a>
+    		<ul class="dropdown-menu">
+    		<li><a th:href="@{/insurance/listinsurance}">List Applications</a></li>
+       		<li><a th:href="@{/insurance/newapplication}">New Insurance</a></li>
+      	</ul>
+    	</li> -->
+
+       <li class="dropdown" sec:authorize="hasAnyAuthority('ADMIN','SUPERVISIOR','OFFICER','MANAGER')">
+      	<a class="dropdown-toggle" data-toggle="dropdown" href="#">Invoicing
+      	<span class="caret"></span>
+      	</a>
+      	<ul class="dropdown-menu">
+      		 <li><a th:href="@{/application/generate/invoice}">Generate Invoice</a></li>
+      		 <li><a  th:href="@{/application/invoice/CustomInvoice}">  Custom Invoices </a></li>
+      		  <li><a th:href="@{/application/invoice/list}"> List Invoices </a></li>
+      	</ul>
+      	
+      	</li>  
+      	
+      <!-- 	<li class="dropdown">
+      	<a class="dropdown-toggle" data-toggle="dropdown" href="#">Owners
+      	<span class="caret"></span>
+      	</a>
+      	<ul class="dropdown-menu">
+      		 <li><a th:href="@{/application/add/owner}"> Add Owner</a></li>
+      		  <li><a th:href="@{/application/owners/list}"> List Owners </a></li>
+      	</ul>
+      	
+      	</li>   -->
+      	
+
+
+       <li sec:authorize="hasAuthority('ADMIN')" class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Administration
+
+        <span class="caret"></span></a> 
+       <ul class="dropdown-menu">
+       	<li><a th:href="@{/registration}"> Add New User</a></li>
+       	<li><a th:href="@{/admin/users/list}"> List Users </a></li>
+       	
+       	<li><a th:href="@{/admin/vehicle/classification/new}"> Add New Classification </a></li>
+       	<li><a th:href="@{/admin/vehicle/classification/lists}"> List Classifications  </a></li>
+       	
+       	<li><a th:href="@{/admin/vehicle/miscellaneous/fee/add}"> Add Miscellaneous Fee </a></li>
+       	<li><a th:href="@{/admin/vehicle/miscellaneous/fee/list}"> List Miscellaneous Fee  </a> </li>
+       	<li><a th:href="@{/admin/vehicle/settings}">Approval Settings  </a> </li>
+       </ul>
+       
+       </li>  
+      	
+      	
+      	 <li class="dropdown">
+    		<a class="dropdown-toggle" data-toggle="dropdown" href="#">Reports
+    		<span class="caret"></span></a>
+    		<ul class="dropdown-menu">
+    		<li sec:authorize="hasAnyAuthority('ADMIN','SUPERVISIOR','OFFICER','MANAGER')"><a th:href="@{/reportWithInvoice}">Report With Invoice </a></li>
+       		<li ><a th:href="@{/report}">Report Without Invoice </a></li>
+       		<li ><a th:href="@{/expiredreport}">Expired Report </a></li>
+       		<li ><a th:href="@{/customerreport}">Customer Report </a></li>
+       		<li ><a th:href="@{/getrentalreport}">Rental Reports </a></li>
+      	</ul>
+    	</li>
+      	
+     <!--  <li><a  class="dropdown-toggle" th:href="@{/report}" >Reports</a></li>  -->
+      
+       <li sec:authorize="hasAnyAuthority('ADMIN','SUPERVISIOR','OFFICER','MANAGER')"><a  class="dropdown-toggle" th:href="@{/search}">Search</a></li> 
+      
+      <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">My Account
+      <span class="caret"></span>
+      </a>
+      		<ul class="dropdown-menu">
+			    
+			     <li sec:authorize="hasAuthority('ADMIN')" ><a href="#" onclick="window.open('/media/User_Guide/Admin_Guide.pdf')"> User Guide </a></li>
+			     <li sec:authorize="hasAuthority('ADMIN')" ><a href="#" onclick="window.open('/media/User_Guide/Technical_Document.pdf')"> Technical Document </a></li>
+			     <li sec:authorize="hasAuthority('SUPERVISIOR')" ><a href="#" onclick="window.open('/media/User_Guide/Supervisor_Guide.pdf')"> User Guide  </a></li>
+				 <li sec:authorize="hasAuthority('MANAGER')" ><a href="#" onclick="window.open('/media/User_Guide/Manager_Guide.pdf')"> User Guide  </a></li>
+			     <li sec:authorize="hasAuthority('OFFICER')" ><a href="#" onclick="window.open('/media/User_Guide/Officer_Guide.pdf')"> User Guide  </a></li>
+			    
+			     <li><a th:href="@{/passwordChange}"> Change Password</a></li>      
+			     <li><a th:href="@{/logout}"> Logout </a></li>   
+			     
+		    </ul>
+      
+      </li> 
+     </ul>  
+   
+   </div>  
+ </nav> 
+    <!--menubar***Stop-->

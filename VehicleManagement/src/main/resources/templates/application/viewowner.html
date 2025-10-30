@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<!-- Your Code goes here -->
+					<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1> Add Owner </h1>
+					<div class="form-class-nw" >
+		 			<form autocomplete="on" action="#" th:action="@{/add/owner}"
+						th:object="${owner}" method="post" class="form-horizontal"
+						role="form">
+						
+						<input type="hidden" th:field="${owner.Id}" />
+						
+						 <div class="form-group"> 
+							<label th:if="${owner.name}" th:errors="${owner.name}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Type  </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    	<input type="text" th:field="${owner.name}" placeholder="Name" class="form-control"/> 
+						    	
+						    </div> 
+						</div> 
+						
+						
+						<div class="form-group"> 
+							<label th:if="${owner.phoneNumber}" th:errors="${owner.phoneNumber}"
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name"> Vehicle Type  </label>  
+						    <div class="col-sm-5 col-xs-10">
+						    <input type="text" th:field="${owner.phoneNumber}" placeholder=" Phone" class="form-control"/>
+						    </div> 
+						</div>
+						
+						<div class="form-group">
+										<label th:if="${#fields.hasErrors('gender')}" th:errors="${owner.gender}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Gender </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="gender" th:field="${owner.gender}" class="form-control">
+									   			<option value="no">select</option> 
+										    	<option value="Male">Male</option>
+										    	<option value="Female">Female</option>
+										     	<option value="Others">Others</option>	 				  
+										 	</select>
+										</div>
+									</div>
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('bloodGroup')}" th:errors="${owner.bloodGroup}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Gender </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="blood" th:field="${owner.bloodGroup}" class="form-control">
+									   			<option value="">select</option> 
+										    	<option value="A+">A+</option>
+										     	<option value="B+">B+</option>	 
+										     	<option value="O+">O+</option>	
+										     	<option value="AB+">AB+</option>		
+										     	<option value="A-">A-</option>
+										     	<option value="B-">B-</option>	 
+										     	<option value="O-">O-</option>	
+										     	<option value="AB-">AB-</option>			 				  
+										 	</select>
+										</div>
+									</div>
+									
+						<div class="form-group">
+										<label th:if="${#fields.hasErrors('Address')}" th:errors="${owner.Address}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Address </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea  th:field="${owner.Address}" placeholder="Address" class="form-control"></textarea>
+										</div>
+									</div>
+									
+						<div class="form-group">
+									<label th:if="${#fields.hasErrors('isOrganisation')}" th:errors="${owner.isOrganisation}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Is Organisation </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="isOrganisation" th:field="${owner.isOrganisation}" class="form-control">
+									    	<option value="1">Yes</option>
+									    	<option value="0">No</option>
+										</select>
+									</div>
+								</div>
+						<div class="form-group text-center">
+							   <a th:href="@{/application/owners/list}"><button type="button" id="cancel" class="btn btn-primary rectborder">Cancel</button></a>  
+						 </div> 
+					</form> 
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

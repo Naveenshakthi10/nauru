@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv mainfoot"> 
+		
+			<div id="flipkart-navbar" style="width:100%;margin: 100px 10px;height:190px;">
+    <div class="container" style="width:100%;">
+        <div class="form-group" style="padding: 25px;">
+          
+            <div class="flipkart-navbar-search smallsearch col-sm-8 col-xs-11" style="margin: 0 auto;float: none;"> 
+               <form autocomplete="on" class="form-horizontal" action="#"  enctype="multipart/form-data" th:action="@{/pdf/backup}" method="post"
+						role="form">
+               
+                <div class= "report-button">
+                <input class=" " type="file" name="file"  id="files"  />
+                </div>
+                   
+                     <div class= "report-button">
+                 
+                   <button type="submit"  value="Submit"  id="backup_new" class="flipkart-navbar-button col-sm-4 col-xs-10" > Import </button>
+               		
+               </div>
+           
+           		
+           		 <div> </div>
+           		
+    			 
+    			
+    		 </form>
+    	 </div>
+        </div>
+    </div>
+    			
+</div>
+			<!-- <div th:if="${!mview.empty}"> -->
+			<!-- 	<div ><label>Vehicle Make</label>
+				<input type="text" th:value="${mview[1]}">
+				</div>
+    			<div><label>Vehicle Model</label>
+    			<input type="text" th:value="${mview[0]}">
+    			</div> -->
+    		<!-- </div> -->
+    		
+    	<!--  	<div id="tab">
+    					<table class="table table-striped table-hover table-responsive table-condensed ">  
+							
+							<tr>
+						 		
+						  		<th> Vehicle Make </th>
+						  		<th> Vehicle Model </th>
+						  		<th> Plate Number </th>
+						  		<th> Owner Name </th>
+						  		<th> Vehicle Purpose </th>
+						  		
+						  	
+						  		
+						  		<th class="ndisplay">Renew</th>
+						  		<th class="ndisplay">View</th>
+						 	</tr>
+						 	<tbody id="search_results">
+						  	</tbody>
+						</table>
+    		
+    		</div>          -->
+    		
+    		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

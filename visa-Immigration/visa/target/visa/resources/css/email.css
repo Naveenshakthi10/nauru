@@ -1,0 +1,83 @@
+  .inv3{
+	border:1px solid green;
+	
+	width:25% !important;
+	float:left;
+}
+.inv4{
+	width:75% !important;
+	float:left
+} 
+/* .bordercl{
+	width:100% !important;
+}
+ */
+
+.table > tbody > tr > td {
+
+    border: 0;
+}
+.subtotalinv {
+    padding-right: 50px !important;
+}
+.totalinv {
+    padding-right: 50px !important;
+}
+table.table.table-striped.tableinv {
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+} 
+
+
+
+
+
+  .invtemplate_to {	        	  
+	float:left !important;
+	width:100% !important;
+	border: 1px solid #B0C4DE !important;
+	/* border-radius: 20px;  
+	padding: 30px 10px; */
+	}
+.invtemplate_date {
+	/* float:right !important;
+	width:50% !important;
+	border: 1px solid #B0C4DE !important;
+	border-radius: 20px;
+	padding: 30px 10px; */
+	display:none;
+	}
+	 .invtemplate_to_date {
+	 margin-top: 50px;	        
+ 	 height: 25% !important; 
+ 	 width: 100% !important;
+ }  
+.inv_topdiv {
+	height: 160px !important;
+	width: 90% !important; 
+    }	
+.invoice_template_append{
+}
+.table tbody tr th {
+	border: 1px solid #D3D3D3;
+}		
+.table tbody tr td{
+	vertical-align: middle;
+	word-wrap: break-word;
+	border: 1px solid #D3D3D3;
+}
+.inv_acc_details{
+float:left !important;
+}
+.invoice_template_append {
+width: 90% !important; 
+margin: 0 auto !important;
+}	
+table.table.table-striped.tableinv{   				
+	 width:90% !important;
+	margin:0 auto !important;
+}
+.table_invtemplate{
+	width:90% !important; 
+	 color:#ff0000;
+} 

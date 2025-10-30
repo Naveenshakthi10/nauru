@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+
+<body>
+
+	<header th:replace="fragments/loginHeader :: headerFragment">
+	 </header>
+	
+	<style>
+.modal-content {
+background-color: #2c333a6b  !important;
+}
+</style>
+	
+
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+<!-- 	<form autocomplete="on"  th:action="@{/invoicesearchWordReport}" -->
+<!-- 						 method="post" class="form-horizontal" -->
+<!-- 						role="form"> -->
+						<input type="hidden" name="filterBy" value="name">
+						
+						
+						
+						<div id="datas">
+                   </div>
+						
+	<div class="container">
+		<div class="maindiv mainfoot"> 
+		
+			<div id="flipkart-navbar" style="width:100%;margin: 100px 10px;">
+    <div class="container" style="width:100%;">
+        <div class="row row2" style="padding: 40px;">
+           <div class="labalReport" style="
+    margin-left: 37%;">
+                 <input type="radio"  name="type" id="s14" path="" checked="checked" value="1" /><label for="s12" style=" color: white;  margin-left: 2%;"> Registration </label>&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+                 <input  type="radio"  name="type" id="s24" path="" value="0" /> <label  for="s22" style=" color: white; margin-left: 1%;" > Rental </label>
+                </div> 
+            <div class="flipkart-navbar-search smallsearch col-sm-8 col-xs-11" style="margin: 0 auto;float: none;">
+                <div class="row">
+                    <input class="searchValue flipkart-navbar-input col-sm-10 col-xs-8" type="text" placeholder="Owner Name" name="searchValue" id="ownerName"  value="" autofocus="autofocus"/>
+                   <button  id="searchPdfreport" style="margin-right: -17%;" class="flipkart-navbar-button col-sm-2 col-xs-4"> Search </button>
+               		
+                </div>
+               
+           		 <br>
+<!--            		 <div th:if="${searchvalue}" th:text="${searchvalue}" style=" margin-left: 43%;color:red;"></div> -->
+<!--            		  <div th:if="${returnNull}" th:text="${returnNull==null}" style=" margin-left: 43%;color:red;">ndihbsdhfbhoshsbhsfsfhs h fdf ds</div> -->
+<!--            	<div th:if="${searchfailed}" th:text="${searchfailed}" style=" margin-left: 43%;color:red;"></div> -->
+<!--     		 </form> -->
+    	 </div>
+        </div>
+    </div>
+</div>
+		
+			
+		
+		</div>
+	</div>
+	
+	
+	
+
+<div class="blur">
+
+<div id="show" class="" ></div>
+</div>
+	
+	<footer th:replace="fragments/footer :: footerFragment"></footer>
+	</body>
+	
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div id="wrapper" th:fragment="headerFragment">
+	    <div class="contain">
+			<div class="page-header header1">
+				<div class="container">       
+			    	<div class="row">  
+			            <div class="col-xs-12 col-sm-6 head-logo-imgg">
+			            <a href="#">
+			                <img id="logo" th:src="@{/images/Nauru_Logo.png}" class="img-thumbnail" alt="abc" width="300" height="250"/>
+			                </a>
+			            </div>  
+			            <div class="col-xs-12 col-sm-5 head-logo-imgg">
+			            <a href="#">
+			              <img id="right-head" th:src="@{/images/nauruheading.png}" class="img-thumbnail" alt="abc" width="300" height="250"/>
+			              </a><!-- nauru_transport -->
+			            </div> 
+			            	<div class="col-xs-12 col-sm-1">
+				        		<span class="user-logged-in1 username_login" th:utext="${userName}"></span> 
+				       		</div>		            
+			            
+			        </div>   			      
+                </div>    
+		    </div>
+	    </div>
+	</div>
+	</html>

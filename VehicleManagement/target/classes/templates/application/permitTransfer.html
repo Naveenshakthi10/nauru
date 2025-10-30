@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment">
+
+
+</head>
+<style>
+.ui-autocomplete {
+	max-height: 200px;
+	overflow-y: auto;
+	/* prevent horizontal scrollbar */
+	overflow-x: hidden;
+	/* add padding to account for vertical scrollbar */
+	padding-right: 20px;
+}
+
+.subtable {
+	margin-left: -45px;
+	width: 1007px;
+}
+
+.errorlabel {
+	color: red;
+	'
+}
+</style>
+<!-- <script>
+function validateForm() {
+    var x = document.forms["myForm"]["appmaster.vehicleId.vehicleMake"].value;
+    if (x == "") {
+        alert("Name must be filled out");
+        return false;
+    }
+   
+}
+</script> -->
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+
+	<div class="container">
+		<div class="maindiv">
+			<div class="panel panel-default panel-style">
+				<div class="panel-body">
+					<p th:utext="${Sucess}"></p>
+					<div class="tbll">
+						<h1>Permit Transfer</h1>
+						<p th:if="${registered}" th:text="${registered}"
+							id="registerSuccess"></p>
+
+						<br> <br>
+						<div class="form-class-nw">
+							<form autocomplete="on" id="newPermitTransfer" th:action="@{#}"
+								th:object="${rental}" method="post" class="form-horizontal"
+								role="form" name="newapp"  >
+
+<!-- <input type ="file" id="userSignature" name="file" > -->
+
+
+
+
+
+
+
+
+
+
+<!-- <input type ="hidden" id="userSignatureData" name="fileData" > -->
+
+
+
+								
+
+								<!-- 								************************************************************************ -->
+<!-- 								<h1>Permit Transfer</h1> -->
+
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.name_bussiness_transfer')}"
+											th:errors="*{ownerId.name_bussiness_transfer}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Name of
+											Business </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text"
+												th:field="*{ownerId.name_bussiness_transfer}"
+												id="name_bussiness_transfer" placeholder="Name of Business"
+												class="form-control">
+										</div>
+										<div id="bussinessError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.current_owner_transfer')}"
+											th:errors="*{ownerId.current_owner_transfer}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Name of current owner </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text"
+												th:field="*{ownerId.current_owner_transfer}"
+												id="current_owner_transfer" placeholder="Name of current owner"
+												class="form-control">
+										</div>
+										<div id="transferError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.license_no_transfer')}"
+											th:errors="*{ownerId.license_no_transfer}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Driver’s
+											License No </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.license_no_transfer}"
+												id="license_no_transfer" placeholder="Driver’s License No"
+												class="form-control">
+										</div>
+										<div id="licenseError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.cessation_date_transfer')}"
+											th:errors="*{ownerId.cessation_date_transfer}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Cessation date
+										</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text"
+												th:field="*{ownerId.cessation_date_transfer}"
+												id="cessation_date_transfer" placeholder="Cessation date"
+												class="validdate form-control" readonly="readonly">
+										</div>
+										<div id="cssationError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.reason_cessation_transfer')}"
+											th:errors="*{ownerId.reason_cessation_transfer}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Reason for
+											cessation </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text"
+												th:field="*{ownerId.reason_cessation_transfer}"
+												id="reason_cessation_transfer"
+												placeholder="Reason for cessation" class="form-control">
+										</div>
+										<div id="cssationReasonError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.permit_period_transfer')}"
+											th:errors="*{ownerId.permit_period_transfer}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Period
+											remaining for permit </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text"
+												th:field="*{ownerId.permit_period_transfer}"
+												id="permit_period_transfer"
+												placeholder="Period remaining for permit"
+												class="form-control">
+										</div>
+										<div id="periodTransferError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+
+
+
+<!-- 
+
+								<h1>Amendments To Existing Permit</h1>
+
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											th:if="${#fields.hasErrors('ownerId.type_changes_permit')}"
+											th:errors="*{ownerId.type_changes_permit}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Type of
+											changes[s] </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.type_changes_permit}"
+												id="type_changes_permit" placeholder="Type of changes[s]"
+												class="form-control">
+										</div>
+										<div id="changeError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.reason_permit')}"
+											th:errors="*{ownerId.reason_permit}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Reason </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.reason_permit}"
+												id="reason_permit" placeholder="Reason" class="form-control">
+										</div>
+										<div id="reasonError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.details_permit')}"
+											th:errors="*{ownerId.details_permit}"
+											class="validation-message" style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Details </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.details_permit}"
+												id="details_permit" placeholder="Reason for cessation"
+												class="form-control">
+										</div>
+										<div id="detailsError" class="errorlabel"></div>
+
+									</div>
+								</div>
+
+								<h1>Official Use Only</h1>
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('application_status')}"
+											th:errors="*{application_status}" class="validation-message"
+											style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="phone">Application
+											vetted </label>
+										<div class="col-sm-5 col-xs-10" id="">
+											<input type="radio" name="application_status" value="1"
+												checked /> Complete &nbsp;&nbsp; <input type="radio"
+												name="application_status" value="2" /> Incomplete <input
+												type="radio" name="application_status" value="3" /> Pending
+										</div>
+
+									</div>
+								</div>
+
+
+
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appVetted_remarks')}"
+											th:errors="*{appVetted_remarks}" class="validation-message"
+											style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Remarks </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea th:field="*{appVetted_remarks}"
+												placeholder="remarks" class="form-control"
+												id="appVetted_remarks"></textarea>
+										</div>
+										<div id="appVetted_remarksError" class="errorlabel"></div>
+
+									</div>
+
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('fee_paid')}"
+											th:errors="*{fee_paid}" class="validation-message"
+											style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="phone">Fee Paid </label>
+										<div class="col-sm-5 col-xs-10" id="">
+											<input disabled="disabled" type="radio" name="fee_paid"
+												value="1" checked /> Yes &nbsp;&nbsp; <input
+												disabled="disabled" type="radio" name="fee_paid" value="0" />
+											No
+										</div>
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('decision')}"
+											th:errors="*{decision}" class="validation-message"
+											style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="phone">Decision </label>
+										<div class="col-sm-5 col-xs-10" id="">
+											<input readonly="readonly" type="radio" name="decision"
+												value="1" checked /> Approved &nbsp;&nbsp; <input
+												readonly="readonly" type="radio" name="decision" value="0" />
+											Not Approved
+										</div>
+
+									</div>
+								</div>
+
+
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('decision_remarks')}"
+											th:errors="*{decision_remarks}" class="validation-message"
+											style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Remarks </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea th:field="*{decision_remarks}"
+												placeholder="remarks" class="form-control"
+												id="decision_remarks"></textarea>
+										</div>
+										<div id="decision_remarksError" class="errorlabel"></div>
+
+									</div>
+
+								</div>
+ -->
+
+								<div class="column">
+									<div class="form-group text-center">
+										<button type="button" class="btn btn-primary rectborder"
+											id="rental_submit">Submit</button>
+										<a th:href="@{/application/list/rentalapplications}"><button
+												type="button" id="cancel"
+												class=" btn btn-primary rectborder">Cancel</button></a>
+									</div>
+								</div>
+
+
+								<!-- </div> -->
+								<!-- </div> -->
+
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="rentalInvoice" class="modal fade in">
+		<div class="modal-dialog" style="width: 1000px;">
+
+			<!-- Modal content-->
+			<div class="modal-content">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal">×</button>
+					<h4 class="modal-title"></h4>
+				</div>
+				<div class="modal-body">
+
+
+					<div class="maindiv-preview" style="width: 900px;">
+
+
+
+						<!--   APPENDING -->
+						<div class="invoice_template_append"></div>
+
+
+
+
+
+
+
+
+						<div class="form-group text-center">
+							<!-- <button type="button" class="btn btn-primary rectborder inv_print_pop" id="inv_print" disabled="disabled"> Print </button>
+						    	<button type="button" class="btn btn-primary rectborder inv_email" id="inv_email" data-id="new1_9137" disabled="disabled"> Send Email</button>new1_9137 -->
+							<button id="submit_rental" type="button"
+								class="btn btn-primary rectborder">Submit</button>
+							<button class="btn btn-primary rectborder" id="" type="button"
+								data-dismiss="modal" aria-label="Close">Close</button>
+							<!-- <button type="button" class="btn btn-primary rectborder" >Cancel</button> -->
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+	</div>
+
+	<footer th:replace="fragments/footer :: footerFragment"></footer>
+
+</body>
+</html>

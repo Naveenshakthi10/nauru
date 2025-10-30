@@ -1,0 +1,726 @@
+
+<html>
+<!-- <head th:if="${mode=='print'}" th:replace="fragments/rental_pdf_head :: headFragment"></head>
+ -->
+<div th:if="${mode=='print'}" th:remove="tag">
+ <head  th:replace="'fragments/rentalhead'  :: rentalHead ">
+ 
+ </div>
+ 
+
+
+<body>
+
+
+
+
+    
+
+<!--Page 1-->
+<!-- <div style="text-align: right;  " class="cls_paginate"><span class="cls_paginate">Page </span><span class="cls_paginate">1</span><span class="cls_paginate"> of </span><span class="cls_paginate">6</span></div>
+ -->
+<div style="border: 2px solid #000; padding: 6px;  height:100%; width:192mm; margin-right:auto;  margin-top:10px;   " class="pdf_page_first" >
+
+<div style="display:block;margin-left: auto;margin-right: auto;width:20%;" class="pdf_image">
+<img  src="/images/preview_logo.png" class="logo-img1"/>
+</div>
+
+<div  style="text-align: center;" class="cls_004"><span class="cls_004">REPUBLIC OF NAURU</span></div>
+<div style="text-align: center;" class="cls_005"><span class="cls_005">Application for Taxi or Rental Car Permit</span></div>
+<div style="text-align: center;" class="cls_005"><span class="cls_005">First Issue/Transfer/Amendment</span></div>
+<div style="text-align: right;  margin-right: 35px;" class="cls_007"><span class="cls_007">Motor Traffic Regulations S.L No. 10, 2014</span></div>
+<div style="text-align: center; border: 1px solid #000; background-color:#DEEAF6; border-radius: 5px; padding: 4px;"  class="cls_009"><span class="cls_009">FORM INFORMATION AND CHECKLIST</span></div>
+
+<div style="margin: 20px 20px 0 35px;">   
+ 
+<div class="cls_011"><span class="cls_011">Purpose: </span><span class="cls_012">A permit which authorises the use of a motor vehicle for the purposes of providing rental car services or</span></div>
+
+<div class="cls_012"><span class="cls_012">taxi services and the means by which this permit may be attained, transferred or amended.</span>
+</div>
+
+
+<div class="cls_013" style="margin-top:2mm;"><span class="cls_013">Information regarding the form:</span></div>
+<div class="cls_012" style="margin-top:2mm;"><span class="cls_012">This form is divided into 5 Parts.</span></div>
+<div class="cls_012" style="margin-top:2mm;"><span class="cls_012">Part A: Primarily for first time applicants, this part contains the following:</span></div>
+<div style="margin-left: 32px; margin-top:2mm;" class="cls_012"><span class="cls_012">Section 1: Personal details</span></div>
+<div style="margin-left: 32px;margin-top:2mm;" class="cls_012"><span class="cls_012">Section 2: Vehicle registration details.</span></div>
+<div class="cls_012" style="margin-top:2mm;"><span class="cls_012">Part B: Permit Transfer</span></div>
+<div class="cls_012" style="margin-top:2mm;"><span class="cls_012">Part C: Amendments to existing permit details</span></div>
+<div class="cls_012" style="margin-top:2mm;"><span class="cls_012">Part D: Declaration</span></div>
+<div class="cls_012" style="margin-top:2mm;"><span class="cls_012">Part E: For official use</span></div>
+<div class="cls_013" style="margin-top:2mm;"><span class="cls_013">Note:</span><span class="cls_012"> Permit transfer applicants (the recipients) are also required to complete Part A.</span></div>
+<div style="margin-left: 34px;" class="cls_012"><span class="cls_012">Applicants wishing to make amendments to an existing Permit must specify which sections in their original</span></div>
+<div style="margin-left: 34px;" class="cls_012"><span class="cls_012">application requires amendment.</span></div>
+
+<div class="cls_014" style="text-align: center; margin-top:2mm;" >REQUIREMENTS TO BE PROVIDED BY THE APPLICANT</div>
+
+<div class="cls_010" style="margin-top:5mm;"><span class="cls_012">1.&nbsp;</span>
+<span class="cls_012" >Completed application form. A statement relating to the business or proposed  business of the applicant should</span></div>
+<div class="cls_012" style="margin-left:20px;"><span class="cls_012">be clearly stated in the forms, together with the number of vehicles to be operated.</span>
+</div>
+
+<div class="cls_012"style="margin-top:2mm;"><span class="cls_012">2.&nbsp;</span>
+<span class="cls_012">If already operating a business, an applicant should also furnish a copy of the existing business licence.</span>
+</div>
+
+<div class="cls_012"style="margin-top:2mm;"><span class="cls_012">3.&nbsp;</span>
+<span class="cls_019" >In case of the applicant being a limited liability company - company registration certificate and memorandum</span></div>
+<div class="cls_019" style="margin-left:18px;"><span class="cls_019">and article of association to be provided and application form stamped with the common seal of the company,</span></div>
+<div class="cls_019" style="margin-left:18px;"><span class="cls_019">and signed by at least two  directors of the company.</span>
+</div>
+
+
+</div>
+</div>
+
+    <!--Page 2-->
+    <div th:if="${mode}=='generate'" id="main_pdf">
+    <div></div>
+    
+<!-- <div style="text-align: right;   " class="cls_paginate"><span class="cls_paginate">Page </span><span class="cls_paginate">2</span><span class="cls_paginate"> of </span><span class="cls_paginate">6</span></div>
+ -->
+<div style="border: 2px solid #000; padding: 10px;   height:100%; width:192mm; margin-right:auto; margin-top:10px; " class="pdf_page">
+<div style="text-align: center; border: 1px solid #000; background-color:#DEEAF6; border-radius: 5px; padding: 4px;"  class="cls_022"><span class="cls_022">PART A: Permit Application</span></div>
+
+<div >
+
+<div style="text-align: center; border-top: 2px solid #000;border-bottom: 2px solid #000; margin-top:20px; "  class="cls_024"><span class="cls_024">SECTION 1:  PERSONAL DETAILS</span></div>
+
+<div style="margin-top: 20px ;">
+<div style="margin-top: 30px ;">
+<div class="cls_011"><span class="cls_011">1. APPLICANTS NAME</span></div>
+
+<div style=" border-bottom: 1px solid #000;min-height:6mm;" th:text="${rental.ownerId.name}">
+XXXXXXXXXXXXX
+</div>
+
+<div class="cls_027"><span class="cls_027">Surname</span>
+<span class="cls_027" style="display: inline-block; margin-left: 60mm; ">Middle Name</span>
+<span class="cls_027" style="display:inline-block;float:right;  ">First Name</span>
+</div>
+
+</div>
+<!-- <div class="cls_027"></div>
+<div class="cls_028"></div> -->
+<div style="margin-top: 40px ;">
+<div class="cls_027"><span class="cls_027">Driver’s Licence No:</span></div>
+
+<div style=" border-bottom: 1px solid #000;min-height:6mm;" th:text="${rental.licenceNumber}">
+XXXXXXXXXXXXX
+</div>
+</div>
+
+<div style="margin-top: 40px ;">
+<div class="cls_002"><span class="cls_002">SEX:&nbsp;
+<span class="cls_029"><input type="checkbox"  style="margin-left:4mm;" readonly="true" th:checked="${rental.ownerId.gender}=='Male'"/></span><span class="cls_002">    Male</span>
+<span class="cls_029"><input type="checkbox"  style="margin-left:4mm;" th:checked="${rental.ownerId.gender}=='Female'"disabled="disabled"/></span><span class="cls_002">    Female</span>
+<span class="cls_029"><input type="checkbox"  style="margin-left:4mm;" th:checked="${rental.ownerId.gender}=='Others'"disabled="disabled"/></span><span class="cls_002">    Others</span></span></div>
+</div>
+
+<div style="margin-top: 40px ;">
+<div class="cls_011"><span class="cls_011">2. ADDRESS</span></div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;" th:text="${rental.ownerId.Address}">
+
+</div>
+</div>
+
+<div style="margin-top: 40px ;">
+<div class="cls_027"><span class="cls_027">Residential</span></div>
+<div style=" border-bottom: 1px solid #000; min-height:6mm;" th:text="${rental.ownerId.Address}">
+
+</div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;">
+
+</div>
+</div>
+
+<div style="margin-top: 40px ;">
+<div class="cls_027"><span class="cls_027">Phone No/e-mail</span></div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;" th:text="${rental.ownerId.phoneNumber}">
+XXXXXXXXXXXXX
+</div>
+</div>
+
+<div style="margin-top: 40px ;">
+<div class="cls_027"><span class="cls_027">Business</span></div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;" th:text="${rental.ownerId.Address}">
+XXXXXXXXXXXXX
+</div>
+</div>
+
+
+<div style="margin-top: 40px ;">
+<div class="cls_035"><span class="cls_035">3.</span><span class="cls_036"> </span><span class="cls_011">NAURU CITIZEN&nbsp;<span class="cls_037"><input type="checkbox"  style="margin-left:4mm;"  readonly="true" th:checked="${rental.nauruCitizen==1}"/></span><span class="cls_032">   Yes</span>
+<span class="cls_037"><input type="checkbox"  style="margin-left:4mm;" readonly="true" th:checked="${rental.nauruCitizen==0}"/></span><span class="cls_032"> No</span></span></div>
+</div>
+
+
+</div>
+</div>
+</div>
+
+    <!--Page 3-->
+<!-- <div style="text-align: right; " class="cls_paginate"><span class="cls_paginate">Page </span><span class="cls_paginate">3</span><span class="cls_paginate"> of </span><span class="cls_paginate">6</span></div>
+ -->
+<div style="border: 2px solid #000; padding: 10px;  height:100%; width:192mm; margin-right:auto;  margin-top:10px; " class="pdf_page">
+
+<div style="text-align: center; border-top: 2px solid #000;border-bottom: 2px solid #000; margin-top:20px; " class="cls_038"><span class="cls_038">SECTION 2: VEHICLE REGISTRATION DETAILS</span></div>
+
+<div class="cls_039" style="margin-top:5px;text-align:center;"><span class="cls_039">(Applicable only to vehicles already registered)</span></div>
+
+
+<div style="margin-top:20px;">
+
+<div style="margin-top:40px;">
+<div class="cls_011"><span class="cls_027">1.</span><span class="cls_027">Do you own any vehicle [s] that is [are] currently registered as a private vehicle? </span><span class="cls_041"><input type="checkbox" style="margin-left:3mm;"  readonly="true"/></span><span class="cls_042">   Yes</span>
+<span class="cls_041"><input type="checkbox" style="margin-left:3mm;"readonly="true"/></span><span class="cls_042"> No</span></div>
+</div>
+
+<div style="margin-top:40px;">
+<div class="cls_011"><span class="cls_012">2.</span><span class="cls_012">If yes give vehicle  registration number</span><span class="cls_020"> [s]</span></div>
+<div style=" border-bottom: 1px solid #000;min-height:5mm;" ></div>
+</div>
+
+<div style="margin-top:40px;">
+<div class="cls_035"><span class="cls_012">3.</span><span class="cls_012">How many are  to be used as Taxi or Rental vehicles?</span></div>
+
+<div style="margin-top:10px; margin-left:20px;">
+<div class="cls_043"><span class="cls_043">&#8226;</span><span class="cls_018"> </span><span class="cls_027">   Please note that vehicles currently registered as private vehicles must be granted this permit in order to also</span></div>
+<div class="cls_027" style="margin-left: 7px;"><span class="cls_027">operate as a rental vehicle or Taxi.</span></div>
+</div>
+
+</div>
+
+<div style="margin-top:40px;">
+<div class="cls_035"><span class="cls_027">4.</span><span class="cls_027">Details of place of business approved by the Registrar</span></div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;" th:text="${rental.ownerId.Address}">
+XXXXXXXXXXXXX
+</div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;">
+
+</div>
+</div>
+
+<div style="margin-top:40px;">
+<div class="cls_035"><span class="cls_027">5.</span><span class="cls_027">Details of all current permits / license approved in applicants name</span>
+</div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;">
+
+</div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;">
+
+</div>
+<div style=" border-bottom: 1px solid #000;min-height:6mm;">
+
+</div>
+</div>
+
+<div style="margin-top:60px; margin-left:20px;">
+<div class="cls_011"><span class="cls_011">IMPORTANT</span></div>
+<div class="cls_027"><span class="cls_027">A decision may be given solely on the information provided in this application and attachments.  Please bear in mind</span></div>
+<div class="cls_027"><span class="cls_027">that it is in your best interest to provide all available information in support of this application.</span></div>
+</div>
+
+</div>
+
+</div>
+
+    <!--Page 4-->
+    
+    <div th:each="rental: ${particulars}" th:remove="tag">
+<!-- <div style="text-align: right;  " class="cls_paginate"><span class="cls_paginate">Page </span><span class="cls_paginate">4</span><span class="cls_paginate"> of </span><span class="cls_paginate">6</span></div>
+ -->
+<div style="border: 2px solid #000; padding: 10px;   height:100%; width:192mm; margin-right:auto;  margin-top:10px;" class="pdf_page" >
+
+<div>
+<div class="cls_050"><span class="cls_050">PARTICULARS OF VEHICLE[S]</span></div>
+
+<div style="margin-top:2mm; margin-bottom:3mm; margin-left:10mm;">
+<div class="cls_027"style="min-width:80mm;display: inline-block;"><span class="cls_027">Registration Number:&nbsp;</span>
+
+<span style="border-bottom:1px solid #000;display: inline-block;min-width:50%;" th:text="${rental.vehicleId[0].plateNumber}"></span>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm; display: inline-block; "><span class="cls_027">Make:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:80%;display: inline-block;"th:text="${rental.vehicleId[0].vehicleMake}">
+</span>
+
+</div>
+<div class="cls_027" style="min-width:80mm;display: inline-block; margin-left:5px;"><span class="cls_027">Model:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId[0].vehicleModel}">
+</span>
+</div>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_051" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Year &nbsp;</span><span class="cls_027">of Manufacture:</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;"th:text="${rental.vehicleId[0].yearOfManufacture}">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine &nbsp;</span><span class="cls_027">Number:</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;"th:text="${rental.vehicleId[0].engineNumber}">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine Capacity:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;"th:text="${rental.vehicleId[0].engineSize}">
+</span></div>
+</div>
+</div>
+
+<div style="border-bottom: 1px solid #000;"></div>
+
+
+<div style="margin-top:3mm; margin-bottom:3mm; margin-left:10mm;">
+<div class="cls_027"style="min-width:80mm;display: inline-block;"><span class="cls_027">Registration Number:&nbsp;</span>
+<span style="border-bottom:1px solid #000;display: inline-block;min-width:50%;"th:text="${rental.vehicleId.size()}>1 ? ${rental.vehicleId[1].plateNumber} : ''"></span></div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm; display: inline-block; "><span class="cls_027">Make:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:80%;display: inline-block;" th:text="${rental.vehicleId.size()}>1 ? ${rental.vehicleId[1].vehicleMake} : ''">
+</span>
+
+</div>
+<div class="cls_027" style="min-width:80mm;display: inline-block; margin-left:5px;"><span class="cls_027">Model:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>1 ? ${rental.vehicleId[1].vehicleModel} : ''">
+</span>
+</div>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_051" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Year &nbsp;</span><span class="cls_027">of Manufacture:</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>1 ? ${rental.vehicleId[1].yearOfManufacture} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine &nbsp;</span><span class="cls_012">Number:</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;"th:text="${rental.vehicleId.size()}>1 ? ${rental.vehicleId[1].engineNumber} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine Capacity:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;"th:text="${rental.vehicleId.size()}>1 ? ${rental.vehicleId[1].engineSize} : ''">
+</span></div>
+</div>
+</div>
+
+<div style="border-bottom: 1px solid #000;"></div>
+
+<div style="margin-top:3mm; margin-bottom:3mm; margin-left:10mm;">
+<div class="cls_027"style="min-width:80mm;display: inline-block;"><span class="cls_027">Registration Number:&nbsp;</span>
+<span style="border-bottom:1px solid #000;display: inline-block;min-width:50%;"th:text="${rental.vehicleId.size()}>2 ? ${rental.vehicleId[2].plateNumber} : ''"></span></div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm; display: inline-block; "><span class="cls_027">Make:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:80%;display: inline-block;"th:text="${rental.vehicleId.size()}>2 ? ${rental.vehicleId[2].vehicleMake} : ''">
+</span>
+
+</div>
+<div class="cls_027" style="min-width:80mm;display: inline-block; margin-left:5px;"><span class="cls_027">Model:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>2 ? ${rental.vehicleId[2].vehicleModel} : ''">
+</span>
+</div>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_051" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Year &nbsp;</span><span class="cls_027">of Manufacture:</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>2 ? ${rental.vehicleId[2].yearOfManufacture} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine &nbsp;</span><span class="cls_027">Number:</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;"th:text="${rental.vehicleId.size()}>2 ? ${rental.vehicleId[2].engineNumber} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine Capacity:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>2 ? ${rental.vehicleId[2].engineSize} : '' ">
+</span></div>
+</div>
+</div>
+
+<div style="border-bottom: 1px solid #000;"></div>
+
+<div style="margin-top:3mm; margin-bottom:3mm; margin-left:10mm;">
+<div class="cls_027"style="min-width:80mm;display: inline-block;"><span class="cls_027">Registration Number:&nbsp;</span>
+<span style="border-bottom:1px solid #000;display: inline-block;min-width:50%;" th:text="${rental.vehicleId.size()}>3 ? ${rental.vehicleId[3].plateNumber} : ''  "></span></div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm; display: inline-block; "><span class="cls_027">Make:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:80%;display: inline-block;" th:text="${rental.vehicleId.size()}>3 ? ${rental.vehicleId[3].vehicleMake} : ''">
+</span>
+
+</div>
+<div class="cls_027" style="min-width:80mm;display: inline-block; margin-left:5px;"><span class="cls_027">Model:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>3 ? ${rental.vehicleId[3].vehicleModel} : ''">
+</span>
+</div>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_051" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Year &nbsp;</span><span class="cls_027">of Manufacture:</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>3 ? ${rental.vehicleId[3].yearOfManufacture} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine &nbsp;</span><span class="cls_027">Number:</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>3 ? ${rental.vehicleId[3].engineNumber} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine Capacity:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>3 ? ${rental.vehicleId[3].engineSize} : ''">
+</span></div>
+</div>
+</div>
+
+<div style="border-bottom: 1px solid #000;"></div>
+
+<div style="margin-top:3mm; margin-bottom:3mm; margin-left:10mm;">
+<div class="cls_027"style="min-width:80mm;display: inline-block;"><span class="cls_027">Registration Number:&nbsp;</span>
+<span style="border-bottom:1px solid #000;display: inline-block;min-width:50%;"  th:text="${rental.vehicleId.size()}>4 ? ${rental.vehicleId[4].plateNumber} : ''"></span></div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm; display: inline-block; "><span class="cls_027">Make:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:80%;display: inline-block;" th:text="${rental.vehicleId.size()}>4 ? ${rental.vehicleId[4].vehicleMake} : ''">
+</span>
+
+</div>
+<div class="cls_027" style="min-width:80mm;display: inline-block; margin-left:5px;"><span class="cls_027">Model:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>4 ? ${rental.vehicleId[4].vehicleModel} : ''">
+</span>
+</div>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_051" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Year &nbsp;</span><span class="cls_027">of Manufacture:</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;"  th:text="${rental.vehicleId.size()}>4 ? ${rental.vehicleId[4].yearOfManufacture} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine &nbsp;</span><span class="cls_027">Number:</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>4 ? ${rental.vehicleId[4].engineNumber} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine Capacity:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>4 ? ${rental.vehicleId[4].engineSize} : ''">
+</span></div>
+</div>
+</div>
+
+<div style="border-bottom: 1px solid #000;"></div>
+
+<div style="margin-top:3mm; margin-bottom:3mm; margin-left:10mm;">
+<div class="cls_027"style="min-width:80mm;display: inline-block;"><span class="cls_027">Registration Number:&nbsp;</span>
+<span style="border-bottom:1px solid #000;display: inline-block;min-width:50%;" th:text="${rental.vehicleId.size()}>5 ? ${rental.vehicleId[5].plateNumber} : ''"></span></div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm; display: inline-block; "><span class="cls_027">Make:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:80%;display: inline-block;" th:text="${rental.vehicleId.size()}>5 ? ${rental.vehicleId[5].vehicleMake} : ''">
+</span>
+
+</div>
+<div class="cls_027" style="min-width:80mm;display: inline-block; margin-left:5px;"><span class="cls_027">Model:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>5 ? ${rental.vehicleId[5].vehicleModel} : ''">
+</span>
+</div>
+
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_051" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Year &nbsp;</span><span class="cls_027">of Manufacture:</span>
+<span style="border-bottom:1px solid #000;min-width:50%;display: inline-block;" th:text="${rental.vehicleId.size()}>5 ? ${rental.vehicleId[5].yearOfManufacture} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine &nbsp;</span><span class="cls_027">Number:</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>5 ? ${rental.vehicleId[5].engineNumber} : ''">
+</span>
+</div>
+</div>
+
+<div style=" margin-top:1mm; ">
+<div class="cls_027" style="min-width:80mm;  display: inline-block;"><span class="cls_027">Engine Capacity:&nbsp;</span>
+<span style="border-bottom:1px solid #000;min-width:60%;display: inline-block;" th:text="${rental.vehicleId.size()}>5 ? ${rental.vehicleId[5].engineSize} : ''">
+</span></div>
+</div>
+</div>
+
+<div style="margin-top:5mm;">
+<div class="cls_011"><span class="cls_011">Please ensure that all information given above is true and correct as your application will be refused if it is not. If</span></div>
+<div class="cls_011"><span class="cls_011">necessary, copies may be made of this page to provide for the details of any other vehicles also included in this application.</span></div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+    <!--Page 5-->
+<!-- <div style="text-align: right;  " class="cls_paginate"><span class="cls_paginate">Page </span><span class="cls_paginate">5</span><span class="cls_paginate"> of </span><span class="cls_paginate">6</span></div>
+ -->
+
+<div style="border: 2px solid #000; padding: 10px;  height:100%; width:192mm; margin-right:auto; margin-top:10px; " class="pdf_page">
+
+<div style="text-align: center; border: 1px solid #000; background-color:#DEEAF6; border-radius: 5px; padding: 4px;" class="cls_022"><span class="cls_022">PART B: PERMIT TRANSFER</span></div>
+
+<div class="cls_052" style="text-align: center;"><span class="cls_052">(If inapplicable skip to Part C)</span></div>
+
+<div style="margin-left:5mm;">
+
+<div style="margin-top:4px;">
+<div class="cls_035"><span class="cls_027">1.&nbsp;</span>
+<span class="cls_027">Name of Business:&nbsp;</span>
+<span style="min-width:70mm;border-bottom:1px solid #000;display:inline-block;"></span>
+</div>
+</div>
+
+<div style="margin-top:4px;">
+<div class="cls_035"><span class="cls_027">2.&nbsp;</span>
+<span class="cls_027">Name of current owner:&nbsp;</span>
+<span style="min-width:65mm;border-bottom:1px solid #000;display:inline-block;"></span>
+</div>
+</div>
+
+<div style="margin-top:4px;">
+<div class="cls_035"><span class="cls_027">3.&nbsp;</span>
+<span class="cls_027">Driver’s Licence No͘:&nbsp;</span>
+<span style="min-width:35mm;border-bottom:1px solid #000;display:inline-block;"></span></div>
+</div>
+
+<div style="margin-top:4px;">
+<div class="cls_035"><span class="cls_027">4.&nbsp;</span>
+<span class="cls_027">Cessation date:&nbsp;</span>
+<span style="min-width:40mm;border-bottom:1px solid #000;display:inline-block;"></span>
+</div>
+</div>
+
+
+<div style="margin-top:4px;">
+<div class="cls_035"><span class="cls_027">5.&nbsp;</span>
+<span class="cls_027">Reason for cessation:&nbsp;</span>
+<div style="margin-left:3mm; width:140mm;">
+<div style="border-bottom:1px solid #000; min-height:6mm;"></div>
+<div style="border-bottom:1px solid #000;min-height:6mm;"></div>
+</div>
+</div>
+</div>
+
+<div style="margin-top:7px;">
+<div class="cls_035"><span class="cls_027">6.&nbsp;</span>
+<span class="cls_027">Period remaining for permit:&nbsp;</span>
+<span style="min-width:40mm;border-bottom:1px solid #000;display:inline-block;"></span>
+</div>
+</div>
+
+<div class="cls_011" style="margin-top:8px;"><span class="cls_011">Transferee details: Please fill out Part A above.</span></div>
+
+<div style="margin-top:10mm;">
+<div class="cls_011"><span style="min-width:40mm;display:inline-block;"><span class="cls_011">Signature:&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:20mm;"></span></span>
+<span style="margin-left:20mm;"><span class="cls_011">Signature:&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:20mm;"></span></span>
+</div>
+</div>
+
+<div style="margin-top:1mm;">
+<div class="cls_011">
+<span style="min-width:40mm;display:inline-block;"><span class="cls_011">Transferor:&nbsp;</span>
+<span style="display:inline-block;border-bottom:1px solid #000;min-width:20mm;"></span></span>
+<span style="margin-left:20mm;"><span class="cls_011">Transferee:&nbsp;</span></span>
+<span style="display:inline-block;border-bottom:1px solid #000;min-width:20mm;"></span>
+</div>
+</div>
+
+
+<div class="cls_011"style="margin-top:3mm;"><span class="cls_011">Date:&nbsp;</span>
+<span style="display:inline-block;border-bottom:1px solid #000;min-width:20mm;"></span></div>
+
+</div>
+
+
+<div>
+
+<div style="text-align: center; border: 1px solid #000; background-color:#DEEAF6; border-radius: 5px; padding: 4px; margin-top:10mm;" class="cls_022"><span class="cls_022">PART C: AMENDMENTS TO EXISTING PERMIT</span></div>
+
+<div style="text-align: center;" class="cls_053"><span class="cls_053">(If inapplicable skip to Part D)</span></div>
+
+<div style="margin-left:5mm;">
+
+<div class="cls_012"style="margin-top:2mm;"><span class="cls_012">1.&nbsp;</span>
+<span class="cls_012">Type of change[s]:&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:115mm;"></span>
+</div>
+
+<div class="cls_012" style="text-align:center;margin-top:2px;"><span class="cls_012">(Please specify the Part or section of the original application form you wish to amend)</span></div>
+
+<div style="margin-top:10mm;">
+<div class="cls_012"><span class="cls_012">2.&nbsp;</span>
+<span class="cls_012">Reason:&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:131mm;"></span>
+<div style="margin-left:5mm;">
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+</div>
+
+</div>
+</div>
+
+<div style="margin-top:10mm;">
+<div class="cls_012"><span class="cls_012">3.&nbsp;</span>
+<span class="cls_012">Details:&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:131mm;"></span>
+<div style="margin-left:5mm;">
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+<div style="width:144mm;border-bottom:1px solid #000;min-height:6mm;"></div>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+    <!--Page 6-->
+<!-- <div style="text-align: right; " class="cls_paginate"><span class="cls_paginate">Page </span><span class="cls_paginate">6</span><span class="cls_paginate"> of </span><span class="cls_paginate">6</span></div>
+ -->
+
+<div style="border: 2px solid #000;  padding: 10px;   height:100%; width:192mm; margin-right:auto;  margin-top:10px;" class="pdf_page">
+
+<div style="text-align: center; border: 1px solid #000; background-color:#DEEAF6; border-radius: 5px; padding: 4px; margin-top:2mm;" class="cls_022"><span class="cls_022">PART D: DECLARATION</span></div>
+
+
+<div style="margin-left:5mm;">
+
+<div style="margin-top:5mm;">
+<div class="cls_012"><span class="cls_012">I,&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:100mm;"></span>
+<span class="cls_027">whose signature appears below declare that the </span></div>
+<div class="cls_027"><span class="cls_027">particulars given in this application and in the attachments are true and correct.</span></div>
+</div>
+
+<div class="cls_012"style="margin-top:2mm;"><span class="cls_012">Dated this&nbsp;</span>
+<span style="display:inline-block;border-bottom:1px solid #000;min-width:15mm;"></span>
+<span class="cls_012">of&nbsp;</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:5mm;"></span>
+<span class="cls_012">20</span><span style="display:inline-block;border-bottom:1px solid #000;min-width:5mm;"></span>
+</div>
+
+<div style="margin-top:10mm;">
+<div class="cls_027"><span class="cls_027">Signature:&nbsp;</span>
+<span style="display:inline-block;border-bottom:1px solid #000;min-width:30mm;"></span>
+</div>
+<div class="cls_012" style="margin-top:1mm;"><span class="cls_012">[Applicant/Manager/Director and</span><span class="cls_027"> Common seal in the case of Limited Liability Company]</span></div>
+</div>
+
+<div class="cls_027"style="margin-top:10mm;"><span class="cls_027"  >The application form must be completed and must be submitted along with a receipt of payment of the fee of:</span></div>
+
+<div style="margin-top:5mm;">
+<div class="cls_011"><span class="cls_011" style="width:50mm;display:inline-block; ">Taxi Operator</span>
+<span class="cls_011" style="margin-left:20mm;">$200</span></div>
+<div class="cls_011" style="margin-top:5mm;"><span class="cls_011" style="width:50mm;display:inline-block;">Automotive Rental business</span>
+<span class="cls_011" style="margin-left:20mm;">$200</span></div>
+<div class="cls_011" style="margin-top:5mm;"><span class="cls_011" style="width:50mm;display:inline-block;">Transfer of Permit</span>
+<span class="cls_011"style="margin-left:20mm;">$75</span></div>
+</div>
+
+<div style="margin-top:10mm;">
+<div class="cls_011"><span class="cls_011">Please note that this fee does not cover the issue of number plates. Therefore, applicants are required to enquire with</span></div>
+<div class="cls_011"><span class="cls_011">Eigigu Transport Services for the appropriate fee for each vehicle being registered.</span></div>
+</div>
+
+</div>
+
+<div style="text-align: center; border: 1px solid #000; background-color:#DEEAF6; border-radius: 5px; padding: 4px; margin-top:10mm;" class="cls_022"><span class="cls_022">PART E: FOR OFFICIAL USE ONLY</span></div>
+
+<div style="margin-left:5mm;">
+<div style="margin-top:10mm;">
+<div class="cls_028"><span class="cls_032">1.&nbsp;</span>
+<span class="cls_032">Application vetted:&nbsp;</span><span class="cls_037"><input type="checkbox"  style="margin-left:1mm;"/></span><span class="cls_032">   Complete</span>
+<span class="cls_037"></span><span class="cls_032"> <input type="checkbox"  style="margin-left:6mm;"/>  Incomplete</span>
+<span class="cls_037"></span><span class="cls_032"> <input type="checkbox"  style="margin-left:6mm;"/>  Pending</span></div>
+</div>
+
+<div style="margin-top:5mm;">
+<div class="cls_028"><span class="cls_027">2.&nbsp;</span>
+<span class="cls_027">Remarks</span></div>
+<div style="border-bottom:1px solid #000;min-height:5mm;width:150mm;"></div>
+<div style="border-bottom:1px solid #000;min-height:5mm;width:150mm;"></div>
+</div>
+
+
+<div style="margin-top:5mm;">
+<div class="cls_028"><span class="cls_032">3.&nbsp;</span>
+<span class="cls_032">Fee paid:&nbsp;</span>
+<span class="cls_037"></span><span class="cls_032">  <input type="checkbox"  style="margin-left:6mm;"/>   Yes</span>
+<span class="cls_037"></span><span class="cls_032"> <input type="checkbox"  style="margin-left:6mm;"/>  No</span></div>
+</div>
+
+<div style="margin-top:5mm;">
+<div class="cls_028"><span class="cls_032">4.&nbsp;</span>
+<span class="cls_032">Receipt number:&nbsp;</span>
+<span style="display:inline-block;border-bottom:1px solid #000;min-width:25mm;" th:text="${rental.invoice.receiptNum}" ></span></div>
+</div>
+
+<div style="margin-top:5mm;">
+<div class="cls_028"><span class="cls_032">5.</span>
+<span class="cls_032">Decision:</span>
+<span class="cls_037"></span><span class="cls_032">   <input type="checkbox"  style="margin-left:6mm;"/>  Approved</span>
+<span class="cls_037"></span><span class="cls_032">  <input type="checkbox"  style="margin-left:6mm;"/> Not approved</span></div>
+</div>
+
+<div style="margin-top:5mm;">
+<div class="cls_028" ><span class="cls_012">6.</span>
+<span class="cls_012">Remarks:</span></div>
+<div style="border-bottom:1px solid #000;min-height:5mm;width:150mm;"></div>
+<div style="border-bottom:1px solid #000;min-height:5mm;width:150mm;"></div>
+</div>
+
+
+<div style="margin-top:10mm;float:right; margin-right:10mm;">
+<div style="border-bottom:1px solid #000;min-height:5mm;width:50mm;"></div>
+<div class="cls_002" style=" margin-top:1mm;text-align:right;"><span class="cls_002">Signature of Registrar</span></div>
+<div style="border-bottom:1px solid #000;min-height:5mm;width:50mm; "></div>
+<div class="cls_002" style=" margin-top:1mm;text-align:right;"><span class="cls_002">Date</span></div>
+</div>
+
+</div>
+</div>
+
+
+</div>
+
+
+<div th:if="${mode=='print'}" th:utext="${content}" th:remove="tag"></div>
+
+</body>
+
+</html>

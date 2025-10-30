@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+
+
+
+
+
+<body>
+	
+	<style>
+	.closes {
+	cursor:pointer;
+    /* float: right; */
+    position: absolute;
+    margin-left: 94vw;
+    margin-top: 21px;
+    /* margin-bottom: 29px; */
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 1px 0 #fff;
+    filter: alpha(opacity=20);
+    /* opacity: .2; */
+    z-index: 193898394859;
+}</style>
+	
+	<div id="id01" class="modal" style="display: block;">
+  
+  
+<form autocomplete="on"  th:action="@{/invoicePdf/generation}"
+						 method="post" class="form-horizontal"
+						role="form">
+   <div>
+	<span id="close"  class="closes" title="Close">&times;</span>
+	</div>
+ 
+	<div  id="myModal" class=" fade in"  th:each="invoice: ${Invoice}">
+	<input type="hidden" id="app_meta_id" th:value="${invoice.Id}" /> 
+	
+								      <!-- Modal content-->
+								      <div class="modal-content">
+									        <div class="modal-body" >
+									          
+											    <div class="maindiv-preview" style="width:900px;">
+											   <!--   APPENDING -->
+											   		<div th:if="${invoice.invoiceLetter}">
+											   			<div class="invoice_template_append" th:utext="${invoice.invoiceLetter}">
+														</div>
+											   		</div>
+											     	
+												    <div
+						style="margin-bottom: 5px; width: 13%; margin-left: 43%; text-align: center;">
+						<!-- 										     <a class="btn btn-primary rectborder download" th:href="@{'/application/edit/owner/'+${invoice.Id}}">Download</a> -->
+						<button id="invoice" name="btn_value" th:value="${invoice.Id}"
+							class="btn btn-primary rectborder ">Download</button>
+					</div> 	 
+												             
+											     </div>  
+											      	    
+										     </div>
+					
+				</div>
+								        </div>
+					        </form>
+					        <div id="searchfailed" style="color: red;"></div>
+  
+<!-- </div> -->
+	
+	</div>
+	
+	</body>
+</html>

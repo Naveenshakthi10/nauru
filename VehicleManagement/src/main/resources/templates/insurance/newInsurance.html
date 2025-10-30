@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+		<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1>VEHICLE INSURANCE MANAGEMENT</h1>
+					<div class="form-class-nw" >
+					 <form autocomplete="on" th:action="@{/insurance/newapplication}"
+						 th:object="${insurance}" method="post" class="form-horizontal"
+						role="form">
+						
+					 	<!-- <div class="form-group"> 
+							 <label th:if="${policyNumber}" th:errors="*{policyNumber}   
+								class="validation-message"></label>		 
+						    <label class="col-sm-4 col-xs-12" for="name">Policy Number</label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{insuranceMeta[0].policyNumber}" placeholder="Policy Number" class="form-control"/></div> 
+						</div> -->
+							
+							<!-- Vehicle Name -->
+						<!-- <div class="form-group">
+							<label th:if="${#fields.hasErrors('vehicleId.vehicleName')}" th:errors="*{vehicleId.vehicleName}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Vehicle Name</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text"  th:field="*{insuranceMeta[0].vehicleId.vehicleName}" placeholder="VehicleName" class="form-control">
+							</div>
+						</div> -->
+																	
+						<!-- <!-- Vehicle Make -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.vehicleMake')}" th:errors="*{insuranceMeta[0].vehicleId.vehicleMake}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Vehicle Make</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].vehicleId.vehicleMake}" placeholder="Vehicle Make" class="form-control " id="vehicleMake">
+							</div>
+						</div>
+						
+						<!--  Vehicle Model-->
+						<div class="form-group">
+							<!-- <label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.vehicleModel')}" th:errors="*{vehicleId.vehicleModel}"
+								class="validation-message"></label> -->
+<!-- 								<div id="modelerror" class="error_cus" style="color: red;" align="center"> Enter vehicle model</div>
+ -->							<label class="col-sm-4 col-xs-12" for="name">Vehicle Model</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].vehicleId.vehicleModel}" placeholder="Vehicle model" class="form-control " id="vehicleModel">
+							</div>
+						</div>
+						
+						<!--  Body Type-->
+						<div class="form-group">
+							<!-- <label th:if="${#fields.hasErrors('vehicleId.vehicleModel')}" th:errors="*{vehicleId.vehicleModel}"
+								class="validation-message"></label> -->
+							<label class="col-sm-4 col-xs-12" for="name">Body Type</label>
+							<div class="col-sm-5 col-xs-10"><!--  -->
+								<input type="text"  th:field="*{insuranceMeta[0].vehicleId.bodyType}" placeholder="Body Type" class="form-control " id="bodyType">
+							</div>
+						</div>
+						
+						
+						<!-- Engine  Number -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.engineNumber')}" th:errors="*{vehicleId.engineNumber}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Engine Number</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].vehicleId.engineNumber}" placeholder="Engine Number" class="form-control" id="engineNumber" th:maxlength="15">
+							</div>
+						</div>
+						
+						
+						<!-- Chasis Number -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.chasisNumber')}" th:errors="*{vehicleId.chasisNumber}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Chasis Number</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].vehicleId.chasisNumber}" placeholder="Chasis Number" class="form-control" id="chasisNumber">
+							</div>
+						</div>
+						
+							<!-- VIN Number -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.vinNumber')}" th:errors="*{vehicleId.vinNumber}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">VIN Number</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].vehicleId.vinNumber}" placeholder="VIN Number" class="form-control">
+							</div>
+						</div>
+						
+					<!--Year Of Manufacture -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.yearOfManufacture')}" th:errors="*{vehicleId.yearOfManufacture}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Year of Manufacture</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].vehicleId.yearOfManufacture}" placeholder="Year of Manufacture" class="form-control yom" id="mYear">
+ 							<!-- <select name="yearpicker" id="mYear" th:field="*{insuranceMeta[0].vehicleId.yearOfManufacture}" class="form-control yom" ></select> -->
+ 							</div>
+						</div>
+					
+					<!-- vehicle type  -->	
+						
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.vehicleType')}" th:errors="*{insuranceMeta[0].vehicleId.vehicleType}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name"> Type </label>
+							<div class="col-sm-5 col-xs-10">
+								<select id="type" th:field="*{insuranceMeta[0].vehicleId.vehicleType}"  class="form-control">
+						   			<option value="no">select</option> 
+						   			 <option th:each="s : ${allClassifications}" th:value="|${s}|" th:text="${s}"></option> 
+							    	<!-- <option value="Light Motor Vehicle"> Light Motor Vehicle </option>
+							    	<option value="Heavy Motor Vehicle"> Heavy Motor Vehicle  </option> -->
+							 	</select>
+							</div>
+						</div>
+						<input type="hidden" value="insurance" id="type_name">
+						<!--Classification  -->
+						
+						<div class="form-group">
+							 <label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.classification')}" th:errors="*{insuranceMeta[0].vehicleId.classification}"
+								class="validation-message"></label> 
+							<label class="col-sm-4 col-xs-12" for="name"> Classification  </label>
+							<div class="col-sm-5 col-xs-10">
+								<select th:field="*{insuranceMeta[0].vehicleId.classification}" id="classification"  class="form-control">
+						   			<option value="no">select</option> 
+							    	<!-- <option value="Light Motor Vehicle"> Light Motor Vehicle </option>
+							    	<option value="Heavy Motor Vehicle"> Heavy Motor Vehicle  </option> -->
+							 	</select>
+							</div>
+						</div>
+						
+							<!-- Classification -->
+						<!-- <div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].vehicleId.classification')}" th:errors="*{vehicleId.classification}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name"> Classification </label>
+							<div class="col-sm-5 col-xs-10">
+							
+							<select th:field="*{insuranceMeta[0].vehicleId.classification}" class="form-control">
+   								<option value="no">select</option> 
+							    	<option value="LMV"> Light Motor Vehicle </option>
+							    	<option value="HMV"> Heavy Motor Vehicle  </option>
+								</select>
+							</div>
+						</div> -->
+					<!-- Number Plate  -->
+						<div class="form-group"> 
+							<!-- <label th:if="${#fields.hasErrors('folioNumber')}" th:errors="*{folioNumber}"
+								class="validation-message"></label>	  -->
+						    <label class="col-sm-4 col-xs-12" for="name">Plate Number</label> 
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{insuranceMeta[0].vehicleId.plateNumber}" placeholder="Plate Number" class="form-control"/></div> 
+						</div>
+					
+						<div class="form-group"> 
+							<!-- <label th:if="${#fields.hasErrors('folioNumber')}" th:errors="*{folioNumber}"
+								class="validation-message"></label>	  -->
+						    <label class="col-sm-4 col-xs-12" for="name">Folio Number</label>  
+						    <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{insuranceMeta[0].folioNumber}" placeholder="Folio Number" class="form-control"/></div> 
+						</div>
+						
+						
+						<!-- Vehicle Purpose -->
+							<div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name"> Vehicle Purpose </label>
+							<div class="col-sm-5 col-xs-10">
+ 								<select th:field="*{insuranceMeta[0].vehicleId.vehiclePurpose}" class="form-control">
+   							 	<option value="no">select</option>
+   							 	<option value="PVT">Private</option>
+							    <option value="COMM">Commercial</option>
+							    <option value="GOVT">Government</option>
+							    <option value="DPTc">Diplomatic</option>
+								</select>
+							</div>
+						</div>
+						
+						
+						<!-- Is Organisation -->
+						<div class="form-group">
+							<!-- <label th:if="${#fields.hasErrors('insuranceMeta[0].ownerId.isOrganisation')}" th:errors="*{insuranceMeta[0].ownerId.isOrganisation}"
+								class="validation-message"></label> -->
+							<label class="col-sm-4 col-xs-12" for="name"> Is Organisation </label>
+							<div class="col-sm-5 col-xs-10">
+ 								<select th:field="*{insuranceMeta[0].ownerId.isOrganisation}" class="form-control">
+   								<!-- <option th:value="'0'" th:text="Owner"></option>
+   							 	<option th:value="'1'" th:text="Organization"></option> -->
+   							 	<option value="1">Yes</option>
+							    <option value="0">No</option>
+								</select>
+							</div>
+						</div>
+						
+						<!-- Owner Name -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].ownerId.name')}" th:errors="*{insuranceMeta[0].ownerId.name}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Name of Owner or Organization </label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].ownerId.name}" placeholder="Owner Name" class="form-control">
+							</div>
+						</div>
+						
+						<!-- Owner Address -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].ownerId.Address')}" th:errors="*{insuranceMeta[0].ownerId.Address}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name"> Address </label>
+							<div class="col-sm-5 col-xs-10">
+							    <textarea  th:field = "*{insuranceMeta[0].ownerId.Address}" class="form-control">... </textarea>
+<!-- 								<input type="text" th:field="*{insuranceMeta[0].ownerId.Address}" placeholder="Address" class="form-control">
+ -->							</div>
+						</div>
+					<br>
+					
+					<!-- Fees  -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].paymentId.fees')}" th:errors="*{insuranceMeta[0].paymentId.fees}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Insurance Premium</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" id="registration_fees" th:field="*{insuranceMeta[0].paymentId.fees}" placeholder="Insurance Fees" class="form-control">
+							</div>
+						</div>
+						
+						<div class="input_fields_wrap" style="text-align: center;padding: 10px 0 30px;">
+    						<button class="add_field_buttonnew">Add Other Fees</button>
+						</div>
+						
+						<div id="appendOtherFields">
+						
+						</div>
+						
+						
+						<!-- Total Amount  -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].paymentId.totalAmount')}" th:errors="*{insuranceMeta[0].paymentId.totalAmount}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name"> Total Amount </label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" id="total_fees" th:field="*{insuranceMeta[0].paymentId.totalAmount}" placeholder="other Fee" class="form-control">
+							</div>
+						</div>
+						
+					
+					<!-- Start Date -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].startdate')}" th:errors="*{insuranceMeta[0].startdate}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Period of Insurance</label>
+							<div class="col-sm-5 col-xs-10"><!-- currentDate -->
+								<input type="text" th:field="*{insuranceMeta[0].startdate}" placeholder="Start Date" class="form-control currentDate" id="cDate">
+							</div>
+						</div>
+						
+						<!-- End upto -->
+						<div class="form-group">
+							<label th:if="${#fields.hasErrors('insuranceMeta[0].enddate')}" th:errors="*{insuranceMeta[0].enddate}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Valid Upto</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{insuranceMeta[0].enddate}" placeholder="End Date" class="form-control futureDate" id="endDate" readonly="readonly">
+							</div>
+						</div> 	
+						
+						<!-- <div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">Premium Amount for Issue Insurance</label>
+							<div class="col-sm-5 col-xs-10">th:field="*{insuranceMeta[0].endDate}"
+								<input type="text"  placeholder="Premium Amount" class="form-control">
+							</div>
+						</div> 	
+						
+						<div class="form-group">
+							<label class="col-sm-4 col-xs-12" for="name">Processing Fee</label>
+							<div class="col-sm-5 col-xs-10">th:field="*{insuranceMeta[0].endDate}"  
+								<input type="text" placeholder="Processing Fee" class="form-control">
+							</div>
+						</div> 	
+						
+							 -->
+
+						<div class="form-group text-center">
+							  <button type="submit" class="btn btn-primary rectborder" id="newapply">Submit</button>
+							   <a th:href="@{'/insurance/listinsurance'}"><button type="button" class="btn btn-primary rectborder">Cancel</button></a>  
+						 </div>  
+					</form> 
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

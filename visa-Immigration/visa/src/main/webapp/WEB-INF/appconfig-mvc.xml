@@ -1,0 +1,78 @@
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd http://www.springframework.org/schema/beans
+ http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <mvc:annotation-driven/>
+
+    <mvc:resources mapping="/resources/css/**" location="/resources/css/"/>
+    <mvc:resources mapping="/resources/font/**" location="/resources/font/"/>
+    <mvc:resources mapping="/resources/js/**" location="/resources/js/"/>
+    <mvc:resources mapping="/resources/pdf/**" location="/resources/pdf/"/>
+    <mvc:resources mapping="/resources/templates/**" location="/resources/templates/"/>
+    
+    <!-- For Linx local Connection  -->
+   <mvc:resources mapping="/resources/images/**" location="/resources/images/"/>    
+ 	
+     <!-- For linux QA server Connection     
+    	 <mvc:resources mapping="/resources/images/**" location="file:/home/john/socius/images/"/> -->
+      
+        
+    <!-- For windows Connection 
+    	 <mvc:resources mapping="/resources/images/**" location="file:D:\\Visa_Data _mirror\\images\\"/> -->
+    
+    <!-- For NAS Connection   mirror  
+        <mvc:resources mapping="/resources/images/**" location="file://10.10.10.25/visa/Visa-Backup/images/"/>  
+       <mvc:resources mapping="/resources/visaImages/**" location="file://10.10.10.25/visa/Visa-Backup/visa/"/> 
+          -->   
+                
+    <!-- For NAS Connection  live  --> 
+        <mvc:resources mapping="/resources/images/**" location="file://10.10.10.25/visa/Visa_Live_Data/images/"/>  
+       <mvc:resources mapping="/resources/visaImages/**" location="file://10.10.10.25/visa/Visa_Live_Data/visa_Desk/"/> 
+
+
+         <!-- For Backup live  
+        <mvc:resources mapping="/resources/images/**" location="file:/root/visa/images/"/>  
+       <mvc:resources mapping="/resources/visaImages/**" location="file:/root/visa/visa_Desk/"/>  
+              -->   
+    
+    <mvc:interceptors>
+      <bean class="com.nauru.visa.interceptors.SessionHandlers" />
+      <!-- <bean class="com.nauru.visa.interceptors.LogoutInactive" /> -->
+	</mvc:interceptors> 
+	<bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver"></bean>
+
+	<bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+        <property name="host" value="smtp.gmail.com" />
+        <property name="port" value="587" />
+        <property name="username" value="visanauru@gmail.com" /><!-- visanauru@gmail.com odoosocius@gmail.com -->
+        <property name="password" value="visa@nauru2017"/> <!-- visa@nauru2017 Technopark@123 -->
+
+
+        <property name="javaMailProperties">
+            <props>
+                <prop key="mail.transport.protocol">smtp</prop>
+                <prop key="mail.smtp.auth">true</prop>
+                <prop key="mail.smtp.starttls.enable">true</prop>
+            </props>
+        </property>
+    </bean>
+    
+    <bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    <property name="prefix" value="/WEB-INF/views/" />
+    <property name="suffix" value=".jsp" />
+    <property name="order" value="1" />
+</bean>
+
+
+ <bean id="tilesConfigurer"
+        class="org.springframework.web.servlet.view.tiles3.TilesConfigurer">
+        <property name="definitions">
+            <list>
+                <value>/WEB-INF/tiles/tiles-definitions.xml</value>
+            </list>
+        </property>
+    </bean>
+
+</beans>

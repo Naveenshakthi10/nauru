@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv mainfoot"> 
+		<!-- Your Code goes here -->
+			<div class="row">
+		        <div class="col-md-12">
+		            <div class="error-template">
+		                <h1>
+		                    Oops!</h1>
+		                <h2>
+		                    Access Denied</h2>
+		                <div class="error-details">
+		                    Sorry, the Page Requested was not accessible!
+		                </div>
+		                <div class="error-actions">
+		                    <a th:href="@{/application/list/applications}" class="btn btn-primary btn-lg"><span class="glyphicon glyphicon-home"></span>
+		                        Take Me Home </a><a th:href="@{#}" class="btn btn-default btn-lg"><span class="glyphicon glyphicon-envelope"></span> Contact Support </a>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	
+	
+	</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+	<style>
+       .ui-autocomplete {
+            max-height: 200px;
+            overflow-y: auto;
+            /* prevent horizontal scrollbar */
+            overflow-x: hidden;
+            /* add padding to account for vertical scrollbar */
+            padding-right: 20px;
+        } 
+        .subtable{
+         margin-left: -45px;
+         width: 1007px;}
+</style>
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+
+	<div class="container">
+		<div class="maindiv mainfoot"> 
+		
+			<div id="flipkart-navbar" style="width:100%;margin: 100px 10px;">
+    <div class="container" style="width:100%;">
+        <div class="row row2" style="padding: 40px;margin-right: -90px;margin-left: -90px;">
+          
+            <div class="flipkart-navbar-search smallsearch col-sm-10 col-xs-11" style="margin: 0 auto;float: none;">
+               <form autocomplete="on" th:action="@{/search}" 
+						 method="post" class="form-horizontal" name="appp"
+						role="form">
+                <div class="row">
+                  <div class="col-sm-2" style="">
+                <select class="flipkart-navbar-input" id="reType" style="height:43px;padding-left:14px;border-radius:3px!important;">
+                <option value="registration">Registration</option>
+                <option value="rental">Rental</option>
+                    </select>
+                </div>
+                
+                <div class="col-sm-2" style="">
+                <select class="flipkart-navbar-input" id="selecttype" style="height:43px;padding-left:3px;border-radius:3px!important;">
+                <option value="platenumber">Plate Number</option>
+                <option value="owner">Owner</option>
+                    </select>
+                </div>
+                <div class="col-sm-8">
+            
+                    <input class="flipkart-navbar-input col-sm-8 col-xs-8" type="" placeholder="Plate Number/Owner Name" name="plateNumber" id="inn" path="" value="" autofocus="autofocus"/>
+                   <button id="search_new" class="flipkart-navbar-button col-sm-4 col-xs-4"> Search </button><!-- name="plateNumber" -->
+               		</div>
+                </div>
+               
+           		 <br>
+           		 <div> </div>
+           		
+    			 
+    			
+    		 </form>
+    	 </div>
+        </div>
+    </div>
+    			
+</div>
+			<!-- <div th:if="${!mview.empty}"> -->
+			<!-- 	<div ><label>Vehicle Make</label>
+				<input type="text" th:value="${mview[1]}">
+				</div>
+    			<div><label>Vehicle Model</label>
+    			<input type="text" th:value="${mview[0]}">
+    			</div> -->
+    		<!-- </div> -->
+    		
+    		<div id="tab">
+    					<table class="table subtable table-striped table-hover table-responsive table-condensed ">  
+							
+							<tr>
+						 		
+						  		<th> Vehicle Make </th>
+						  		<th> Vehicle Model </th>
+						  		<th> Plate Number </th>
+						  		<th style="width: 100px;"> Owner Name </th>
+						  		<th> Vehicle Purpose </th>
+						  		<th>Type</th>
+						  	    <th style="width: 100px;">Expiry Date</th>
+						  		<th class="ndisplay">Status</th>
+						  		<th class="ndisplay">Exchange</th>
+						  		<th class="ndisplay">Transfer</th>
+						  		<th class="ndisplay">Owner Change</th>
+						  		<th class="ndisplay">Renew</th>
+						  		<th class="ndisplay">View</th>
+						     
+						 	</tr>
+						 	<tbody id="search_results">
+						  	</tbody>
+						</table>
+    		
+    		</div>
+    		
+    		<div id="tab2">
+    					<table class="table subtable table-striped table-hover table-responsive table-condensed ">  
+							
+							<tr>
+						 		
+						  		<th> License Number</th>
+						  		<th>No.Of Vehicles</th>
+						  		<th style="width: 100px;"> Owner Name </th>
+						  		<th> Owner Number</th>
+						  		<th>Type</th>
+						  	    <th style="width: 100px;">Expiry Date</th>
+						  		<th class="ndisplay">Status</th>
+						  	
+						  		<th class="ndisplay">Transfer</th>
+						  		
+						  		<th class="ndisplay">Renew</th>
+						  		<th class="ndisplay">View</th>
+						     
+						 	</tr>
+						 	<tbody id="search_results2">
+						  	</tbody>
+						</table>
+    		
+    		</div>
+    		
+    		<div th:if="${searchappend}" id="searchappend">
+    					<table class="table subtable table-striped table-hover table-responsive table-condensed ">  
+							
+							<tr>
+						 		
+						  		<th> Vehicle Make </th>
+						  		<th> Vehicle Model </th>
+						  		<th> Plate Number </th>
+						  		<th> Owner Name </th>
+						  		<th> Vehicle Purpose </th>
+						  		<th>Type</th>
+						  		  <th style="width: 100px;">Expiry Date</th>
+						  		<th class="ndisplay">Status</th>
+						  	
+						  	   <th class="ndisplay">Exchange</th>
+						  	   <th class="ndisplay">Transfer</th>
+						  		 <th class="ndisplay">Owner Change</th>
+						  		<th class="ndisplay">Renew</th>
+						  		<th class="ndisplay">View</th>
+						  		
+						 	</tr>
+						 	<tbody >
+						 	<tr th:each="application : ${searchappend}">
+						 	<td th:text="${application[2]}"></td>
+					        <td th:text="${application[1]}"></td>
+					        <td th:text="${application[3]}"></td>
+					        <td th:text="${application[5]}"></td>
+					        <td th:text="${application[4]}"></td>
+					        <td th:text="${application[6]}"></td>
+					        <td th:text="${#dates.format(application[9], 'dd-MMM-yyyy')}"></td>
+					        <td th:if="${application[10]==0 and application[11]==0}"th:switch="${application[7]}">
+        							<span th:case="0"> New Application </span>
+        							<span th:case="1"> Supervisor Verification </span>
+        							<span th:case="2"> Manager Approval </span>
+        							<span th:case="3"> Generate Invoice </span>
+        							<span th:case="4"> Invoiced </span>
+        							<span th:case="5"> Generate Certificate </span>
+        							<span th:case="6"> Issued </span>
+        							<span th:case="7"> Rejected </span>
+        							<span th:case="8"> Need Further Details </span>
+        							<span th:case="9"> Need Further Details </span>
+        							</td>
+        					    <td th:if="${application[10]==1 and application[11]==0}">Expired</td>
+        						<td th:if="${application[10]==1 and application[11]==1}">Cancelled</td>
+        						<td th:if="${application[10]==0 and application[11]==1}">Cancelled</td>
+        						<td th:if="${application[7]==6 && application[8]==1}"><a th:href="@{'/renewApplication/exchange/renewApplication/'+${application[0]}}"><img id='logo' src='/images/exchange.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+        						<td th:unless="${application[7]==6 && application[8]==1}"><a href='#'><img id='logo' src='/images/exchange_disabled.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+        						<td th:if="${application[7]==6 && application[8]==1}"><a th:href="@{'/application/transfer/application/'+${application[0]}}"><img id='logo' src='/images/transfer.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+        						<td th:unless="${application[7]==6 && application[8]==1}"><a href='#'><img id='logo' src='/images/transfer_disabled.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+        						<td th:if="${application[7]==6 && application[8]==1}"><a th:href="@{'/application/changeOwner/'+${application[0]}}"><img id='logo' src='/images/owner.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+        						<td th:unless="${application[7]==6 && application[8]==1}"><a href='#'><img id='logo' src='/images/owner_disabled.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+					        <td th:unless="${application[8]==1 && application[7]==6}"><a href="#"><img id='logo' src='/images/disabled.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+					        <td th:if="${application[7]==6 && application[8]==1}"><a th:href="@{'/renewApplication/renewal/renewApplication/'+${application[0]}}"><img id='logo' src='/images/edit.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+						 	<td><a th:href="@{'/application/view/'+${application[0]}} +'?search=search'"><img id='logo' src='/images/view.png' class='img-thumbnail' alt='abc' width='30' height='30'></a></td>
+						 		
+						 	
+						 	</tr>
+						  	</tbody>
+						</table>
+    		
+    		</div>
+    		
+    		
+    		
+		</div>
+		
+	</div>
+					
+	
+	
+	</body>
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+	
+</html>

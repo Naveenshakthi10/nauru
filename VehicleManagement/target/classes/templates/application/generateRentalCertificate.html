@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment">
+
+
+</head>
+<style>
+.ui-autocomplete {
+	max-height: 200px;
+	overflow-y: auto;
+	/* prevent horizontal scrollbar */
+	overflow-x: hidden;
+	/* add padding to account for vertical scrollbar */
+	padding-right: 20px;
+}
+
+.subtable {
+	margin-left: -45px;
+	width: 1007px;
+}
+
+.errorlabel {
+	color: red;
+	'
+}
+body.modal-open { overflow: hidden!important; }
+
+</style>
+<!-- <script>
+function validateForm() {
+    var x = document.forms["myForm"]["appmaster.vehicleId.vehicleMake"].value;
+    if (x == "") {
+        alert("Name must be filled out");
+        return false;
+    }
+   
+}
+</script> -->
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+
+	<div class="container">
+		<div class="maindiv">
+			<div class="panel panel-default panel-style">
+				<div class="panel-body">
+					<p th:utext="${Sucess}"></p>
+					<div class="tbll">
+						<h1>Generate Certificate</h1>
+						
+
+						<br> <br>
+						<div class="form-class-nw">
+<form autocomplete="on"  th:action="@{#}"
+						th:object="${rentalinfo}" method="post" class="form-horizontal"
+						role="form">
+					
+						
+					
+						<input type="hidden" th:value="${rentalinfo.id}" id="rentalid"/>
+								<div class="column">
+									<div class="form-group">
+									<label
+											class="col-sm-4 col-xs-12" for="name"> Owner Name </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.name}"
+												placeholder="Owner Name"  class="form-control" disabled>
+										</div>
+										
+
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+								 <label
+											class="col-sm-4 col-xs-12" for="name"> Gender </label>
+										<div class="col-sm-5 col-xs-10">
+											<select  th:field="*{ownerId.gender}"
+												class="form-control"  disabled="disabled" >
+												<option value="">select</option>
+												<option value="Male">Male</option>
+												<option value="Female">Female</option>
+												<option value="Others">Others</option>
+											</select>
+										</div>
+										
+
+
+									</div>
+								</div>
+								<!-- </div> -->
+
+								<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+									 <label
+											class="col-sm-4 col-xs-12" for="name"> Address </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea th:field="*{ownerId.Address}" placeholder="Address"
+												class="form-control" disabled></textarea>
+										</div>
+									
+
+									</div>
+
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											class="col-sm-4 col-xs-12" for="phone"> Phone Number
+										</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.phoneNumber}"
+												placeholder="Phone Number" class="form-control ophonenumber"
+												disabled>
+										</div>
+									
+									</div>
+								</div>
+								
+									<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('nauruCitizen')}" th:errors="nauruCitizen"
+											class="validation-message" style="color:red;"></label>
+										<label class="col-sm-4 col-xs-12" for="phone"> Is Nauru Citizen</label>
+										<div class="col-sm-5 col-xs-10">
+											 <input type="radio" th:field="*{nauruCitizen}" value="1"  disabled/> Yes &nbsp;&nbsp;
+											   <input type="radio" th:field="*{nauruCitizen}" value="0" disabled/> No
+										</div>
+									
+									</div>
+								</div>
+
+
+								<div class="">
+									<div class="input_fields_wrap"
+										style="text-align: center; padding: 10px 0 30px;">
+									
+									</div>
+
+									<div id="appendVehicle">
+										<div class="form-group rentalfield"  th:each="app  : ${apps}">
+										<div class="col-sm-2 col-xs-9 ">
+										<input type="text" placeholder="Plate No" class="form-control ui-autocomplete-input" th:value="${app.appmaster.vehicleId.plateNumber}" readonly>
+										</div>
+										<div class="col-sm-3 col-xs-9 nation_name">
+										<input type="text" placeholder="Owner Name"  class="form-control" th:value="${app.ownerId.name}" readonly>
+										</div><div class="col-sm-2 col-xs-3 nation_code">
+										<input type="text" placeholder="Vehicle Make"  class="form-control" th:value="${app.appmaster.vehicleId.vehicleMake}" readonly>
+										</div><div class="col-sm-2 col-xs-1 nation_code">
+										<input type="text" placeholder="Vehicle Model" class="form-control" th:value="${app.appmaster.vehicleId.vehicleModel}" readonly>
+										</div>
+										<div class="col-sm-2 col-xs-1" ><input type="text" placeholder="Engine Size" th:value="${app.appmaster.vehicleId.engineSize}" class="form-control" readonly>
+										</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+									<label
+											class="col-sm-4 col-xs-12" for="name"> Total Amount </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="number" 
+												th:field="*{invoice.totalAmount}"
+												placeholder="Registration Fees" min="0" class="form-control" disabled>
+										
+										<input type="hidden" th:field="*{invoice.receiptNum}">	
+										</div>
+									</div>
+								</div>
+
+								<div class="column">
+									<div class="form-group">
+										<label
+											class="col-sm-4 col-xs-12" for="name">Register Date</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{startDate}"
+												placeholder="Register Date" class="form-control "
+												 disabled>
+										</div>
+									
+
+									</div>
+								</div>
+								<!-- </div> -->
+
+								<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<!-- 	<img src="/images/edit.png" style="height: 15px;" id="editdate"/> -->
+
+										 <label
+											class="col-sm-4 col-xs-12" for="name">Valid Upto</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{enddate}"
+												placeholder="Valid upto" class="validdate form-control"
+												 disabled>
+
+
+										</div>
+										
+
+									</div>
+								</div>
+								
+<!-- 								<div  th:object="${apps}"> -->
+							<div class="form-group">
+<!-- 									<label th:if="${#fields.hasErrors('sverification')}" th:errors="*{sverification}" -->
+<!-- 										class="validation-message"></label> -->
+									<label class="col-sm-4 col-xs-12" for="name"> Supervisor Verification </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="superVerify" th:field="*{sverification}" class="form-control" >
+							   		 	<option value="0">Approve</option>
+							    		<option value="1">Reject</option>
+							 			</select>
+									</div>
+								</div> 
+								
+								<div class="form-group">
+<!-- 									<label th:if="${#fields.hasErrors('mapproval')}" th:errors="*{mapproval}" -->
+<!-- 									class="validation-message"></label> -->
+									<label class="col-sm-4 col-xs-12" for="name"> Manager Approval </label>
+									<div class="col-sm-5 col-xs-10">
+									
+<!-- 									onchange="myFunction()" -->
+										<select id="managerApprove"  th:field="*{mapproval}" class="form-control" >
+							    		<option value="0">Approve</option>
+							    		<option value="1">Reject</option>
+							 			</select>
+									</div>
+								</div> 
+								
+								<div class="column" id="divHiddenRemark" >
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('decision_remarks')}"
+											th:errors="*{decision_remarks}" class="validation-message"
+											style="color: red;"></label> <label
+											class="col-sm-4 col-xs-12" for="name"> Remarks </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea th:field="*{decision_remarks}"
+												placeholder="remarks" class="form-control"
+												id="decision_remarks"></textarea>
+										</div>
+										<div id="decision_remarksError" class="errorlabel"></div>
+
+									</div>
+
+								</div>
+								
+								
+<!-- 								</div> -->
+								
+								
+								
+
+	                           <div class="column">
+									<div class="form-group text-center">
+										
+										<a ><button
+												type="button"
+												class=" btn btn-primary rectborder" id="gen_rentalcert">Generate Certificate</button></a>
+									</div>
+								</div>
+								<div class="column">
+									<div class="form-group text-center">
+										
+										<a th:href="@{/application/list/rentalapplications}"><button
+												type="button"
+												class=" btn btn-primary rectborder">Cancel</button></a>
+									</div>
+								</div>
+
+
+
+							</form>
+							
+							
+							
+							
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			
+			
+		</div>
+		
+		
+	</div>
+	
+	
+		<div id="rentalModal" class="modal fade  in" >
+								<div class="modal-dialog" style="width:1000px;">
+									<!-- Modal content-->
+									<div class="modal-content">
+										<div class="modal-header">
+											<button type="button" class="close" onclick="$('#rentalModal').hide();">×</button>
+											<h4 class="modal-title"></h4>
+										</div>
+										<div class="modal-body">
+											<div class="maindiv-preview" style="margin-top: 0px;" id="rental_cert"></div>
+										</div>
+											<div style="text-align:center;margin-bottom:5px">
+											<button id="submit_rentalCert" class="btn btn-primary rectborder " type="button"> Submit </button>
+											</div>
+											</div>
+										</div>
+		
+									</div>
+	
+<!-- 	*********************** User Signature*********** -->
+
+
+<!-- 	<form th:object="${user}"> -->
+<!-- 	<div th:if="${user.signature}"> -->
+<!-- 						    <div class="col-sm-2 col-xs-2"> -->
+<!-- 						    	<a data-target="#myModal" data-toggle="modal" href="#"> -->
+<!-- 						    		<img id="logo" th:src="@{/images/view.png}" class="img-thumbnail" alt="abc" width="30" height="30"> -->
+<!-- 						    	</a> -->
+<!-- 							</div>  -->
+<!-- 						</div> -->
+	
+						
+						
+<!-- 						<div  id="myModal" class="modal fade in" style="margin-top: 10%"> -->
+<!-- 						    <div class="modal-dialog" style="width:330px;position:relative;"> -->
+<!-- 						      Modal content -->
+<!-- 						      <div class="modal-content" > -->
+<!-- 							        <div class="modal-header"> -->
+<!-- 							          <button type="button" class="close" data-dismiss="modal">×</button> -->
+<!-- 							          <h4 class="modal-title"> </h4> -->
+<!-- 							        </div> -->
+<!-- 							        <div class="modal-body"> -->
+<!-- 									    <div class="" > -->
+<!-- 									     APPENDING -->
+<!-- 									 	<div th:if="${user.signature}"> -->
+									 	
+<!-- 									 	<img th:src="${signPath}" width="300" height="250">	 -->
+<!-- 									   			<div class="invoice_template_append" th:utext="${user.signature}">
+<!-- 									   		</div>																	              -->
+<!-- 									     </div>       -->
+<!-- 								     </div> -->
+<!-- 						        </div> -->
+<!-- 						        </div> -->
+<!-- 					        </div> -->
+<!-- 					        </form> -->
+	
+				
+	<footer th:replace="fragments/footer :: footerFragment"></footer>
+<script>
+function myFunction() {
+  var x = document.getElementById("managerApprove").value;
+  if(x==1)
+  {
+  document.getElementById("divHiddenRemark").style.display = "block";
+
+  }
+  if(x==0)
+  {
+  document.getElementById("divHiddenRemark").style.display = "none";
+
+  }
+  
+}
+</script>
+</body>
+</html>

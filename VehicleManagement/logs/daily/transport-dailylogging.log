@@ -1,0 +1,106 @@
+[INFO ] 2025-10-10 11:28:28 - HV000001: Hibernate Validator 5.2.4.Final
+[INFO ] 2025-10-10 11:28:31 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 11:28:31 - HHH000412: Hibernate Core {5.0.11.Final}
+[INFO ] 2025-10-10 11:28:31 - HHH000206: hibernate.properties not found
+[INFO ] 2025-10-10 11:28:31 - HHH000021: Bytecode provider name : javassist
+[INFO ] 2025-10-10 11:28:31 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+[INFO ] 2025-10-10 11:28:32 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 11:28:33 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 11:28:37 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 11:31:22 - HV000001: Hibernate Validator 5.2.4.Final
+[INFO ] 2025-10-10 11:31:25 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 11:31:26 - HHH000412: Hibernate Core {5.0.11.Final}
+[INFO ] 2025-10-10 11:31:26 - HHH000206: hibernate.properties not found
+[INFO ] 2025-10-10 11:31:26 - HHH000021: Bytecode provider name : javassist
+[INFO ] 2025-10-10 11:31:26 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+[INFO ] 2025-10-10 11:31:26 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 11:31:27 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 11:31:32 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 11:32:46 - HV000001: Hibernate Validator 5.2.4.Final
+[INFO ] 2025-10-10 11:32:49 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 11:32:49 - HHH000412: Hibernate Core {5.0.11.Final}
+[INFO ] 2025-10-10 11:32:49 - HHH000206: hibernate.properties not found
+[INFO ] 2025-10-10 11:32:49 - HHH000021: Bytecode provider name : javassist
+[INFO ] 2025-10-10 11:32:49 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+[INFO ] 2025-10-10 11:32:49 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 11:32:50 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 11:32:54 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:12:43 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:12:44 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:12:44 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:12:54 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:14:08 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:14:08 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:14:08 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:14:12 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:16:47 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:16:47 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:16:48 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:16:52 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:21:06 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:21:06 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:21:06 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:21:10 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:22:55 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:22:55 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:22:55 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:23:00 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:24:22 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:24:22 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:24:22 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:24:27 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:26:31 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:26:31 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:26:31 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:26:36 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:48:20 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 12:48:20 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:48:20 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:48:24 - HHH000397: Using ASTQueryTranslatorFactory
+[INFO ] 2025-10-10 12:48:30 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[WARN ] 2025-10-10 12:48:30 - HHH000342: Could not obtain connection to query metadata : Access denied for user 'root'@'localhost' (using password: YES)
+[INFO ] 2025-10-10 12:48:30 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:48:30 - HHH000422: Disabling contextual LOB creation as connection was null
+[INFO ] 2025-10-10 12:48:30 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 12:50:08 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[WARN ] 2025-10-10 12:50:08 - HHH000342: Could not obtain connection to query metadata : Access denied for user 'root'@'localhost' (using password: YES)
+[INFO ] 2025-10-10 12:50:08 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 12:50:08 - HHH000422: Disabling contextual LOB creation as connection was null
+[INFO ] 2025-10-10 12:50:08 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 21:13:37 - HV000001: Hibernate Validator 5.2.4.Final
+[INFO ] 2025-10-10 21:13:41 - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+[INFO ] 2025-10-10 21:13:41 - HHH000412: Hibernate Core {5.0.11.Final}
+[INFO ] 2025-10-10 21:13:41 - HHH000206: hibernate.properties not found
+[INFO ] 2025-10-10 21:13:41 - HHH000021: Bytecode provider name : javassist
+[INFO ] 2025-10-10 21:13:42 - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+[INFO ] 2025-10-10 21:13:42 - HHH000400: Using dialect: org.hibernate.dialect.MySQL57InnoDBDialect
+[INFO ] 2025-10-10 21:13:43 - HHH000228: Running hbm2ddl schema update
+[INFO ] 2025-10-10 21:13:54 - HHH000397: Using ASTQueryTranslatorFactory

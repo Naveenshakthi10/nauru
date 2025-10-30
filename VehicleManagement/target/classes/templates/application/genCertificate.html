@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/head :: headFragment"></head>
+
+
+
+<body>
+	<header th:replace="fragments/loginHeader :: headerFragment"></header>
+	<menu th:replace="fragments/menu :: menuFragment"></menu>
+	
+	<div class="container">
+		<div class="maindiv"> 
+				<div class="panel panel-default panel-style">
+			<div class="panel-body">
+				<div class="tbll">
+					<h1> Generate Certificate </h1>
+					<br></br>
+					<br></br>
+					<div class="form-class-nw" >
+						<form autocomplete="on"  th:action="@{/application/edit/generate/certificate}"
+						th:object="${app}" method="post" class="form-horizontal"
+						role="form">
+						<input type="hidden" th:field="*{Id}" id="app_id">
+						<input type="hidden" th:field="*{appmaster.vehicleId.Id}">
+						<input type="hidden" th:field="*{ownerId.Id}">
+						<input type="hidden" th:field="*{appmaster.Id}">
+						<input type="hidden" id="typee" th:field="*{type}">
+						<input type="hidden" th:field="*{appmaster.createDate}">
+						<input type="hidden" th:field="*{isOldRecord}" placeholder="" class="form-control" >
+						<input type="hidden"  th:field="*{remarks}">
+						<input type="hidden" th:field="*{isrenewable}" > 
+						<input type="hidden" th:field="*{isExpired}" > 
+						<input type="hidden" th:field="*{isInActive}"> 
+						<input type="hidden" th:field="*{invoiceId}"> 
+						<input type="hidden" th:field="*{previousplate}" name="previousplate" id="prevplate">
+						
+						<!-- <div class="row"> -->
+							<div class="column">
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleMake')}" th:errors="*{appmaster.vehicleId.vehicleMake}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Vehicle Make</label>
+									<div class="col-sm-5 col-xs-10">
+										<input type="text" th:field="*{appmaster.vehicleId.vehicleMake}" placeholder="Vehicle Make" class="form-control" readonly="readonly">
+									</div>
+								</div>
+							</div>
+							<div class="column">
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleModel')}" th:errors="*{appmaster.vehicleId.vehicleModel}"
+								class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Vehicle Model</label>
+									<div class="col-sm-5 col-xs-10">
+										<input type="text" th:field="*{appmaster.vehicleId.vehicleModel}" placeholder="Vehicle model" class="form-control" readonly="readonly">
+									</div>
+								</div>
+							</div>
+							<div class="column">
+							<div class="form-group">
+							<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleModel')}" th:errors="*{vehicleId.vehicleModel}"
+								class="validation-message"></label>
+							<label class="col-sm-4 col-xs-12" for="name">Body Type</label>
+							<div class="col-sm-5 col-xs-10">
+								<input type="text"  th:field="*{appmaster.vehicleId.bodyType}" placeholder="Body Type" class="form-control " id="bodyType" readonly="readonly">
+							</div>
+						</div>
+							</div>
+							
+							
+						<!-- </div> -->
+						
+						
+						
+						<!-- <div class="row"> -->
+							<div class="column">
+								<!--Year Of Manufacture -->
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.yearOfManufacture')}" th:errors="*{appmaster.vehicleId.yearOfManufacture}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name">Year of Manufacture</label>
+									<div class="col-sm-5 col-xs-10">
+										<input type="text" th:field="*{appmaster.vehicleId.yearOfManufacture}" placeholder="Year of Manufacture"  class="form-control yom" readonly="readonly">
+									</div>
+								</div>
+							</div>
+							
+							<div class="column">
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('appmaster.vehicleId.reg_vehicleType')}" th:errors="*{appmaster.vehicleId.vehicleType}"
+									class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Type </label>
+									<div class="col-sm-5 col-xs-10">
+									<select  th:field="*{appmaster.vehicleId.reg_vehicleType}"  class="form-control" readonly="readonly">
+							   			<option value="no">select</option> 
+<!-- 							   			 <option th:each="s : ${allClassifications}" th:value="|${s}|" th:text="${s}"></option> 
+ -->								    	<option th:each="s : ${vehicletypes}" th:value="|${s}|" th:text="${s}"></option>
+								    	
+								    	<!-- <option value="Light Motor Vehicle"> Light Motor Vehicle </option>
+								    	<option value="Heavy Motor Vehicle"> Heavy Motor Vehicle  </option> -->
+								 	</select>
+									</div>
+								</div>
+							</div>
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										 <label th:if="${#fields.hasErrors('appmaster.vehicleId.reg_classification')}" th:errors="*{appmaster.vehicleId.reg_classification}"
+											class="validation-message"></label> 
+										<label class="col-sm-4 col-xs-12" for="name"> Classification  </label>
+										<div class="col-sm-5 col-xs-10">
+											<select th:field="*{appmaster.vehicleId.reg_classification}" id="classification"  class="form-control" readonly="readonly">
+									   			<option value="no">select</option> 
+									   			<option th:each="s : ${classifications}" th:value="|${s.id}|" th:text="${s.classification}" th:selected="${s.Id=='$appmaster.vehicleId.classification'}"></option>
+ 
+										    	<!-- <option value="Light Motor Vehicle"> Light Motor Vehicle </option>
+										    	<option value="Heavy Motor Vehicle"> Heavy Motor Vehicle </option> -->
+										 	</select>
+										</div>
+									</div>
+								</div>
+								
+										<!-- Insurance Type $ classification starts -->
+								<!-- <div class="row"> -->
+									<div class="column">
+										<div class="form-group">
+											<label th:if="${#fields.hasErrors('appmaster.vehicleId.vehicleType')}" th:errors="*{appmaster.vehicleId.vehicleType}"
+											class="validation-message"></label>
+											<label class="col-sm-4 col-xs-12" for="name"> Insurance Type </label>
+											<div class="col-sm-5 col-xs-10">
+												<select  th:field="*{appmaster.vehicleId.vehicleType}"  class="form-control" readonly="readonly">
+							   						<option value="no">select</option> 
+								    				<option th:each="s : ${insvehicleTypes}" th:value="|${s}|" th:text="${s}"></option>
+								 				</select>
+											</div>
+										</div>
+									</div>
+									<div class="column">
+										<div class="form-group">
+											<label th:if="${#fields.hasErrors('appmaster.vehicleId.classification')}" th:errors="*{appmaster.vehicleId.classification}"
+											class="validation-message"></label> 
+											<label class="col-sm-4 col-xs-12" for="name">Insurance Classification  </label>
+											<div class="col-sm-5 col-xs-10">
+												<select th:field="*{appmaster.vehicleId.classification}" id="iclassification"  class="form-control" readonly="readonly">
+									   				<option value="no">select</option> 
+									   				<option th:each="s : ${insclassification}" th:value="|${s.id}|" th:text="${s.classification}" th:selected="${s.Id=='$appmaster.vehicleId.classification'}"></option>
+										 		</select>
+											</div>
+										</div>
+									</div>
+									
+								<!-- </div> -->
+								
+								<!--  Insurance Type $ classification ends -->
+								
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.color')}" th:errors="*{appmaster.vehicleId.color}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Colour </label>
+										<div class="col-sm-5 col-xs-10"><input type="text" th:field="*{appmaster.vehicleId.color}" placeholder="Colour" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.fuelType')}" th:errors="*{appmaster.vehicleId.fuelType}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Fuel Type </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="gender" th:field="*{appmaster.vehicleId.fuelType}" class="form-control" readonly="readonly">
+									   			<option value="no">select</option> 
+										    	<option value="Petrol"> Petrol </option>
+										    	<option value="Diesel"> Diesel </option>
+										     	<option value="Others">Others</option>	 				  
+										 	</select>
+										</div>
+									</div>
+								</div>
+								<div class="column" th:unless="${app.appmaster.vehicleId.vinNumber}==''">
+									<!-- VIN Number -->
+									<div class="form-group" >
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.vinNumber')}" th:errors="*{appmaster.vehicleId.vinNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">VIN Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.vinNumber}" placeholder="VIN Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column" th:unless="${app.appmaster.vehicleId.chasisNumber}==''">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.chasisNumber')}" th:errors="*{appmaster.vehicleId.chasisNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Chasis Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.chasisNumber}" placeholder="Chasis Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								<div class="column" th:unless="${app.appmaster.vehicleId.engineNumber}==''">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.engineNumber')}" th:errors="*{appmaster.vehicleId.engineNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Engine Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.engineNumber}" placeholder="Engine Number" class="form-control" readonly="readonly">
+										
+										</div>
+									</div>
+								</div>
+								
+										<div class="column" th:unless="${app.appmaster.vehicleId.frameNumber}==''">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.frameNumber')}" th:errors="*{appmaster.vehicleId.frameNumber}"
+											class="validation-message" ></label>
+										<label class="col-sm-4 col-xs-12" for="name">Frame Number</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.frameNumber}" placeholder="Frame Number" class="form-control engineNumber">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.engineSize')}" th:errors="*{appmaster.vehicleId.engineSize}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Engine Size</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{appmaster.vehicleId.engineSize}" placeholder="Engine Size" class="form-control " readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+								<!-- Number Plate  -->
+									<div class="form-group"> 
+										<label th:if="${#fields.hasErrors('appmaster.vehicleId.plateNumber')}" th:errors="*{appmaster.vehicleId.plateNumber}"
+										class="validation-message"></label>	 
+						  				<label class="col-sm-4 col-xs-12" for="name">Plate Number</label> 
+						  			  	<div class="col-sm-5 col-xs-10"><input type="text" th:field="*{appmaster.vehicleId.plateNumber}" placeholder="Plate Number" class="form-control" readonly="readonly"/></div> 
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label class="col-sm-4 col-xs-12" for="name"> Vehicle Purpose </label>
+											<div class="col-sm-5 col-xs-10">
+ 												<select th:field="*{appmaster.vehicleId.vehiclePurpose}" class="form-control" readonly="readonly">
+   							 					<option value="no">select</option>
+   							 					<option value="PVT">Private</option>
+							    				<option value="COMM">Commercial</option>
+							    				<option value="GOVT">Government</option>
+							    				<option value="DPTc">Diplomatic</option>
+												</select>
+											</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.name')}" th:errors="*{ownerId.name}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Owner Name </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.name}" placeholder="Owner Name" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.gender')}" th:errors="*{ownerId.gender}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Gender </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="gender" th:field="*{ownerId.gender}" class="form-control" readonly="readonly">
+									   			<option value="no">select</option> 
+										    	<option value="Male">Male</option>
+										    	<option value="Female">Female</option>
+										     	<option value="Others">Others</option>	 				  
+										 	</select>
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.bloodGroup')}" th:errors="*{ownerId.bloodGroup}"
+											class="validation-message" style="color:red;"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Blood Group </label>
+										<div class="col-sm-5 col-xs-10">
+											<select id="blood" th:field="*{ownerId.bloodGroup}" class="form-control" readonly="readonly" >
+									   			<option value="">select</option> 
+										    	<option value="A+">A+</option>
+										     	<option value="B+">B+</option>	 
+										     	<option value="O+">O+</option>	
+										     	<option value="AB+">AB+</option>		
+										     	<option value="A-">A-</option>
+										     	<option value="B-">B-</option>	 
+										     	<option value="O-">O-</option>	
+										     	<option value="AB-">AB-</option>				  
+										 	</select>
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.licenceNumber')}" th:errors="*{ownerId.licenceNumber}"
+											class="validation-message" style="color:red;"></label>
+										<label class="col-sm-4 col-xs-12" for="phone">Licience Number </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.licenceNumber}" placeholder="Licence Number" class="form-control ophonenumber" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.Address')}" th:errors="*{ownerId.Address}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Address </label>
+										<div class="col-sm-5 col-xs-10">
+											<textarea  th:field="*{ownerId.Address}" placeholder="Address" class="form-control" readonly="readonly"></textarea>
+										</div>
+									</div>
+									<br></br>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('ownerId.phoneNumber')}" th:errors="*{ownerId.phoneNumber}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="phone"> Phone Number </label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{ownerId.phoneNumber}" placeholder="Phone Number" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+									<label th:if="${#fields.hasErrors('ownerId.isOrganisation')}" th:errors="*{ownerId.isOrganisation}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Is Organisation </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="isOrganisation" th:field="*{ownerId.isOrganisation}" class="form-control">
+									    	<option value="1">Yes</option>
+									    	<option value="0">No</option>
+										</select>
+										<!-- <input type="text" th:field="*{ownerId.isOrganisation}" placeholder="Is Organisation" class="form-control"> -->
+									</div>
+								</div>
+								</div>
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('paymentId.fees')}" th:errors="*{paymentId.fees}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Registration Fees</label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="registration_fees" th:field="*{paymentId.fees}" placeholder="Registration Fees" class="form-control">
+										</div>
+									</div>
+								</div>
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('paymentId.inspremium')}" th:errors="*{paymentId.inspremium}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Insurance Premium</label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="insurance_fees" th:field="*{paymentId.inspremium}" placeholder="Insurance Premium" class="form-control">
+										</div>
+									</div>
+								</div>
+								
+								
+								<div th:each="other  : ${feetypes}">
+							 			<div class="form-group" id="other_fee"> 
+							 			
+											<label class="col-sm-4 col-xs-12" for="Other Fees"> Other Fees    <span class="required"> *</span></label>  
+											<div class="col-sm-5 col-xs-10">
+												<div class="col-sm-8 col-xs-8 nation_name">
+													<input id="miscFee_" th:value="${other.OtherFeeType}"  type="text" class="form-control" readonly="readonly">
+												</div>
+												<div class="col-sm-4 col-xs-4 nation_code">
+													<input id="miscFee_" th:value="${other.OtherFee}" type="text" class="form-control" readonly="readonly"> 
+												</div>
+											</div>
+									
+						  				</div> 
+									</div>
+								
+							<!-- </div> -->
+							
+							<!-- <div class="row"> -->
+								<!-- <div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('paymentId.totalAmount')}" th:errors="*{paymentId.totalAmount}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name"> Total Amount </label>
+										<div class="col-sm-5 col-xs-10">
+											<input readonly="readonly" type="text" id="total_fees" th:field="*{paymentId.totalAmount}" placeholder="Registration Fees" class="form-control">
+										</div>
+									</div>
+								</div> -->
+								
+								<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Register Date</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{startDate}" placeholder="Register Date" class="form-control" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							<!-- </div> -->
+							<div class="column">
+									<div class="form-group">
+										<label th:if="${#fields.hasErrors('enddate')}" th:errors="*{enddate}"
+											class="validation-message"></label>
+										<label class="col-sm-4 col-xs-12" for="name">Valid Upto</label>
+										<div class="col-sm-5 col-xs-10">
+											<input type="text" th:field="*{enddate}" placeholder="Valid upto" class="form-control"  readonly="readonly">
+										</div>
+									</div> 
+								</div>
+								
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('sverification')}" th:errors="*{sverification}"
+										class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Supervisor Verification </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="gender" th:field="*{sverification}" class="form-control" id="verify">
+							   		 	<option value="0">Approve</option>
+							    		<option value="1">Reject</option>
+							 			</select>
+									</div>
+								</div> 
+								
+								<div class="form-group">
+									<label th:if="${#fields.hasErrors('mapproval')}" th:errors="*{mapproval}"
+									class="validation-message"></label>
+									<label class="col-sm-4 col-xs-12" for="name"> Manager Approval </label>
+									<div class="col-sm-5 col-xs-10">
+										<select id="gender" th:field="*{mapproval}" class="form-control" id="verify">
+							    		<option value="0">Approve</option>
+							    		<option value="1">Reject</option>
+							 			</select>
+									</div>
+								</div> 
+								
+								<div class="form-group"> 
+						  		  <label class="col-sm-4 col-xs-12" for="name">Policy Number</label>  
+						  		  <div class="col-sm-5 col-xs-10"><input type="text" th:field="*{policyNumber}" placeholder="Policy Number" class="form-control" id="policyNumber" readonly="readonly"/></div> 
+								</div>	
+							
+							<div class="row">
+								
+								
+								<!-- <div class="column">
+									Registration Number 
+								<div class="form-group">
+								<label th:if="${#fields.hasErrors('registerNumber')}" th:errors="*{registerNumber}"
+								class="validation-message"></label>
+								<label class="col-sm-4 col-xs-12" for="name"> Registration Number </label>
+								<div class="col-sm-5 col-xs-10">
+								<input type="text" th:field="*{registerNumber}" placeholder="Registration Number" id="registerNumber" class="form-control">
+							</div>
+						</div>
+								</div> -->
+								
+								<div id="myModal" class="modal fade  in" >
+			<div class="modal-dialog" style="width:1000px;">
+				<!-- Modal content-->
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal">×</button>
+						<h4 class="modal-title"></h4>
+					</div>
+					<div class="modal-body">
+						<div class="maindiv-preview" id="registrationTemplate" style="margin-top: 0px; ">
+						<div class="headform2">
+		            <div class="container-fluid">
+		                <div class="row">
+		                    <div class="col-sm-3" align="left">
+		                        <img src="/images/preview_logo.png" class="logo-img"></img>
+		                    </div>
+		                </div>
+		                <div class="row">
+		                    <div class="col-sm-5"><h5><strong>REPUBLIC OF NAURU</strong></h5></div>
+		                    <div class="col-sm-7" align="right"><h5><strong>CERTIFICATE OF REGISTRATION</strong></h5></div>
+		                </div>
+		                <div class="line"></div>
+		                
+		                
+		                
+		                </div>
+		                <h5><strong class="signature">REGISTRAR OF MOTOR VEHICLES</strong></h5><br></br><br></br>
+		                <div class="table_append"></div>
+		                
+		                
+							
+									</div>
+									<!--  Email -->
+								</div>
+								<button id="submit_register" class="btn btn-primary rectborder" style=" margin-left: 45%;"> Submit </button>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+								
+								
+	
+		
+		<div id="InsuranceCertificate" class="modal fade  in" style="background-color:#fff" >
+	 <div class="modal-dialog" style="width:1000px;">
+		<!-- Modal content -->
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal">×</button>
+				<h4 class="modal-title"></h4>
+			</div>
+			<div class="modal-body">
+				<div class="maindiv-preview" id="insuranceTemplate" style="margin-top: 0px; ">
+			<!-- <div class="head"> -->
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-xs-3 col-sm-3" align="center">
+
+                        <img src="/images/preview_logo.png" class="logo-img" />
+
+                    </div>
+                    <div class="col-xs-6 col-sm-6" align="center">
+                        <h2><b>DEPARTMENT OF TRANSPORT</b></h2>
+                        <h3><b>Certificate of Insurance</b></h3>
+                        <h2><b>Compulsory Third Party Insurance Policy</b></h2>
+                    </div>
+                    <div class="col-xs-3 col-sm-3"></div>
+                </div>
+                
+                 <div class=" table_append"></div>
+            </div>
+        </div>
+        <div style="text-align:center">
+		<button id="submit_insurance" class="btn btn-primary rectborder" > Submit </button>
+		</div>
+						</div>
+				</div>
+			</div> 
+		</div>	
+<!-- 		-------------------------------------------------------------------------------------- -->
+									<div class="form-group text-center">
+										  <button type="submit" class="btn btn-primary rectborder genPolicyNumber" data-toggle="modal" data-target="#myModal" id="genCertificate">Generate Certificates </button>
+<!-- 										  <button class="btn btn-primary rectborder" data-toggle="modal" data-target="#InsuranceCertificate" id="genPolicy">Generate Policy</button> -->
+										   <a th:href="@{/application/list/applications}"><button type="button" id="cancel" class="btn btn-primary rectborder">Cancel</button></a>  
+									 </div> 
+								<!-- </div> -->
+							</div>
+							
+						<!-- </div> -->
+						</form>
+					</div>
+				</div>
+			</div>
+			</div>
+		<footer th:replace="fragments/footer :: footerFragment"></footer>
+		</div>
+	</div>
+	<!--  
+	 <table style="margin-top: 7%;
+    margin-left: 25%;">
+	 
+	 <tr>
+	 
+	 <td style="width: 40%;">
+	 
+	 <div class="" style="margin-right: 21%; margin-left: 11%;text-align: justify;">
+            <div class="row">
+                <div class="col-12">
+                    <h5>
+                        6. WHAT YOU ARE INSURED FOR?
+                    </h5>
+                </div>
+                <div class="col-12">
+                    We will indemnify You in respect of:
+                </div>
+                <div class="col-12 ">
+                    All liability specified in the Act incurred in respect of the death of or bodily injury
+                    to any persons caused by or arising out of the use of the vehicle on a public road
+                    in Nauru during the period of insurance. We will indemnify you for the use of the
+                    motor vehicle for only one of the following purposes and class of vehicle as shown
+                    above in the policy. The vehicle must not be used for any other purposes unless
+                    the Policy is endorsed and extra premium (if any) paid.
+                    Subject always to the Terms and Conditions of the Policy.
+                </div>
+                <div class="col-12 ">
+                    <h5>
+                        7. PERSONS OR CLASSES OF PERSONS ENTITLED TO DRIVE AND INSURED UNDER
+                    </h5>
+                </div>
+                <div class="col-12">
+                    <b>THIS POLICY.</b>
+                    <p>(a) The Owner; and</p>
+                    <p class="">(b) Any person who is driving with the Owner’s consent:</p>
+                </div>
+                <div class="col-12 ">
+                    Provided that the person driving holds a driving license permitting him to drive a
+                    vehicle for every purpose for which the use of the above vehicle is limited under
+                    paragraph 6 above or at any time within the period of thirty days immediately prior
+                    to the time of driving has held such a driving license and is not disqualified from
+                    holding or obtaining such license.
+                </div>
+                <div class="col-12">
+                    <h5>8. EXCLUSIONS</h5>
+                    <p>
+                        <b>This Policy does not cover:</b>
+                    </p>
+                </div>
+                <div class="col-12">
+                    <p style="">
+                        <b>(a)</b>
+                        in the case of a passenger carried for hire or reward in a passenger
+                        vehicle, liability in respect of death or bodily injury related to being
+                        carried in or upon or entering or getting on to or alighting from the
+                        vehicle at the time of the occurrence of the event out of which the
+                        claim arise; or
+                    </p>
+                    <p style="">
+                        <b>(c)</b>
+                        in the case of a relative of the person using the vehicle at the time
+                        with the person so using the vehicle as a member of his family,
+                        liability in respect of the death of or injury; or
+                    </p>
+                    <p style="">
+                        <b>(d)</b>
+                        any contractual liability.
+                    </p>
+                </div>
+                <div class="col-12 ">
+                    <h5>9. RESTRICTIONS</h5>
+                    <p>
+                        <b>
+                            <u>
+                                NOTE THAT RESTRICTIONS IMPOSED IN
+                            </u>
+                        </b>
+                        Sections 5, 6 and 12 of the Act applies to
+                        this Policy.
+                    </p>
+                    <div class="row">
+                        <div class="col-2">1.</div>
+                        <div class="col-10 ">Section 5 of the Act: Certain conditions of policies
+                            to be of no effect
+                            Any condition in a Policy issued for the purposes of this Act, providing
+                            that no liability shall arise under the policy or that any liability so
+                            arising shall cease, in the event of some specified thing being done
+                            or omitted to be done after the happening of the event giving rise to
+                            a claim under the policy, shall be of no effect in connection with such
+                            liabilities as are required to be covered under this Act:
+                            Provided that nothing in this Act shall be so construed as to render
+                            void any provision in a policy requiring the person insured to repay
+                            to the insurance company any sums which the insurer may have
+                            become liable to pay under the Policy and which have been applied
+                            to the satisfaction of the claims of the third parties.
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2">2.</div>
+                        <div class="col-10">
+                            Section 6 of the Act: Avoidance of restrictions on the scope of
+                            policies covering third party risks
+                            Where a certificate of insurance has been delivered under the
+                            provisions of Section 2 (7) of this Act to the person by whom the
+                            policy has been effected, so much of the policy as purports to restrict
+                            the insurance of the person insured thereby in respect of any of the
+                            following matters:
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2"></div>
+                        <div class="col-10">
+                            <p>
+                                <b>(a)</b>
+                                The age of physical or mental condition of persons driving the
+                                motor vehicle; or
+                            </p>
+                            <p>
+                                <b>(b)</b>
+                                The condition of the motor vehicle; or
+                            </p>
+                            <p>
+                                <b>(c)</b>
+                                The number of persons that the motor vehicle carries: or
+                            </p>
+                            <p>
+                                <b>(d)</b>The weight or physical characteristics of the goods that the motor
+                                vehicle carries; or
+                            </p>
+                            <p>
+                                <b>(e)</b>
+                                The times at which or the areas within which the motor vehicle is
+                                used; or
+                            </p>
+                            <p>
+                                <b>(f)</b>
+                                The horse power or value of the motor vehicle; or
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></td>
+	 <td>
+	 <div class="" style="margin-left: -6%; margin-right: 58%; text-align: justify;">
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-10 ">
+                    <p>
+                        <b>(g)</b>
+                        The carrying on the motor vehicle of any particular apparatus; or
+                    </p>
+                    <p>
+                        <b>(h)</b>The carrying on the motor vehicle of any particular means of
+                        identification other than any means of identification required to be
+                        carried under the provisions of the Act shall, in respect of such
+                        liabilities are as required to be covered under the Act, to be of no
+                        effect:
+                    </p>
+                </div>
+                <div class="col-12 mt-1 ">
+                    <p>
+                        Provided that nothing in this section shall require an DOT to pay any
+                        sum in respect of the liability of any person otherwise than in or
+                        towards the discharge of that liability and any sum paid by DOT in or
+                        towards the discharge of the liability of any person which is covered
+                        by the policy by virtue of this section shall be recoverable by DOT
+                        from that person.
+                    </p>
+                </div>
+                <div class="col-12 mt-2 ">
+                    <p>Section 12 of the Act:
+                        <b>
+                            <u>Owners to give insurance company notice of all accidents
+                                affecting motor vehicles and of consequent actions.
+                            </u>
+                        </b>
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">(1)</div>
+                <div class="col-10 ">
+                    On the happening of any accident affecting a motor vehicle and
+                    resulting in the death of a or personal injury to any person, it shall be
+                    the duty of the owner, immediately after such accident, or, if the
+                    owner was not using the motor vehicle at the time of the accident, it
+                    shall be the duty of the person who was so using the vehicle,
+                    immediately after the accident, and of the owner, as soon as he first
+                    becomes aware of the accident, to notify the insurance company of
+                    the fact of the accident, with particulars as to the date, nature and
+                    circumstances, and to give all such other information and to take all
+                    such steps as DOT may reasonably require in relation to, whether or
+                    not any claims have actually been made against the owner or such
+                    other person on account of such accident.
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">(2)</div>
+                <div class="col-10 ">
+                    Notice of every claim or action brought against the owner or made
+                    or brought against any other person who was using the vehicle at the
+                    time on account of any such accident shall be immediately given to
+                    DOT with such particulars as such company may require, in the
+                    former case, by the owner and, in the latter case, by such other
+                    person and, where he has knowledge of claim or action also by the
+                    owner.
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">(3)</div>
+                <div class="col-10 ">
+                    Neither the owner nor any other person shall, without the written
+                    consent of DOT, enter-upon or incur the expense of litigation as to
+                    any matter or thing in respect of which he is indemnified by a
+                    contract of insurance under this Act, nor shall he, without such
+                    consent, make any offer, promise, payment, or settlement, or any
+                    admission of liability as to any such matter.
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-2">(4)</div>
+                <div class="col-10 ">
+                    If the owner or such other person fails to give any notice or otherwise
+                    fails to comply with the requirements of this section in respect of any
+                    matter, DOT shall be entitled to recover from him as a debt due to it
+                    an amount, equal to the total amount including costs, paid by DOT in
+                    respect of any claim in relation to such matter.
+                </div>
+            </div>
+            <div class="row mt-2">
+                <h5>10. VEHICLE USE</h5>
+                <div class="col-12 ">
+                    The person insured shall not use the vehicle nor shall the owner permit or allow
+                    any person to use the vehicle –
+                </div>
+                <div class="col-12 ">
+                    (a) whilst such vehicle is in an unsafe condition,
+                </div>
+                <div class="col-12 ">
+                    (b) to convey any load in excess of that of which it is constructed,
+                </div>
+                <div class="col-12 ">
+                    (c) to carry passengers for the hire or reward or in pursuance of a contract of
+                    employment in contravention of the licence issued for the vehicle described
+                    herein.
+                </div>
+                <div class="col-12 ">
+                    (d) while any such persons as aforesaid,
+                </div>
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-2"></div>
+                        <div class="col-10">
+                            <p>
+                                i) is under the influence of intoxicating liquor, or
+                            </p>
+                            <p>
+                                ii) is as result of age or some physical or mental condition rendered
+                                incapable of driving such vehicle with safety.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <b>
+                        11. CANCELLATION AND VARIATION
+                    </b>
+                </div>
+                <div class="col-12 mt-1 ">
+                    We may, at any time by giving 14 days written notice to you cancel this Policy.
+                    Notice of cancellation may be delivered personally or posted to You at the address
+                    shown within the Policy Description. After cancellation as aforesaid, we will, on
+                    delivery of the Policy schedule to us, refund the unexpired premium, calculated on
+                    a pro-rata basis.
+                </div>
+                <div class="col-12">
+                    <b>12. PROPOSAL</b>
+                    <p class="mt-1">
+                        The statements and answers in the proposal form or any other written submission
+                        provided by You or on Your behalf prior to the original inception date or each
+                        subsequent renewal date must be truthful.
+                    </p>
+                </div>
+            </div>
+        </div></td>
+        
+	 </tr>
+	 <tr>
+	 <td>
+           
+    </td>
+	 </tr>
+	 
+	 </table>
+    
+  <h5 style="margin-left: 32%;">
+                <b>NOTE:-THIS PAGE FORMS PART OF THECOMPULSORY THIRD PARTY INSURANCE POLICY</b>
+            </h5>
+	 -->
+	</body>
+</html>

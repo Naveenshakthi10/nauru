@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:p="http://www.springframework.org/schema/p"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:util="http://www.springframework.org/schema/util" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:ftp="http://www.springframework.org/schema/integration/ftp"
+	
+	xsi:schemaLocation="
+	http://www.springframework.org/schema/beans
+	http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+	http://www.springframework.org/schema/context
+	http://www.springframework.org/schema/context/spring-context-3.0.xsd
+	http://www.springframework.org/schema/mvc
+	http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd
+	http://www.springframework.org/schema/tx 
+    http://www.springframework.org/schema/tx/spring-tx.xsd 
+    http://www.springframework.org/schema/util
+    http://www.springframework.org/schema/util/spring-util-3.0.xsd
+    http://www.springframework.org/schema/integration/ftp 
+	http://www.springframework.org/schema/integration/ftp/spring-integration-ftp-2.0.xsd">
+   
+
+    <import resource="appconfig-mvc.xml"/>
+    <import resource="scheduling-context.xml"/>
+
+    <context:component-scan base-package="com.nauru.visa.*"/>
+
+    <util:map id="listSearch">
+    	<entry key="none" value="Filter By"></entry>
+        <entry key="first_name" value=" First Name "/>
+        <entry key="sur_name" value="Sur Name "/>
+        <entry key="passport_num" value=" Passport Number"/>
+        <entry key="visa_number" value=" Visa Number"/>
+    </util:map>
+     <util:map id="listSearchArrival">
+    	<entry key="none" value="Filter By"></entry>
+        <entry key="first_name" value=" First Name "/>
+        <entry key="sur_name" value="Sur Name "/>
+        <entry key="passport_num" value=" Passport Number"/>
+    </util:map>
+     <util:map id="banlistSearchArrival">
+    	<entry key="none" value="Filter By"></entry>
+        <entry key="firstName" value=" First Name "/>
+        <entry key="surname" value="Sur Name "/>
+        <entry key="passport_num" value=" Passport Number"/>
+    </util:map>
+      <util:map id="sponsorlistSearch">
+    	<entry key="none" value="Filter By"></entry>
+        <entry key="sponsor_name" value=" Sponsor Name"/>
+    </util:map>
+       <util:map id="overstaylistSearchArrival">
+    	<entry key="none" value="Filter By"></entry>
+        <entry key="first_name" value=" First Name "/>
+        <entry key="sur_name" value="Sur Name "/>
+        <entry key="passport_num" value=" Passport Number"/>
+    </util:map>
+
+    <bean id="AuthenticationDao" class="com.nauru.visa.daoImpl.AuthenticationDaoImpl"></bean>
+    <bean id="VisaApplicationDao" class="com.nauru.visa.daoImpl.VisaApplicationDaoImpl"></bean>
+    <bean id="VisaRenewalDao" class="com.nauru.visa.daoImpl.VisaRenewalDaoImpl"></bean>
+    <bean id="VisaCancelDao" class="com.nauru.visa.daoImpl.VisaCancelDaoImpl"></bean>
+    <bean id="Arrivaldao" class="com.nauru.visa.daoImpl.ArrivalDaoImpl"></bean>
+    <bean id="AdminDao" class="com.nauru.visa.daoImpl.AdminDaoImpl"></bean>
+    <bean id="DashboardDao" class="com.nauru.visa.daoImpl.DashboardDaoImpl"></bean>
+    <bean id="ReportsDao" class="com.nauru.visa.daoImpl.ReportsDaoImpl"></bean>
+
+    <context:property-placeholder location="classpath:application.properties"/>
+    
+    <bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
+        <property name="basename" value="messages" />
+    </bean>
+    
+    <bean id="applicantFormValidator" class="com.nauru.visa.validator.ApplicantFormValidator" />
+    <bean id="conversionService" class="org.springframework.context.support.ConversionServiceFactoryBean"/> 
+     
+    
+    <!-- 
+    last model and view
+    <bean id="handlerMapping" class="org.springframework.web.servlet.mvc.annotation.DefaultAnnotationHandlerMapping">
+    <property name="interceptors">
+        <bean class="com.sample.LastModelAndViewInterceptor"/>
+    </property>
+</bean> -->
+
+  
+      
+    
+    <!-- Configure JDBC Connection-->
+      <bean id="dataSource"
+            class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+            <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="url" value="jdbc:mysql://localhost:3306/visa_ist?serverTimezone=UTC"/>
+           <!-- live
+           <property name="url" value="jdbc:mysql://localhost:3306/visa_phase4?serverTimezone=UTC"/>-->
+<!-- 			 <property name="url" value="jdbc:mysql://localhost:3306/visa_back"/>  -->
+			 <!--local visa_222  mirror = mirror_live ; live_db_11_05_18  db_mirror_14_02_18, db_mirror live_visa visa_live     visa_checks4 visa_test -->
+            <property name="username" value="root"/> 
+             <property name="password" value=""/> 
+            <!--  <property name="password" value="root@123"/> -->
+            <!-- mirror =  
+              <property name="password" value="rnauruoot_17"/>--> 
+             <!--   ; rnauruoot_17 NauruVisa@123 arunv root@321 -->      
+			
+      </bean>
+      
+   <bean id="ftpClientFactory" 
+	class="org.springframework.integration.ftp.session.DefaultFtpSessionFactory">
+		<property name="host" value="192.168.2.14"/>
+		<property name="port" value="21"/>
+		<property name="username" value="TomFTP"/>
+		<property name="password" value="tom123"/>
+		<property name="clientMode" value="0"/>
+		<property name="fileType" value="2"/>
+		<property name="bufferSize" value="100000"/>
+   </bean>
+
+
+
+      <!-- Configure Hibernate 4 Session Facotry -->
+      <bean id="sessionFactory"
+            class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+
+			<property name="dataSource">
+			  <ref bean="dataSource" />
+			</property>
+
+			<property name="hibernateProperties">
+			  <props>
+					<prop key="hibernate.dialect">org.hibernate.dialect.MySQLDialect</prop>
+					<prop key="hibernate.show_sql">true</prop>
+			  </props>
+			</property>
+		 	<property name="annotatedClasses">
+			<list>
+			
+				  <value>com.nauru.visa.models.Users</value> 
+				  <value>com.nauru.visa.models.ApplicantInfo</value>
+				  <value>com.nauru.visa.models.PassportInfo</value>
+				  <value>com.nauru.visa.models.VisaInfo</value>
+				  <value>com.nauru.visa.models.PaymentInfo</value>
+				  <value>com.nauru.visa.models.BankInfo</value>
+				  <value>com.nauru.visa.models.Roles</value>  
+				  <value>com.nauru.visa.models.DocumentsInfo</value>
+				  <value>com.nauru.visa.models.RenewalInfo</value>
+				  <value>com.nauru.visa.models.CancelInfo</value>
+				  <value>com.nauru.visa.models.CountryInfo</value>
+				  <value>com.nauru.visa.models.PassengerInfo</value>
+				  <value>com.nauru.visa.models.ScanInfo</value>
+				  <value>com.nauru.visa.models.BlacklIstedInfo</value>
+				  <value>com.nauru.visa.models.VisaTypeInfo</value>
+				  <value>com.nauru.visa.models.UserToken</value>
+				  <value>com.nauru.visa.models.TemplatesInfo</value>
+				  <value>com.nauru.visa.models.Flight_info</value>
+				  <value>com.nauru.visa.models.Sponsorinfo</value>
+				  <value>com.nauru.visa.models.ReevidenceInfo</value>
+				  <value>com.nauru.visa.models.DeportedInfo</value>
+				  <value>com.nauru.visa.models.TravelBanInfo</value>
+				  <value>com.nauru.visa.models.OverStayedInfo</value>
+				  <value>com.nauru.visa.models.inOut</value>
+			</list>
+			</property>
+
+      </bean>
+      
+      <tx:annotation-driven />
+      <bean id="transactionManager"
+    class="org.springframework.orm.hibernate4.HibernateTransactionManager" 
+    p:sessionFactory-ref="sessionFactory">
+  </bean>
+      
+      
+</beans>
